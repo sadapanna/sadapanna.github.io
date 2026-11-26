@@ -247,10 +247,10 @@
       this.turnKey = '';
       if (this.opts.mode === 'timed') { if (fresh || this.clockLeft <= 0) this.clockLeft = this.opts.minutes * 60000 * SPEED; }
       else this.clockLeft = 0;
-      this.runClock(2600);
-      this.stampTurn(2600);
+      this.runClock(1800);
+      this.stampTurn(1800);
       this.sync([{ t: 'deal' }]);
-      this.schedule(2600);
+      this.schedule(1800);
       this.save();
     }
 
@@ -289,10 +289,10 @@
       if (!r.ok) return r;
       if (this.state.phase === 'over') this.stopClock();
       const heavy = r.events.some((e) => e.t === 'draw' && e.n > 1);
-      this.stampTurn(heavy ? 500 : 0);
+      this.stampTurn(heavy ? 300 : 0);
       this.sync(pre ? pre.concat(r.events) : r.events);
       this.botReact(r.events);
-      this.schedule(heavy ? 500 : 0);
+      this.schedule(heavy ? 300 : 0);
       this.save();
       return r;
     }
@@ -342,7 +342,7 @@
         }, Math.max(0, this.turnEnd - Date.now()));
       }
       if (auto) {
-        const base = auto === 'bot' ? (s.players.length > 4 ? 800 : 1050) + Math.random() * 750 : 8000;
+        const base = auto === 'bot' ? (s.players.length > 4 ? 380 : 520) + Math.random() * 420 : 8000;
         const delay = (base + (extra || 0)) * SPEED;
         const turn = s.turn;
         this.timer = setTimeout(() => {
@@ -360,7 +360,7 @@
           const u = s.uncalled;
           if (this.isAuto(s.players[u])) {
             if (Math.random() < 0.85) {
-              this.callTimer = setTimeout(() => { if (this.state === s && s.uncalled === u) this.apply(u, { type: 'call' }); }, 700);
+              this.callTimer = setTimeout(() => { if (this.state === s && s.uncalled === u) this.apply(u, { type: 'call' }); }, 500);
             }
           } else {
             const bots = s.players.map((p, i) => (p.bot && i !== u ? i : -1)).filter((i) => i >= 0);

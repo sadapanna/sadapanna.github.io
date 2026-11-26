@@ -46,7 +46,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Ekka">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <div id="app" data-screen="home">
@@ -164,9 +164,11 @@
       <span class="bar-title" id="tableCode"></span>
       <span class="bar-spacer"></span>
       <span class="clock" id="clock" hidden></span>
+      <button class="icon-btn react-btn" id="btnReact" aria-label="Send a reaction" aria-expanded="false">😄</button>
       <button class="icon-btn" id="btnSound" aria-label="Toggle sound">🔊</button>
     </header>
 
+    <div class="react-bar" id="reactBar" hidden></div>
     <div class="arena" id="arena">
       <div class="felt" id="felt"><div class="glow"></div><span class="emblem" aria-hidden="true">E!</span></div>
       <div class="center" id="center">
@@ -203,9 +205,7 @@
           <button class="btn btn-light btn-sm" id="btnPass" hidden>Keep it &amp; pass</button>
           <button class="btn btn-ekka" id="btnCall" hidden>Ekka!</button>
         </div>
-        <button class="icon-btn react-btn" id="btnReact" aria-label="Send a reaction" aria-expanded="false">😄</button>
       </div>
-      <div class="react-bar" id="reactBar" hidden></div>
       <div class="hand" id="hand"><div class="hand-inner" id="handInner"></div></div>
     </div>
   </section>
@@ -257,10 +257,10 @@
 
 <script src="vendor/peerjs.min.js"></script>
 <script src="vendor/qrcode.js"></script>
-<script src="js/engine.js?v=3"></script>
-<script src="js/net.js?v=3"></script>
-<script src="js/room.js?v=3"></script>
-<script src="js/sfx.js?v=3"></script>
-<script src="js/ui.js?v=3"></script>
+<script src="js/engine.js?v=4"></script>
+<script src="js/net.js?v=4"></script>
+<script src="js/room.js?v=4"></script>
+<script src="js/sfx.js?v=4"></script>
+<script src="js/ui.js?v=4"></script>
 </body>
 </html>

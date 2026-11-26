@@ -610,10 +610,10 @@
     pileEl.innerHTML = '';
     animating = true;
     renderAll();
-    await sleep(380);
+    await sleep(200);
     const n = fin.players.length;
     const per = fin.hand.length || 7;
-    const step = Math.min(48, 1500 / (per * n));
+    const step = Math.min(34, 950 / (per * n));
     const from = rectOf(deckEl);
     const flights = [];
     const counts = fin.players.map(() => 0);
@@ -622,7 +622,7 @@
         const pi = (fin.turn + k) % n;
         const delay = (r * n + k) * step;
         if (k === 0 && r % 2 === 0) setTimeout(() => Sfx.play('deal'), delay);
-        flights.push(fly({ from, to: seatPoint(pi), card: null, fromFace: false, toFace: false, dur: 320, delay, rot1: (Math.random() - 0.5) * 30 }).then(() => {
+        flights.push(fly({ from, to: seatPoint(pi), card: null, fromFace: false, toFace: false, dur: 260, delay, rot1: (Math.random() - 0.5) * 30 }).then(() => {
           counts[pi]++;
           if (pi !== fin.you) setCount(pi, counts[pi]);
         }));
@@ -634,13 +634,13 @@
     renderSeats();
     renderHand();
     for (const el of handEls.values()) el.classList.add('fresh');
-    await sleep(260);
+    await sleep(140);
     Sfx.play('play');
-    await fly({ from, to: rectOf(pileEl), card: fin.top, fromFace: false, toFace: true, dur: 460, rot1: pileRot(fin.top.id) });
+    await fly({ from, to: rectOf(pileEl), card: fin.top, fromFace: false, toFace: true, dur: 340, rot1: pileRot(fin.top.id) });
     V.top = fin.top;
     V.color = fin.color;
     renderPile(true);
-    await sleep(200);
+    await sleep(90);
   }
 
   async function animPlay(ev) {
@@ -663,7 +663,7 @@
     V.players[ev.p].count = Math.max(0, V.players[ev.p].count - 1);
     if (!mine) setCount(ev.p, V.players[ev.p].count, true);
     Sfx.play('play');
-    await fly({ from, to: rectOf(pileEl), card: ev.card, fromFace: mine, toFace: true, dur: thrown ? 230 : mine ? 330 : 430, rot0: mine ? 0 : -20, rot1: pileRot(ev.card.id) });
+    await fly({ from, to: rectOf(pileEl), card: ev.card, fromFace: mine, toFace: true, dur: thrown ? 190 : mine ? 240 : 300, rot0: mine ? 0 : -20, rot1: pileRot(ev.card.id) });
     V.top = ev.card;
     V.color = ev.color;
     renderPile(true);
@@ -673,8 +673,8 @@
       Sfx.play('plus');
       if (!V.opts.stack) burst('+' + v.slice(1), centerPt(), 'red', 900);
     }
-    if (ev.card.c === 'w') await sleep(320);
-    else await sleep(120);
+    if (ev.card.c === 'w') await sleep(200);
+    else await sleep(50);
   }
 
   async function animDraw(ev) {
@@ -683,7 +683,7 @@
     const flights = [];
     const hit = ev.why === 'penalty' || ev.why === 'caught';
     if (hit && (mine || ev.n >= 4)) { quake(); if (mine) buzz([40, 60, 90]); }
-    const stepMs = ev.n > 4 ? 90 : 130;
+    const stepMs = ev.n > 4 ? 60 : 90;
     if (mine && ev.cards) {
       const ids = new Set(ev.cards.map((c) => c.id));
       V.hand = V.hand.concat(ev.cards);
@@ -696,7 +696,7 @@
         const delay = i * stepMs;
         setTimeout(() => Sfx.play('draw'), delay);
         const to = el ? rectOf(el) : seatPoint(ev.p);
-        flights.push(fly({ from, to, card, fromFace: false, toFace: true, dur: 430, delay }).then(() => {
+        flights.push(fly({ from, to, card, fromFace: false, toFace: true, dur: 310, delay }).then(() => {
           if (el) { el.classList.remove('hidden'); el.classList.add('fresh'); }
         }));
       });
@@ -705,7 +705,7 @@
       for (let i = 0; i < ev.n; i++) {
         const delay = i * (stepMs - 10);
         setTimeout(() => Sfx.play('draw'), delay);
-        flights.push(fly({ from, to, card: null, fromFace: false, toFace: false, dur: 380, delay, rot1: 25 }).then(() => {
+        flights.push(fly({ from, to, card: null, fromFace: false, toFace: false, dur: 290, delay, rot1: 25 }).then(() => {
           V.players[ev.p].count++;
           setCount(ev.p, V.players[ev.p].count, true);
         }));
@@ -714,7 +714,7 @@
     if (ev.why === 'penalty' && V.opts.stack) burst('+' + ev.n, seatBurstPt(ev.p), 'small red', 900);
     await Promise.all(flights);
     for (const el of handEls.values()) el.classList.remove('hidden');
-    await sleep(80);
+    await sleep(40);
   }
 
   function zap(pi) {
@@ -734,13 +734,13 @@
         zap(ev.p);
         if (ev.p === V.you) buzz(60);
         burst(ev.p === V.you ? 'You got hopped!' : 'Hopped!', seatBurstPt(ev.p), 'small white', 900);
-        await sleep(420);
+        await sleep(240);
         break;
       case 'skipall':
         Sfx.play('skip');
         seatOrder.forEach((pi) => { if (pi !== ev.p) zap(pi); });
         burst(ev.p === V.you ? 'Hop all! Go again' : 'Hop all!', centerPt(), 'white', 950);
-        await sleep(480);
+        await sleep(280);
         break;
       case 'rev':
         V.dir = ev.dir;
@@ -749,20 +749,20 @@
         ringEl.classList.add('flash');
         setTimeout(() => ringEl.classList.remove('flash'), 700);
         burst('Flip!', centerPt(), 'small white', 800);
-        await sleep(420);
+        await sleep(240);
         break;
       case 'call':
         $('btnCatch').hidden = true; $('btnCall').hidden = true;
         Sfx.play('call');
         burst('EKKA!', seatBurstPt(ev.p), '', 1100);
-        await sleep(520);
+        await sleep(300);
         break;
       case 'catch':
         $('btnCatch').hidden = true; $('btnCall').hidden = true;
         Sfx.play('caught');
         zap(ev.p);
         burst(ev.p === V.you ? 'Caught! +2' : `${V.players[ev.by].name} caught ${V.players[ev.p].name}!`, ev.p === V.you ? seatBurstPt(ev.p) : centerPt(), 'small red', 1300);
-        await sleep(450);
+        await sleep(280);
         break;
       case 'bust':
         Sfx.play('out');
@@ -772,12 +772,12 @@
         if (ev.p === V.you) { V.hand = []; buzz([80, 60, 160]); renderHand(); }
         renderSeats();
         burst(ev.p === V.you ? "You're out!" : V.players[ev.p].name + ' is out!', ev.p === V.you ? seatBurstPt(ev.p) : midPt(), 'red', 1300);
-        await sleep(800);
+        await sleep(600);
         break;
       case 'timeout':
         Sfx.play('nope');
         burst('Too slow!', seatBurstPt(ev.p), 'small white', 850);
-        await sleep(350);
+        await sleep(200);
         break;
       case 'timeup':
         clearTimerFx();
@@ -785,14 +785,14 @@
         quake();
         buzz([120, 80, 120]);
         burst("Time's up!", midPt(), 'huge', 1600);
-        await sleep(1400);
+        await sleep(1100);
         break;
       case 'shuffle': toast('Deck ran out. Reshuffled the pile.'); break;
       case 'win': {
         const match = fin.final;
         if (ev.p === fin.you) { Sfx.play('win'); confetti(match ? 140 : 90); burst(ev.why === 'last' ? 'Last one standing!' : 'You win!', centerPt(), '', 1400); buzz([60, 40, 60, 40, 160]); }
         else { Sfx.play('lose'); confetti(24); burst(fin.players[ev.p].name + ' wins!', centerPt(), 'white', 1400); }
-        await sleep(1100);
+        await sleep(900);
         break;
       }
       default: break;
@@ -843,6 +843,7 @@
     }
     V = v;
     renderAll();
+    flushTapAhead();
   }
 
   /* ---------- lobby ---------- */
@@ -938,6 +939,7 @@
     for (const id of ['roundOver', 'colorPick', 'confirmLeave', 'netStatus', 'reactBar', 'clock']) $(id).hidden = true;
     setUrl(null);
     busy(false);
+    tapAhead = null;
     $('homeMsg').textContent = message || '';
     show('home');
   }
@@ -992,11 +994,20 @@
   }
   function tryPlay(id, el) {
     const card = V && V.hand.find((c) => c.id === id);
-    if (!card || animating) return false;
+    if (!card) return false;
+    if (animating) { tapAhead = { id, at: Date.now() }; return false; } // remembered until the table settles
     if (!el.classList.contains('ok')) { if (myTurnNow()) nope(el); return false; }
     if (card.c === 'w') { pendingWild = id; $('colorPick').hidden = false; return false; }
     send({ type: 'play', cardId: id });
     return true;
+  }
+  let tapAhead = null;
+  function flushTapAhead() {
+    const t = tapAhead;
+    tapAhead = null;
+    if (!t || Date.now() - t.at > 1600 || !myTurnNow()) return;
+    const el = handEls.get(t.id);
+    if (el && el.classList.contains('ok')) tryPlay(t.id, el);
   }
   const overTable = (y) => y < handEl.getBoundingClientRect().top + 14;
 
@@ -1004,14 +1015,14 @@
     if (drag || !V || (e.pointerType === 'mouse' && e.button !== 0)) return;
     const el = e.target.closest('.card');
     if (!el) return;
-    drag = { pid: e.pointerId, id: Number(el.dataset.id), el, x0: e.clientX, y0: e.clientY, ax: e.clientX, moved: false, lifted: false };
+    drag = { pid: e.pointerId, id: Number(el.dataset.id), id0: Number(el.dataset.id), el0: el, t0: Date.now(), el, x0: e.clientX, y0: e.clientY, ax: e.clientX, moved: false, lifted: false };
     try { handInner.setPointerCapture(e.pointerId); } catch (err) { /* noop */ }
     el.classList.add('peek');
   });
   handInner.addEventListener('pointermove', (e) => {
     if (!drag || e.pointerId !== drag.pid) return;
     const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
-    if (!drag.moved && Math.hypot(dx, dy) > 9) drag.moved = true;
+    if (!drag.moved && Math.hypot(dx, dy) > 14) drag.moved = true;
     if (!drag.moved) return;
     if (!drag.lifted) {
       if (dy < -cardW() * 0.42 && Math.abs(dy) > Math.abs(e.clientX - drag.ax) * 0.6) {
@@ -1063,7 +1074,10 @@
       }
       return;
     }
+    // a thumb rarely lands dead still: a short press that wandered a little is still a tap on the card it started on
+    const quick = Date.now() - d.t0 < 350 && Math.hypot(e.clientX - d.x0, e.clientY - d.y0) < 34;
     if (!d.moved) tryPlay(d.id, el);
+    else if (quick) tryPlay(d.id0, d.el0);
   }
   handInner.addEventListener('pointerup', (e) => endDrag(e, false));
   handInner.addEventListener('pointercancel', (e) => endDrag(e, true));
@@ -1125,11 +1139,23 @@
     Sfx.play('pop');
   });
 
+  /* arrived from an invite link or QR: joining is the main thing on the page */
+  function joinFirst(code) {
+    $('home').classList.toggle('joining', !!code);
+    $('btnJoin').className = code ? 'btn btn-yellow' : 'btn btn-light';
+    $('btnJoin').textContent = code ? 'Join room ' + code : 'Join room';
+    $('btnCreate').className = code ? 'btn btn-ghost' : 'btn btn-yellow';
+    $('btnCreate').textContent = code ? 'Create a new room instead' : 'Create a room';
+  }
+  $('nameInput').addEventListener('keydown', (e) => { if (e.key === 'Enter' && $('home').classList.contains('joining')) joinRoom($('codeInput').value); });
   $('btnCreate').addEventListener('click', () => createRoom(null));
   $('btnJoin').addEventListener('click', () => joinRoom($('codeInput').value));
   $('btnSolo').addEventListener('click', playSolo);
   $('codeInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') joinRoom($('codeInput').value); });
-  $('codeInput').addEventListener('input', (e) => { e.target.value = e.target.value.toUpperCase().replace(/[^A-Z]/g, ''); });
+  $('codeInput').addEventListener('input', (e) => {
+    e.target.value = e.target.value.toUpperCase().replace(/[^A-Z]/g, '');
+    if ($('home').classList.contains('joining')) $('btnJoin').textContent = e.target.value.length === 4 ? 'Join room ' + e.target.value : 'Join room';
+  });
   $('nameInput').addEventListener('input', () => store.set('ekka.name', $('nameInput').value.trim()));
 
   $('btnLobbyLeave').addEventListener('click', () => goHome());
@@ -1224,8 +1250,9 @@
       createRoom(snap);
     } else if (room.length === 4) {
       $('codeInput').value = room;
+      joinFirst(room);
       if ($('nameInput').value) joinRoom(room);
-      else { $('homeMsg').textContent = `Add your name, then tap Join room to enter ${room}.`; $('nameInput').focus(); }
+      else { $('homeMsg').textContent = `Add your name, then tap Join to enter room ${room}.`; $('nameInput').focus(); }
     }
   })();
 
