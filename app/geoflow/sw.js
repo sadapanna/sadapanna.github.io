@@ -1,5 +1,5 @@
 /* Cache-first service worker: after first load the app works fully offline. */
-const CACHE = 'geoflow-v24';
+const CACHE = 'geoflow-v25';
 const ASSETS = ['./', './index.html', './styles.css', './engine.js', './storage.js', './app.js', './manifest.json',
   './assets/icon.svg', './assets/icon-192.png', './assets/icon-512.png'];
 
@@ -17,6 +17,8 @@ self.addEventListener('activate', (e) => {
 
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
+  // Ads, fonts and other third-party requests go straight to the network.
+  if (new URL(e.request.url).origin !== self.location.origin) return;
   e.respondWith(
     caches.match(e.request, { ignoreSearch: true }).then((hit) => {
       const fetched = fetch(e.request)

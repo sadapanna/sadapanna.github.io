@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Ekka — Free Multiplayer Colour Card Game for Your Living Room | Sadapanna</title>
-<meta name="description" content="Ekka is a free colour-and-number card game for 2 to 8 players. Open a room, share the four-letter code, and everyone joins from their own phone. Classic, Timed and Ruthless modes. No app, no sign-up, no ads.">
+<meta name="description" content="Ekka is a free colour-and-number card game for 2 to 8 players. Open a room, share the four-letter code, and everyone joins from their own phone. Classic, Timed and Ruthless modes. No app, no sign-up.">
 <link rel="canonical" href="https://sadapanna.com/app/ekka/">
 <meta name="robots" content="index, follow">
 
@@ -47,6 +47,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Ekka">
 <link rel="stylesheet" href="style.css?v=4">
+  <meta name="google-adsense-account" content="ca-pub-4418409691211102">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4418409691211102" crossorigin="anonymous"></script>
+  <script src="/assets/js/ads.js" defer></script>
 </head>
 <body>
 <div id="app" data-screen="home">
@@ -76,6 +79,7 @@
       <button id="btnSolo" class="btn btn-ghost">Play the computer</button>
       <p id="homeMsg" class="home-msg" role="status"></p>
     </div>
+    <div class="sp-ad" data-ad="ekka-home"></div>
 
     <details class="rules">
       <summary>How to play</summary>
@@ -99,7 +103,7 @@
         <p><a class="rules-link" href="/mind/introducing-ekka/">Read the story behind Ekka →</a></p>
       </div>
     </details>
-    <p class="fineprint">No accounts, no ads. Your devices talk to each other directly; a matchmaking server only introduces them by room code.</p>
+    <p class="fineprint">No accounts. Your devices talk to each other directly; a matchmaking server only introduces them by room code.</p>
   </section>
 
   <!-- ============ LOBBY ============ -->
@@ -150,6 +154,7 @@
       <h2 class="lobby-h">Players <span id="lobbyCount"></span></h2>
       <ul class="plist" id="lobbyPlayers"></ul>
       <button class="btn btn-ghost btn-sm" id="btnAddBot">+ Add a computer player</button>
+      <div class="sp-ad" data-ad="ekka-lobby"></div>
     </div>
     <footer class="lobby-foot">
       <button class="btn btn-yellow" id="btnStart">Start game</button>
@@ -236,6 +241,7 @@
       <button class="btn btn-ghost btn-sm" id="btnToLobby">Back to the room</button>
       <p class="lobby-wait" id="overWait">Waiting for the host…</p>
     </div>
+    <div class="sp-ad" data-ad="ekka-round"></div>
   </div>
 </div>
 

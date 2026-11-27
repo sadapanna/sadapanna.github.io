@@ -167,7 +167,12 @@ function articleHTML(post) {
   const url = `${SITE}/mind/${post.slug}/`;
   const desc = post.excerpt || "";
   const ogImage = post.ogImage ? SITE + post.ogImage : DEFAULT_OG;
-  const body = post.bodyFile ? readScript(post.bodyFile) : post.body || "";
+  const rawBody = post.bodyFile ? readScript(post.bodyFile) : post.body || "";
+  // One ad at a section break: just before the 2nd top-level <h2>, so it never
+  // lands inside a callout or between a heading and its text. No <h2>s, no mid ad.
+  let hCount = 0;
+  const body = rawBody.replace(/\n<h2[\s>]/g, (m) =>
+    ++hCount === 2 ? '\n<div class="sp-ad" data-ad="article-mid"></div>\n' + m : m);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -259,6 +264,9 @@ ${JSON.stringify(jsonLd, null, 2)}
   </script>
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js'
     data-cf-beacon='{"token": "decf7f7fdb114793be902266b9912861"}'></script>
+  <meta name="google-adsense-account" content="ca-pub-4418409691211102">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4418409691211102" crossorigin="anonymous"></script>
+  <script src="/assets/js/ads.js" defer></script>
 </head>
 
 <body>
@@ -303,6 +311,8 @@ ${figure}
       <div class="prose">
 ${body}
       </div>
+
+      <div class="sp-ad" data-ad="article-end"></div>
 
       <div class="article-foot">
         <a class="back-link" href="/mind/">← Back to Mind</a>
