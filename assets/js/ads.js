@@ -23,7 +23,7 @@
   "use strict";
 
   var CLIENT = "ca-pub-4418409691211102";
-  var DEFAULT_SLOT = ""; // ← paste the AdSense ad unit id (digits) here after approval
+  var DEFAULT_SLOT = "3647779464"; // "sadapanna-responsive" display unit
   var SLOT_OVERRIDES = {
     // "ekka-lobby": "1234567890",
   };
