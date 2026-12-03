@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mitthu — The Medicine Reminder That Talks | Sadapanna</title>
+  <meta name="description"
+    content="Mitthu is a talking medicine reminder for Android, coming soon. The phone rings, says the medicine out loud in your language, and asks: taken, later, or skip. Works offline, made for people who can't read." />
+  <link rel="canonical" href="https://sadapanna.com/mitthu/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#ffffff" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Sadapanna" />
+  <meta property="og:title" content="Mitthu — the medicine reminder that talks" />
+  <meta property="og:description"
+    content="Rings like an alarm, says the medicine out loud in 10 Indian languages, works without internet. Coming soon to Android." />
+  <meta property="og:url" content="https://sadapanna.com/mitthu/" />
+  <meta property="og:image" content="https://sadapanna.com/mind/introducing-mitthu/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Mitthu, the talking parrot medicine reminder" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://sadapanna.com/mind/introducing-mitthu/og.png" />
+  <meta name="twitter:title" content="Mitthu — the medicine reminder that talks" />
+  <meta name="twitter:description"
+    content="Rings like an alarm, says the medicine out loud in 10 Indian languages, works without internet. Coming soon to Android." />
+
+  <link rel="preload" href="/assets/fonts/madimi-one-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../styles.css?v=13" />
+  <link rel="icon" href="/assets/brand/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/brand/favicon-96.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png" />
+  <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "Mitthu",
+  "operatingSystem": "Android",
+  "applicationCategory": "HealthApplication",
+  "description": "A talking medicine reminder that works offline. At the right time the phone rings like an alarm, says the medicine out loud in the person's language, and asks: taken, later, or skip.",
+  "url": "https://sadapanna.com/mitthu/",
+  "image": "https://sadapanna.com/assets/mitthu/icon-512.png",
+  "inLanguage": ["en", "hi", "bn", "mr", "gu", "pa", "ta", "te", "kn", "ml"],
+  "featureList": [
+    "Rings like an alarm, also on silent and over the lock screen",
+    "Says each medicine out loud in 10 Indian languages",
+    "Photo of the real medicine on the ringing screen",
+    "A family member's recorded voice",
+    "Works fully offline, no account",
+    "Set up on one phone and send to another"
+  ],
+  "publisher": { "@type": "Organization", "name": "Sadapanna", "url": "https://sadapanna.com/" }
+}
+  </script>
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js'
+    data-cf-beacon='{"token": "decf7f7fdb114793be902266b9912861"}'></script>
+  <style>
+    /* The talking parrot, played as a Lottie animation inside its own tile. */
+    .mitthu-tile {
+      width: min(280px, 72vw);
+      aspect-ratio: 1;
+      margin: 0 auto 22px;
+      border-radius: 32px;
+      overflow: hidden;
+      background: #10313A;
+      box-shadow: 0 18px 40px rgba(16, 49, 58, 0.28);
+      position: relative;
+    }
+    .mitthu-tile img, .mitthu-tile .lottie-holder {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .mitthu-tile.is-playing img { visibility: hidden; }
+    .mitthu-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="/">
+        <img class="brand-icon" src="/assets/brand/icon-192.webp" alt="" width="192" height="186" />
+        <span class="brand-word">Sadapanna</span>
+      </a>
+      <nav class="site-nav">
+        <a class="nav-pill" href="/#projects">Projects</a>
+        <a class="nav-pill" href="/yt/">For YouTubers</a>
+        <a class="nav-pill" href="/mind/">Mind</a>
+        <a class="nav-pill" href="/#about">About</a>
+      </nav>
+      <a class="btn btn-outline header-cta" href="mailto:hello@sadapanna.com">Say hello <span
+          class="btn-arrow">↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="mitthu-tile" data-lottie="/assets/mitthu/mitthu-talking.json">
+          <img src="/assets/mitthu/icon-512.png" alt="Mitthu, a green parrot whose head is a speech bubble"
+            width="512" height="512" />
+        </div>
+        <span class="badge"><span class="badge-dot"></span>Coming soon to Android</span>
+        <h1>
+          <em class="hl hl-purple">Mitthu</em>
+        </h1>
+        <p class="lede">A medicine reminder that talks. At the right time the phone rings like an alarm, says the
+          medicine out loud in your own language, and asks: taken, later, or skip.</p>
+        <p class="lede">It works without internet, and it is made so that people who can't read can use it too: a
+          photo of the real medicine, big green and grey buttons, and if you like, your own voice saying
+          "Maa, BP ki goli kha lo".</p>
+        <div class="mitthu-actions">
+          <a class="btn btn-primary"
+            href="mailto:hello@sadapanna.com?subject=Tell%20me%20when%20Mitthu%20is%20out">Tell me when it's out <span
+              class="btn-arrow">↗</span></a>
+          <a class="btn btn-outline" href="/mind/introducing-mitthu/">Read the story <span
+              class="btn-arrow">↗</span></a>
+        </div>
+
+        <div class="hash-pills" aria-hidden="true">
+          <span class="pill pill-lav">#medicine</span>
+          <span class="pill pill-yellow">#offline</span>
+          <span class="pill pill-purple">#10languages</span>
+        </div>
+      </div>
+      <div class="doodle doodle-rings" aria-hidden="true"></div>
+      <div class="doodle doodle-dots" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© 2026 Sadapanna <img class="foot-icon" src="/assets/brand/icon-192.webp" alt="" width="192"
+          height="186" /> made slowly</span>
+      <nav class="footer-links">
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/mind/">Mind</a>
+        <a href="/backyard/">Backyard</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/lottie-web@5.12.2/build/player/lottie_light.min.js" defer></script>
+  <script src="/assets/mitthu/mitthu-anim.js" defer></script>
+</body>
+
+</html>
