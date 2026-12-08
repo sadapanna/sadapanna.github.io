@@ -76,15 +76,15 @@
       "name": "How do I turn a font into a handwriting animation?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Upload a .ttf, .otf, or .woff font (or pick a bundled one) into InkFlow, type your text, choose Outline + Fill or Handwriting style, then export as Lottie JSON, MP4, GIF, or WebM — all processed locally in your browser."
+        "text": "Upload a .ttf, .otf, or .woff font (or pick a bundled one) into InkFlow, type your text, choose the Brush, Outline or Pen style, then export as Lottie JSON, MP4, GIF, or WebM — all processed locally in your browser."
       }
     },
     {
       "@type": "Question",
-      "name": "What's the difference between Outline + Fill and Handwriting mode?",
+      "name": "What's the difference between the Brush, Outline and Pen styles?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Outline + Fill traces each letter's outline with a stroke, then fades in the fill, and works with any font you upload. Handwriting mode uses the classic Hershey engraving fonts to draw true single-line pen strokes in real stroke order, like actual handwriting, with 11 pen styles to choose from."
+        "text": "Brush paints a thick stroke through the middle of each letter. Outline traces each letter's outline with a stroke, then fades in the fill. Both work with any font you upload. Pen uses the classic Hershey engraving fonts to draw true single-line pen strokes in real stroke order, like actual handwriting, with 11 pen styles to choose from."
       }
     },
     {
@@ -389,16 +389,23 @@
       <li><strong>Tune the motion</strong> — easing, per-letter duration, overlap, and natural vs. uniform timing.</li>
       <li><strong>Export</strong> as Lottie JSON, MP4, GIF, or transparent WebM. All encoding happens in your browser.</li>
     </ol>
+    <p style="margin-top:14px">Want every control explained, with worked examples and fixes for missing letters or huge files? Read the
+      <a href="guide/" style="color:var(--purple);font-weight:600">full InkFlow guide</a>.</p>
 
-    <h2>Two animation styles</h2>
+    <h2>Three animation styles</h2>
     <div class="feature-grid">
       <div class="feature">
-        <h3>Outline + Fill</h3>
+        <h3>Brush</h3>
+        <p>A thick stroke paints through the middle of each letter, like a marker. It's the default,
+          and it works with any font you upload.</p>
+      </div>
+      <div class="feature">
+        <h3>Outline</h3>
         <p>The letter's outline is traced by a moving stroke, then the fill fades in. Works with
           any font you upload — great for logos, titles, and lettering reveals.</p>
       </div>
       <div class="feature">
-        <h3>Handwriting</h3>
+        <h3>Pen</h3>
         <p>True single-line pen strokes in real stroke order, using the classic Hershey engraving
           fonts (11 pen styles: sans, script, cursive, serif, gothic…). Letters draw one after
           another like actual writing.</p>
@@ -410,13 +417,14 @@
       <details>
         <summary>How do I turn a font into a handwriting animation?</summary>
         <p>Upload a <code>.ttf</code>, <code>.otf</code>, or <code>.woff</code> font (or pick a
-          bundled one), type your text, choose Outline + Fill or Handwriting style, then export as
+          bundled one), type your text, choose the Brush, Outline or Pen style, then export as
           Lottie JSON, MP4, GIF, or WebM — all processed locally in your browser.</p>
       </details>
       <details>
-        <summary>What's the difference between Outline + Fill and Handwriting mode?</summary>
-        <p>Outline + Fill traces each letter's outline with a stroke, then fades in the fill, and
-          works with any font you upload. Handwriting mode uses the classic Hershey engraving fonts
+        <summary>What's the difference between the Brush, Outline and Pen styles?</summary>
+        <p>Brush paints a thick stroke through the middle of each letter. Outline traces each
+          letter's outline with a stroke, then fades in the fill. Both work with any font you
+          upload. Pen uses the classic Hershey engraving fonts
           to draw true single-line pen strokes in real stroke order, like actual handwriting, with
           11 pen styles to choose from.</p>
       </details>
@@ -440,6 +448,7 @@
     <span>InkFlow — a free tool by <a href="/">Sadapanna</a></span>
     <nav>
       <a href="/">Home</a>
+      <a href="guide/">Guide</a>
       <a href="/privacy/">Privacy</a>
       <a href="/terms/">Terms</a>
     </nav>

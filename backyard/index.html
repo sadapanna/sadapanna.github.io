@@ -28,7 +28,7 @@
 
   <link rel="preload" href="/assets/fonts/madimi-one-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../styles.css?v=13" />
+  <link rel="stylesheet" href="../styles.css?v=14" />
   <link rel="icon" href="/assets/brand/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/brand/favicon-96.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png" />
@@ -36,6 +36,25 @@
   <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png" />
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js'
     data-cf-beacon='{"token": "decf7f7fdb114793be902266b9912861"}'></script>
+  <style>
+    /* Backyard text blocks: a readable column around the card grid. */
+    .yard-intro-section { padding: 8px 0 0; }
+    .yard-how { padding-top: 24px; }
+    .yard-text { max-width: 720px; }
+    .yard-text p { color: var(--ink-soft); margin-top: 16px; line-height: 1.7; }
+    .yard-text a { text-decoration: underline; text-underline-offset: 3px; }
+    .yard-text h3 { font-size: 1.3rem; font-weight: 700; margin-top: 40px; }
+    .yard-checks { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 14px; }
+    .yard-checks li {
+      background: var(--lavender-soft);
+      border-left: 4px solid var(--purple);
+      border-radius: 0 16px 16px 0;
+      padding: 16px 20px;
+      color: var(--ink-soft);
+      line-height: 1.65;
+    }
+    .yard-checks strong { display: block; color: var(--ink); margin-bottom: 4px; }
+  </style>
 </head>
 
 <body>
@@ -49,7 +68,7 @@
         <a class="nav-pill" href="/#projects">Projects</a>
         <a class="nav-pill" href="/yt/">For YouTubers</a>
         <a class="nav-pill" href="/mind/">Mind</a>
-        <a class="nav-pill" href="/#about">About</a>
+        <a class="nav-pill" href="/about/">About</a>
       </nav>
       <a class="btn btn-outline header-cta" href="mailto:hello@sadapanna.com">Say hello <span
           class="btn-arrow">↗</span></a>
@@ -79,10 +98,74 @@
       <div class="doodle doodle-dots" aria-hidden="true"></div>
     </section>
 
+    <section class="section yard-intro-section">
+      <div class="container">
+        <div class="yard-text">
+          <h2 class="section-title">Why we keep a list of ideas we <em class="hl hl-purple">didn't</em> build</h2>
+          <p>Like anyone who makes things, we have more ideas than time. An idea can feel brilliant for a
+            week and then fall apart the moment we look at it closely. That close look is part of the job, and it
+            is the part nobody usually sees.</p>
+          <p>The ideas that get through it become the things on <a href="/#projects">our homepage</a>:
+            <a href="/arrow-flux/">Arrow Flux</a>, <a href="/mitthu/">Mitthu</a>, InkFlow, GeoFlow, ReadFlow,
+            ChartFlow and Ekka. The ones that don't would normally vanish into a notes file. We think that wastes
+            the most useful part, which is the reason we said no.</p>
+          <p>So this page is where the shelved ones live. Each card has the pitch as it sounded when we were excited
+            about it, and a short, honest note on why we passed. A no isn't always forever. Some ideas arrive too
+            early. Others only need a better answer to the problem that stopped us.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="section section-backyard">
       <div class="container">
         <div id="backyard-grid" class="cards yard-cards" aria-live="polite">
-          <p class="yard-loading">Digging up the backyard…</p>
+          <!-- Rendered from ideas.json so the page reads without JavaScript; the script below
+               re-renders from the same file. Keep the two in step when an idea is added. -->
+          <article class="card yard-card">
+            <span class="yard-stamp">Shelved</span>
+            <span class="card-badge">👂</span>
+            <h3>Over<em>heard</em></h3>
+            <p class="yard-tagline">A shared feed of the funny, strange, and lovely things people overhear in public.</p>
+            <p class="yard-pitch">You catch a great one-liner on the train, tap it in, and it drops into a city-wide feed of anonymous overheard moments. Part comedy, part accidental poetry — a scrapbook of everything a place is quietly saying to itself.</p>
+            <div class="yard-reason">
+              <span class="yard-reason-label">Why we passed</span>
+              <p>The moment it works, it&#39;s a privacy minefield. Half of &quot;overheard&quot; is really &quot;someone said this and didn&#39;t know they were being recorded.&quot; We couldn&#39;t find a version that stayed charming instead of creepy — and &quot;kind of surveillance-y&quot; is a hard no for us.</p>
+            </div>
+            <div class="yard-meta">
+              <span class="status status-dark">Fails the sniff test</span>
+              <span class="yard-year">Shelved 2025</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section yard-how">
+      <div class="container">
+        <div class="yard-text">
+          <h2 class="section-title">How we decide what to <em class="hl hl-yellow">build</em></h2>
+          <p>We don't have a grand roadmap. Our rule is short: we only build things we'd genuinely use ourselves.
+            Before an idea leaves the notes file, it has to get past a few plain questions.</p>
+          <ul class="yard-checks">
+            <li><strong>Would we open it ourselves?</strong> If we can't picture using it week after week, we won't
+              care about it long enough to finish it properly.</li>
+            <li><strong>Does it need to know things about people?</strong> Our browser tools keep what you type on
+              your own device, and Mitthu doesn't even ask Android for permission to use the internet. An idea that
+              only works by collecting things about people, and worse, about people who never agreed to it, starts
+              with a big strike against it. Overheard, above, is the clearest case we have.</li>
+            <li><strong>Can it stay small?</strong> We'd rather ship one thing that works than pile on features
+              nobody asked for. If an idea only makes sense once ten features are bolted on, it's usually not one
+              idea.</li>
+            <li><strong>Is it real yet?</strong> We don't announce projects before they exist. That's why nothing
+              here is a teaser. Everything on this page is something we already decided against.</li>
+          </ul>
+
+          <h3>How to read a card</h3>
+          <p>Every card has the same parts. The line under the name is the idea in one sentence. The paragraph after
+            it is the pitch, the version that got us excited in the first place. The box with the yellow edge is why
+            we passed. At the bottom sits our one-line verdict and the year we put the idea down.</p>
+          <p>The list is short for now, and it grows when we shelve another idea that's worth explaining. If you
+            think one of them deserves a second look, the address is just below.</p>
         </div>
       </div>
     </section>
@@ -105,7 +188,7 @@
         <a href="/privacy/">Privacy</a>
         <a href="/terms/">Terms</a>
         <a href="/backyard/">Backyard</a>
-        <a href="/#contact">Contact</a>
+        <a href="/contact/">Contact</a>
       </nav>
     </div>
   </footer>
@@ -162,6 +245,8 @@
           grid.innerHTML = ideas.map(cardHTML).join("");
         })
         .catch(function () {
+          // The cards are already in the HTML; only complain if there's nothing to show.
+          if (grid.querySelector(".yard-card")) return;
           grid.innerHTML =
             '<p class="yard-loading">Couldn\'t load the ideas here. If you\'re opening this file directly, run it through a local server — <code>ideas.json</code> needs to be fetched over http.</p>';
         });

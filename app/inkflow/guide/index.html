@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to use InkFlow — font to handwriting animation guide | Sadapanna</title>
+  <meta name="description" content="A step-by-step guide to InkFlow: pick Brush, Outline or Pen style, load your own font, tune easing and letter overlap, and export Lottie, MP4, GIF or transparent WebM — with tips, examples and an FAQ." />
+  <link rel="canonical" href="https://sadapanna.com/app/inkflow/guide/" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#ffffff" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Sadapanna" />
+  <meta property="og:title" content="How to use InkFlow — font to handwriting animation guide" />
+  <meta property="og:description" content="Every InkFlow control explained: styles, fonts, timing, export formats, common mistakes and what stays on your device." />
+  <meta property="og:url" content="https://sadapanna.com/app/inkflow/guide/" />
+  <meta property="og:image" content="https://sadapanna.com/assets/brand/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://sadapanna.com/assets/brand/og-image.png" />
+  <meta name="twitter:title" content="How to use InkFlow — font to handwriting animation guide" />
+  <meta name="twitter:description" content="Every InkFlow control explained: styles, fonts, timing, export formats, common mistakes and what stays on your device." />
+
+  <link rel="preload" href="/assets/fonts/madimi-one-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/styles.css?v=14" />
+  <link rel="icon" href="/assets/brand/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/brand/favicon-96.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png" />
+  <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sadapanna.com/" },
+    { "@type": "ListItem", "position": 2, "name": "InkFlow", "item": "https://sadapanna.com/app/inkflow/" },
+    { "@type": "ListItem", "position": 3, "name": "Guide", "item": "https://sadapanna.com/app/inkflow/guide/" }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to turn text into a handwriting animation with InkFlow",
+  "description": "Make a write-on text animation from any font in the browser and export it as Lottie JSON, MP4, GIF or transparent WebM.",
+  "totalTime": "PT5M",
+  "tool": [{ "@type": "HowToTool", "name": "InkFlow (free, runs in the browser)" }],
+  "step": [
+    { "@type": "HowToStep", "position": 1, "name": "Type your text", "text": "Type a word or a few lines in the Text box under Create.", "url": "https://sadapanna.com/app/inkflow/guide/#steps" },
+    { "@type": "HowToStep", "position": 2, "name": "Pick a style", "text": "Choose Brush, Outline or Pen from the three Style cards.", "url": "https://sadapanna.com/app/inkflow/guide/#steps" },
+    { "@type": "HowToStep", "position": 3, "name": "Choose a font", "text": "Use a bundled font, drop in your own .ttf, .otf or .woff file, or pick one of 11 pen styles for Pen.", "url": "https://sadapanna.com/app/inkflow/guide/#steps" },
+    { "@type": "HowToStep", "position": 4, "name": "Set the motion", "text": "Adjust Easing, Letter duration, Letter overlap and Letter timing under Motion.", "url": "https://sadapanna.com/app/inkflow/guide/#steps" },
+    { "@type": "HowToStep", "position": 5, "name": "Adjust the look", "text": "Set colors, font size, stroke width or brush size, and a transparent or colored background under Look.", "url": "https://sadapanna.com/app/inkflow/guide/#steps" },
+    { "@type": "HowToStep", "position": 6, "name": "Export", "text": "Pick Lottie, MP4, GIF or transparent WebM in the Export card and press Download.", "url": "https://sadapanna.com/app/inkflow/guide/#export" }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Is InkFlow free, and is there a watermark?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, it is free with no sign-up, and InkFlow adds no watermark to Lottie, MP4, GIF or WebM exports." } },
+    { "@type": "Question", "name": "Why won't my .woff2 font load?", "acceptedAnswer": { "@type": "Answer", "text": "The font picker accepts .ttf, .otf and .woff files. Convert a .woff2 file to .ttf or .woff first, then drop it in again." } },
+    { "@type": "Question", "name": "Why are some of my letters missing?", "acceptedAnswer": { "@type": "Answer", "text": "The font does not contain those characters, so InkFlow skips them and lists them in a warning under the Text box. Pen styles only cover basic Latin letters, digits and punctuation, so accented letters and other scripts need Brush or Outline with a font that includes them." } },
+    { "@type": "Question", "name": "How do I get a transparent background?", "acceptedAnswer": { "@type": "Answer", "text": "Leave Background on Transparent and export either Lottie JSON or Transparent video (.webm). WebM keeps transparency in Chrome. MP4 and GIF always get a solid background: your chosen color, or white." } },
+    { "@type": "Question", "name": "Does InkFlow save my settings?", "acceptedAnswer": { "@type": "Answer", "text": "No. InkFlow keeps nothing between visits, so reloading the page resets it to the word Hello. Keep the exported file, and note your settings if you want to repeat a look." } },
+    { "@type": "Question", "name": "Which settings look most like real handwriting?", "acceptedAnswer": { "@type": "Answer", "text": "Use the Pen style with Script, Script fine or Cursive, set Letter timing to Natural, and keep Letter overlap near 100% so each letter finishes before the next one starts." } },
+    { "@type": "Question", "name": "Can I use any font I own?", "acceptedAnswer": { "@type": "Answer", "text": "Technically yes. Whether you may publish the result depends on the font's license, so check that it allows use in videos, logos or apps before you ship." } }
+  ]
+}
+  </script>
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js'
+    data-cf-beacon='{"token": "decf7f7fdb114793be902266b9912861"}'></script>
+  <meta name="google-adsense-account" content="ca-pub-4418409691211102">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4418409691211102" crossorigin="anonymous"></script>
+  <script src="/assets/js/ads.js" defer></script>
+
+  <style>
+    .guide .guide-open { margin-top: 22px; }
+    .guide .prose ol.guide-steps { list-style: none; counter-reset: gstep; padding-left: 0; }
+    .guide .prose ol.guide-steps > li { counter-increment: gstep; position: relative; padding-left: 46px; margin-bottom: 18px; }
+    .guide .prose ol.guide-steps > li::before {
+      content: counter(gstep); position: absolute; left: 0; top: 2px;
+      width: 30px; height: 30px; border-radius: 50%;
+      background: var(--lavender); color: var(--purple-deep);
+      font: 600 0.9rem/30px Poppins, sans-serif; text-align: center;
+    }
+    .guide .prose dl { margin: 0 0 24px; }
+    .guide .prose dt { font-weight: 600; color: var(--ink); margin-top: 16px; }
+    .guide .prose dd { margin: 4px 0 0; }
+    .guide .guide-faq details { border-bottom: 1px solid rgba(0,0,0,0.08); padding: 14px 0; }
+    .guide .guide-faq summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+    .guide .guide-faq details p { margin: 10px 0 0; }
+    .guide .ui { font-weight: 600; color: var(--ink); }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="/">
+        <img class="brand-icon" src="/assets/brand/icon-192.webp" alt="" width="192" height="186" />
+        <span class="brand-word">Sadapanna</span>
+      </a>
+      <nav class="site-nav">
+        <a class="nav-pill" href="/#projects">Projects</a>
+        <a class="nav-pill" href="/yt/">For YouTubers</a>
+        <a class="nav-pill" href="/mind/">Mind</a>
+        <a class="nav-pill" href="/about/">About</a>
+      </nav>
+      <a class="btn btn-outline header-cta" href="mailto:hello@sadapanna.com">Say hello <span
+          class="btn-arrow">↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <article class="container article guide">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a><span>/</span><a href="/app/inkflow/">InkFlow</a><span>/</span>Guide
+      </nav>
+
+      <header class="article-header">
+        <div class="post-meta">
+          <span class="post-tag">Guide</span>
+          <span>Updated December 8, 2026</span>
+          <span>·</span><span>6 min read</span>
+        </div>
+        <h1>How to use <em>InkFlow</em></h1>
+        <p class="article-lede">A plain manual for our font-to-handwriting animator: what each control does, which
+          export to pick, and the mistakes we see most often.</p>
+        <a class="btn btn-primary guide-open" href="/app/inkflow/">Open InkFlow <span class="btn-arrow">↗</span></a>
+      </header>
+
+      <div class="prose">
+        <h2 id="what">What InkFlow is for</h2>
+        <p>InkFlow takes a word, or a few short lines, plus a font, and builds an animation of that text being written
+          on, letter by letter. You leave with a file: a Lottie JSON, an MP4, a GIF, or a WebM with a see-through
+          background. We built it for the five-second shots that usually eat an afternoon in a motion app: title cards,
+          logo reveals, video intros, a signature at the end of a reel.</p>
+
+        <div class="sp-ad" data-ad="guide-mid"></div>
+
+        <h2 id="steps">Make your first animation</h2>
+        <ol class="guide-steps">
+          <li><strong>Type your text.</strong> The <span class="ui">Text</span> box under <span class="ui">Create</span>
+            starts with "Hello". Press Enter for a second line; <span class="ui">Line spacing</span> under
+            <span class="ui">Look</span> sets the gap (80% to 220% of the font size).</li>
+          <li><strong>Pick a style.</strong> The three <span class="ui">Style</span> cards each animate their own
+            sample. <em>Brush</em> paints a thick stroke through the middle of each letter. <em>Outline</em> traces the
+            letter's edge, then fades the fill in. <em>Pen</em> writes thin single-line strokes in real pen order.</li>
+          <li><strong>Choose the font.</strong> Brush and Outline use the <span class="ui">Font</span> menu: Poppins
+            SemiBold and Pacifico Script are bundled, or drop a <code>.ttf</code>, <code>.otf</code> or
+            <code>.woff</code> on the drop area (or click <span class="ui">browse…</span>). Pen uses
+            <span class="ui">Pen style</span> instead, with 11 options from "Sans — single stroke" to "Gothic —
+            German".</li>
+          <li><strong>Set the motion.</strong> <span class="ui">Easing</span> has 14 presets, and the small dot beside
+            it shows the curve. <span class="ui">Letter duration</span> runs from 0.1 to 3 seconds per letter.
+            <span class="ui">Letter overlap</span> runs from 0% (every letter at once) through 100% (one after another)
+            to 120% (a short pause between letters). <span class="ui">Letter timing</span> set to
+            <em>Natural</em> gives complex letters more time.</li>
+          <li><strong>Adjust the look.</strong> Set <span class="ui">Color</span>, <span class="ui">Font size</span>
+            (60 to 500), and either <span class="ui">Brush size</span> or <span class="ui">Stroke width</span>,
+            depending on the style. <span class="ui">Background</span> is Transparent or a Color. In Outline style,
+            <span class="ui">Fill details</span> sets when the fill starts and how long it fades, or turns it off.</li>
+          <li><strong>Check it in the player.</strong> Play/pause, restart, scrub, loop, and a preview speed from 0.1×
+            to 3×. Preview speed does not change the export. The line under the Export card shows the canvas size,
+            length, frame rate and Lottie size.</li>
+        </ol>
+        <p>Every slider gets a small reset dot next to its label once you move it. Click the dot to go back to the
+          default.</p>
+
+        <h2 id="export">Export formats</h2>
+        <dl>
+          <dt>Lottie · .json</dt>
+          <dd>A small vector file for Lottie players on the web, iOS and Android, or After Effects through a Lottie
+            importer. <span class="ui">Copy</span> puts the JSON on your clipboard instead of downloading it.</dd>
+          <dt>Video · .mp4</dt>
+          <dd>H.264, encoded in the tab at 0.5×, 1× or 2× size. Always on a solid background: your Background color,
+            or white. Greyed out in browsers without WebCodecs.</dd>
+          <dt>GIF · .gif</dt>
+          <dd>Plays almost anywhere, including chat apps and email. Capped near 30 fps, on a solid background.</dd>
+          <dt>Transparent video · .webm</dt>
+          <dd>VP9 that keeps transparency in Chrome, for laying over footage in an editor. It records in real time, so
+            a 4-second animation takes about 4 seconds.</dd>
+        </dl>
+        <p>Files are named after your text, so "Hello" becomes <code>hello.mp4</code> or
+          <code>hello-lottie.json</code>.</p>
+
+        <h2 id="examples">Five things people make with it</h2>
+        <ul>
+          <li><strong>A YouTube intro title.</strong> Pacifico in Brush style, about 0.75 s per letter at 70% overlap,
+            exported as transparent WebM and dropped over the opening shot.</li>
+          <li><strong>A website hero.</strong> The product name in Outline style as Lottie. It is vector, so it stays
+            sharp at any screen size, and the line under Export shows its size before you download.</li>
+          <li><strong>A handwritten sign-off.</strong> Pen style, Cursive, Natural timing, 100% overlap, one second of
+            End hold.</li>
+          <li><strong>A logo reveal in your brand font.</strong> Upload the company <code>.otf</code>, use Outline with
+            Fill starts at 55%, export MP4 at 2×.</li>
+          <li><strong>An invitation GIF for a group chat.</strong> Two names on two lines in Script, a cream Background
+            color, GIF.</li>
+        </ul>
+
+        <h2 id="tips">Tips and common mistakes</h2>
+        <ul>
+          <li><strong>Letters vanish.</strong> If the font lacks a character, InkFlow skips it and lists it in a warning
+            under the Text box. Pen styles cover only basic Latin letters, digits and punctuation.</li>
+          <li><strong>Everything draws at once.</strong> Overlap is near 0%. Start around 60%.</li>
+          <li><strong>The loop feels abrupt.</strong> Open <span class="ui">Advanced</span> under Motion and raise
+            <span class="ui">End hold</span> (up to 3 s) so the finished word sits on screen.</li>
+          <li><strong>Brush leaves gaps in heavy letters.</strong> Raise Brush size; it is a percentage of each
+            letter's own thickness.</li>
+          <li><strong>Huge files.</strong> Keep it to a few words, drop FPS from 60 to 30, or export at 1× instead of
+            2×.</li>
+        </ul>
+
+        <h2 id="privacy">What stays on your device</h2>
+        <p>InkFlow has no backend. The bundled fonts and pen data load from our site with the page; after that, font
+          parsing, animation and all four encoders run inside your browser tab. A font you upload is read in the tab and
+          never sent anywhere, and neither is your text. InkFlow also saves nothing between visits. The page itself
+          carries ads and a visit counter, as our <a href="/privacy/">privacy policy</a> describes.</p>
+
+        <h2 id="faq">FAQ</h2>
+        <div class="guide-faq">
+          <details>
+            <summary>Is InkFlow free, and is there a watermark?</summary>
+            <p>Yes, it is free with no sign-up, and InkFlow adds no watermark to any export.</p>
+          </details>
+          <details>
+            <summary>Why won't my .woff2 font load?</summary>
+            <p>The picker accepts <code>.ttf</code>, <code>.otf</code> and <code>.woff</code>. Convert the
+              <code>.woff2</code> to one of those first.</p>
+          </details>
+          <details>
+            <summary>Why are some of my letters missing?</summary>
+            <p>The font does not contain them, so they are skipped and listed in a warning. For accented letters or
+              other scripts, use Brush or Outline with a font that includes them.</p>
+          </details>
+          <details>
+            <summary>How do I get a transparent background?</summary>
+            <p>Keep Background on Transparent and export Lottie or Transparent video (.webm) from Chrome. MP4 and GIF
+              always get a solid background.</p>
+          </details>
+          <details>
+            <summary>Does InkFlow save my settings?</summary>
+            <p>No. A reload resets it to "Hello". Keep the exported file and note the settings you liked.</p>
+          </details>
+          <details>
+            <summary>Which settings look most like real handwriting?</summary>
+            <p>Pen style with Script, Script — fine or Cursive, Natural timing, and overlap near 100%.</p>
+          </details>
+          <details>
+            <summary>Can I use any font I own?</summary>
+            <p>Technically yes. Whether you may publish the result depends on the font's license, so check it allows
+              video, logo or app use first.</p>
+          </details>
+        </div>
+
+        <div class="try-banner">
+          <h3>Try <em>InkFlow</em></h3>
+          <p>It opens with "Hello" already writing itself. Change one setting at a time and watch what moves.</p>
+          <a class="btn btn-primary" href="/app/inkflow/">Open InkFlow <span class="btn-arrow">↗</span></a>
+        </div>
+      </div>
+
+      <div class="sp-ad" data-ad="guide-end"></div>
+
+      <div class="article-foot">
+        <a class="back-link" href="/app/inkflow/">← Back to InkFlow</a>
+        <div class="article-tags"><a class="post-tag" href="/mind/introducing-inkflow/">Why we built InkFlow</a></div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© 2026 Sadapanna <img class="foot-icon" src="/assets/brand/icon-192.webp" alt="" width="192"
+          height="186" /> made slowly</span>
+      <nav class="footer-links">
+        <a href="/mind/">Mind</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/backyard/">Backyard</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+
+</html>

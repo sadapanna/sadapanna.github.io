@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What makes text easy to read on a screen (and in a video) · Sadapanna Mind</title>
+  <meta name="description" content="Line length, font size, spacing, contrast, capitals and caption speed all come with real numbers, from the W3C, the BBC, Netflix and decades of reading research. Here they are, checked against their sources, with what each one means for a web page, a slide and a video." />
+  <link rel="canonical" href="https://sadapanna.com/mind/make-text-easy-to-read/" />
+  <meta name="theme-color" content="#ffffff" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Sadapanna" />
+  <meta property="og:title" content="What makes text easy to read on a screen (and in a video)" />
+  <meta property="og:description" content="Line length, font size, spacing, contrast, capitals and caption speed all come with real numbers, from the W3C, the BBC, Netflix and decades of reading research. Here they are, checked against their sources, with what each one means for a web page, a slide and a video." />
+  <meta property="og:url" content="https://sadapanna.com/mind/make-text-easy-to-read/" />
+  <meta property="og:image" content="https://sadapanna.com/assets/brand/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="article:published_time" content="2026-12-08T19:55:00+05:30" />
+  <meta property="article:author" content="Sadapanna" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://sadapanna.com/assets/brand/og-image.png" />
+  <meta name="twitter:title" content="What makes text easy to read on a screen (and in a video)" />
+  <meta name="twitter:description" content="Line length, font size, spacing, contrast, capitals and caption speed all come with real numbers, from the W3C, the BBC, Netflix and decades of reading research. Here they are, checked against their sources, with what each one means for a web page, a slide and a video." />
+
+  <link rel="preload" href="/assets/fonts/madimi-one-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/styles.css?v=14" />
+  <link rel="icon" href="/assets/brand/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/brand/favicon-96.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png" />
+  <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png" />
+
+  <style>
+    /* Inline demos for this post */
+    .prose .cf-fig {
+      margin: 34px 0 36px;
+    }
+
+    .prose .cf-frame {
+      background: #fff;
+      border: 1.5px solid var(--lavender);
+      border-radius: 20px;
+      padding: 18px 14px 12px;
+    }
+
+    .prose .cf-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      font-family: var(--sans);
+    }
+
+    .prose .cf-svg .cf-h2 {
+      font-size: 14px;
+      font-weight: 600;
+      fill: var(--ink);
+    }
+
+    .prose .cf-svg .cf-t {
+      font-size: 12.5px;
+      fill: var(--ink-soft);
+    }
+
+    .prose .cf-svg .cf-v {
+      font-size: 13px;
+      font-weight: 600;
+      fill: var(--ink);
+    }
+
+    .prose .cf-fig figcaption {
+      margin-top: 12px;
+      font-family: var(--sans);
+      font-size: 0.86rem;
+      line-height: 1.55;
+      color: var(--ink-soft);
+    }
+
+    .prose .cf-fig figcaption strong {
+      color: var(--ink);
+    }
+
+    /* contrast ladder */
+    .rd-ladder {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-family: var(--sans);
+    }
+
+    .rd-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #fff;
+      border: 1px solid #efecf9;
+    }
+
+    .rd-row.is-cream {
+      background: #fdf6e3;
+    }
+
+    .rd-sample {
+      font-size: 1.05rem;
+      font-weight: 400;
+      line-height: 1.3;
+    }
+
+    .rd-meta {
+      flex: 0 0 auto;
+      text-align: right;
+      font-size: 0.78rem;
+      line-height: 1.35;
+      color: var(--ink-soft);
+    }
+
+    .rd-meta b {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rd-pass { color: #1d6b40; font-weight: 600; }
+    .rd-fail { color: #a3291f; font-weight: 600; }
+
+    .rd-scenes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .rd-scene {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 62% 42%, #fffdf4 0 13%, transparent 14%),
+        linear-gradient(180deg, #b9d6ef 0%, #e6f0f9 40%, #f7f3ea 56%, #3b4a3c 60%, #263127 100%);
+    }
+
+    .rd-cap {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: max-content;
+      max-width: 90%;
+      font-family: var(--sans);
+      font-weight: 600;
+      font-size: clamp(0.72rem, 2.4vw, 0.95rem);
+      line-height: 1.3;
+      color: #fff;
+      text-align: center;
+      padding: 2px 8px;
+    }
+
+    .rd-cap.has-box {
+      background: rgba(0, 0, 0, 0.78);
+      border-radius: 4px;
+    }
+
+    .rd-scene-label {
+      margin-top: 6px;
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+      text-align: center;
+    }
+
+    @media (max-width: 620px) {
+      .prose .cf-frame {
+        padding: 12px 8px 8px;
+        border-radius: 16px;
+      }
+
+      .rd-row {
+        padding: 9px 10px;
+      }
+
+      .rd-sample {
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "What makes text easy to read on a screen (and in a video)",
+  "description": "Line length, font size, spacing, contrast, capitals and caption speed all come with real numbers, from the W3C, the BBC, Netflix and decades of reading research. Here they are, checked against their sources, with what each one means for a web page, a slide and a video.",
+  "image": "https://sadapanna.com/assets/brand/og-image.png",
+  "datePublished": "2026-12-08T19:55:00+05:30",
+  "dateModified": "2026-12-08T19:55:00+05:30",
+  "author": {
+    "@type": "Organization",
+    "name": "The Sadapanna team",
+    "url": "https://sadapanna.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Sadapanna",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://sadapanna.com/assets/brand/logo-white.png"
+    }
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "Sadapanna Mind",
+    "url": "https://sadapanna.com/mind/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://sadapanna.com/mind/make-text-easy-to-read/"
+  }
+}
+  </script>
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js'
+    data-cf-beacon='{"token": "decf7f7fdb114793be902266b9912861"}'></script>
+  <meta name="google-adsense-account" content="ca-pub-4418409691211102">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4418409691211102" crossorigin="anonymous"></script>
+  <script src="/assets/js/ads.js" defer></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="/">
+        <img class="brand-icon" src="/assets/brand/icon-192.webp" alt="" width="192" height="186" />
+        <span class="brand-word">Sadapanna</span>
+      </a>
+      <nav class="site-nav">
+        <a class="nav-pill" href="/#projects">Projects</a>
+        <a class="nav-pill" href="/yt/">For YouTubers</a>
+        <a class="nav-pill is-active" href="/mind/" aria-current="page">Mind</a>
+        <a class="nav-pill" href="/about/">About</a>
+      </nav>
+      <a class="btn btn-outline header-cta" href="mailto:hello@sadapanna.com">Say hello <span
+          class="btn-arrow">↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <article class="container article">
+      <nav class="breadcrumb">
+        <a href="/mind/">Mind</a><span>/</span>reading
+      </nav>
+
+      <header class="article-header">
+        <div class="post-meta">
+          <span class="post-tag">Design</span>
+          <time class="post-date" datetime="2026-12-08T19:55:00+05:30" data-ts="2026-12-08T19:55:00+05:30">December 8, 2026</time>
+          <span>·</span><span>8 min read</span>
+        </div>
+        <h1>What makes text easy to <em>read</em> on a screen (and in a video)</h1>
+        <p class="article-lede">Line length, font size, spacing, contrast, capitals and caption speed all come with real numbers, from the W3C, the BBC, Netflix and decades of reading research. Here they are, checked against their sources, with what each one means for a web page, a slide and a video.</p>
+        <div class="byline">
+          <img src="/assets/brand/icon-192.webp" alt="" />
+          <div>
+            <div class="byline-name">The Sadapanna team</div>
+            <div class="byline-sub">Published December 8, 2026</div>
+          </div>
+        </div>
+      </header>
+
+      <figure class="article-figure">
+        <div class="figure-frame">👓</div>
+        <figcaption>Readable text isn&#39;t a matter of taste. Most of it comes down to a few numbers you can check.</figcaption>
+      </figure>
+
+      <div class="prose">
+<p>You&#39;ve done it yourself. A video cuts to a card with four lines of text, you start reading, and by the third
+  line it&#39;s gone. You scrub back, pause, read it properly. Most viewers won&#39;t bother. They just miss it.</p>
+
+<p>Text on screens fails in a handful of predictable ways: too much of it, lines too long, letters too small, grey too
+  faint, captions too fast. The useful thing is that nearly every one of these has a number attached, worked out by
+  standards bodies, broadcasters and reading researchers. Here are the ones we use, each checked against its
+  source.</p>
+
+<h2>How fast people <em>actually</em> read</h2>
+<p>Start with speed, because it decides how long text has to stay up. In 2019 the psychologist Marc Brysbaert pooled
+  190 studies of reading rate and found that adults read English non-fiction silently at about 238 words per minute
+  on average, fiction at about 260, and aloud at about 183. That&#39;s well below the 300 words a minute that often
+  gets quoted.</p>
+
+<p>Do the sum for a text card. Forty words at 238 a minute takes an average reader about ten seconds, and that&#39;s
+  a reader who was ready for it, not one whose eyes were on your face a moment ago. Put the card up for four seconds
+  and most of your audience reads less than half.</p>
+
+<p>Captions get stricter numbers, because viewers are splitting attention between words and picture. The BBC&#39;s
+  subtitle guidelines recommend 160 to 180 words per minute, or 0.33 to 0.375 seconds per word. Netflix&#39;s
+  English style guide caps adult subtitles at 20 characters per second and children&#39;s at 17, with at most 42
+  characters per line and two lines on screen.</p>
+
+<figure class="cf-fig">
+  <div class="cf-frame">
+  <svg class="cf-svg" viewBox="0 0 700 292" role="img" aria-labelledby="r1t r1d">
+    <title id="r1t">Minimum time a caption needs on screen</title>
+    <desc id="r1d">At Netflix's adult limit of 20 characters per second, a 20-character caption needs 1.0 second, a full 42-character line needs 2.1 seconds, and a two-line 84-character caption needs 4.2 seconds. At the children's limit of 17 characters per second the same captions need 1.2, 2.5 and 4.9 seconds.</desc>
+    <rect x="190" y="10" width="14" height="14" rx="2" fill="#0072B2" /><text class="cf-t" x="210" y="22">20 characters per second (Netflix, adult)</text><rect x="490" y="10" width="14" height="14" rx="2" fill="#E69F00" /><text class="cf-t" x="510" y="22">17 per second (children)</text>
+    <line x1="190" y1="40" x2="190" y2="262" stroke="#e4e1ee" />
+    <text class="cf-t" x="190" y="282" text-anchor="middle">0 s</text>
+    <line x1="272" y1="40" x2="272" y2="262" stroke="#e4e1ee" />
+    <text class="cf-t" x="272" y="282" text-anchor="middle">1 s</text>
+    <line x1="354" y1="40" x2="354" y2="262" stroke="#e4e1ee" />
+    <text class="cf-t" x="354" y="282" text-anchor="middle">2 s</text>
+    <line x1="436" y1="40" x2="436" y2="262" stroke="#e4e1ee" />
+    <text class="cf-t" x="436" y="282" text-anchor="middle">3 s</text>
+    <line x1="518" y1="40" x2="518" y2="262" stroke="#e4e1ee" />
+    <text class="cf-t" x="518" y="282" text-anchor="middle">4 s</text>
+    <line x1="600" y1="40" x2="600" y2="262" stroke="#e4e1ee" />
+    <text class="cf-t" x="600" y="282" text-anchor="middle">5 s</text>
+    <line x1="682" y1="40" x2="682" y2="262" stroke="#e4e1ee" />
+    <text class="cf-t" x="682" y="282" text-anchor="middle">6 s</text>
+    <text class="cf-h2" x="176" y="68" text-anchor="end">20 characters</text>
+    <text class="cf-t" x="176" y="88" text-anchor="end">a short line</text>
+    <rect x="190" y="52" width="82" height="18" rx="3" fill="#0072B2" />
+    <text class="cf-v" x="280" y="66">1.0 s</text>
+    <rect x="190" y="76" width="96.5" height="18" rx="3" fill="#E69F00" />
+    <text class="cf-v" x="294.5" y="90">1.2 s</text>
+    <text class="cf-h2" x="176" y="140" text-anchor="end">42 characters</text>
+    <text class="cf-t" x="176" y="160" text-anchor="end">one full line</text>
+    <rect x="190" y="124" width="172.2" height="18" rx="3" fill="#0072B2" />
+    <text class="cf-v" x="370.2" y="138">2.1 s</text>
+    <rect x="190" y="148" width="202.6" height="18" rx="3" fill="#E69F00" />
+    <text class="cf-v" x="400.6" y="162">2.5 s</text>
+    <text class="cf-h2" x="176" y="212" text-anchor="end">84 characters</text>
+    <text class="cf-t" x="176" y="232" text-anchor="end">two full lines</text>
+    <rect x="190" y="196" width="344.4" height="18" rx="3" fill="#0072B2" />
+    <text class="cf-v" x="542.4" y="210">4.2 s</text>
+    <rect x="190" y="220" width="405.2" height="18" rx="3" fill="#E69F00" />
+    <text class="cf-v" x="603.2" y="234">4.9 s</text>
+  </svg>
+  </div>
+  <figcaption><strong>The minimum time a caption needs on screen</strong> at Netflix&#39;s reading-speed limits. A full
+    two-line subtitle needs more than four seconds, which is why good captioners trim words instead of
+    rushing them.</figcaption>
+</figure>
+
+<p>Captions aren&#39;t a niche concern either. The BBC says around 10% of broadcast viewers use subtitles regularly,
+  rising to 35% for some online content, and that most of them are not hard of hearing. Burn captions into a Short
+  and you&#39;re writing for a big slice of your audience.</p>
+
+<div class="sp-ad" data-ad="article-mid"></div>
+
+<h2>The <em>measure</em>: how long a line should be</h2>
+<p>Typographers call line length the measure. The most quoted rule comes from Robert Bringhurst&#39;s <em>The
+  Elements of Typographic Style</em>: anything from 45 to 75 characters is widely regarded as a satisfactory line for
+  a single column, and 66 characters, counting letters and spaces, as ideal. The British Dyslexia Association&#39;s
+  style guide puts the optimum at 60 to 70. The W3C&#39;s accessibility guidelines, at their strictest AAA level, set
+  a ceiling of 80 characters (40 for Chinese, Japanese and Korean), because some readers lose their place on long
+  lines when they jump back to find the start of the next one.</p>
+
+<p>The research is more interesting than the rule. Mary Dyson&#39;s 2004 review of on-screen reading studies found
+  that long lines, around 100 characters, were sometimes read faster than short ones, partly because there was less
+  scrolling. But in one of her studies with Mark Haselgrove, readers understood more at 55 characters a line than at
+  100, and across studies people preferred moderate lengths. Speed isn&#39;t the whole story. A line you race through
+  and half-remember is not a win.</p>
+
+<p>On the web, the fix is one line of CSS: <code>max-width: 65ch</code> on your text column. The <code>ch</code> unit
+  is the width of the digit zero in the current font, so this lands close to 65 average characters.</p>
+
+<p>In video, the frame is the measure. The BBC limits online subtitle lines to 68% of the width of a landscape 16:9
+  frame and 90% of a vertical 9:16 one, and offers a rough conversion: 37 characters across a landscape frame comes to
+  about 25 across a vertical one. If your Shorts captions run to 40 characters a line, they&#39;re either tiny or
+  falling off the edges.</p>
+
+<h2>Size and <em>space</em></h2>
+<p>Browsers default body text to 16 pixels, and for long reading that&#39;s a floor, not a target. The BDA recommends
+  12 to 14 point, or 16 to 19 pixels on screen. Research nudges higher. In a CHI 2016 study, Luz Rello, Martin Pielot
+  and Mari-Carmen Marcos tracked readers&#39; eyes on Wikipedia articles set at sizes from 10 to 26 points: readability
+  and comprehension kept improving up to 18 points, and comprehension suffered at 10 and 12. Line spacing mattered
+  much less, as long as it stayed away from the extremes.</p>
+
+<p>For spacing, the W3C&#39;s guidelines are the practical yardstick. At the everyday AA level, a page must keep
+  working when a reader overrides its spacing to a line height of 1.5 times the font size, paragraph spacing of 2
+  times, letter spacing of 0.12 times and word spacing of 0.16 times. At AAA, line spacing should be at least 1.5
+  within paragraphs, and text shouldn&#39;t be justified to both margins.</p>
+
+<p>Video has its own sizing rule, and it has a neat property. The BBC asks for subtitle text sized so each line takes
+  7 to 8% of the video&#39;s height in landscape, and 3.9 to 4.5% in vertical video. On a 1920&times;1080 landscape
+  frame that&#39;s about 76 to 86 pixels per line. On a 1080&times;1920 vertical frame, it&#39;s about 75 to 86 pixels.
+  Same size text, whichever way the phone is held. If your burned-in captions are 40 pixels tall on a 1080p export,
+  they&#39;re about half what a broadcaster would use.</p>
+
+<h2>Contrast, by the <em>numbers</em></h2>
+<p>Contrast is the one rule with a hard pass mark. WCAG success criterion 1.4.3 asks for a contrast ratio of at least
+  4.5:1 between text and its background, or 3:1 for large text, which it defines as 18 point, or 14 point bold
+  (roughly 24 and 18.5 pixels). The stricter AAA level asks for 7:1. The 4.5 isn&#39;t arbitrary: the W3C explains
+  that it starts from a 3:1 baseline for normal vision and makes up for the contrast loss that comes with 20/40
+  vision, which is typical at around 80 years old.</p>
+
+<figure class="cf-fig">
+  <div class="cf-frame">
+    <div class="rd-ladder" role="list">
+      <div class="rd-row" role="listitem">
+        <span class="rd-sample" style="color:#aaaaaa">Can you read this comfortably?</span>
+        <span class="rd-meta"><b>2.32 : 1</b>#AAAAAA on white · <span class="rd-fail">fails</span></span>
+      </div>
+      <div class="rd-row" role="listitem">
+        <span class="rd-sample" style="color:#949494">Can you read this comfortably?</span>
+        <span class="rd-meta"><b>3.03 : 1</b>#949494 · <span class="rd-fail">large text only</span></span>
+      </div>
+      <div class="rd-row" role="listitem">
+        <span class="rd-sample" style="color:#777777">Can you read this comfortably?</span>
+        <span class="rd-meta"><b>4.48 : 1</b>#777777 · <span class="rd-fail">just fails AA</span></span>
+      </div>
+      <div class="rd-row" role="listitem">
+        <span class="rd-sample" style="color:#767676">Can you read this comfortably?</span>
+        <span class="rd-meta"><b>4.54 : 1</b>#767676 · <span class="rd-pass">passes AA</span></span>
+      </div>
+      <div class="rd-row" role="listitem">
+        <span class="rd-sample" style="color:#595959">Can you read this comfortably?</span>
+        <span class="rd-meta"><b>7.00 : 1</b>#595959 · <span class="rd-pass">passes AAA</span></span>
+      </div>
+      <div class="rd-row is-cream" role="listitem">
+        <span class="rd-sample" style="color:#767676">Can you read this comfortably?</span>
+        <span class="rd-meta"><b>4.21 : 1</b>#767676 on cream · <span class="rd-fail">fails</span></span>
+      </div>
+    </div>
+    <div class="rd-scenes">
+      <div>
+        <div class="rd-scene" aria-hidden="true"><span class="rd-cap">Can you read this caption?</span></div>
+        <div class="rd-scene-label">Bare white text over a changing shot</div>
+      </div>
+      <div>
+        <div class="rd-scene" aria-hidden="true"><span class="rd-cap has-box">Can you read this caption?</span></div>
+        <div class="rd-scene-label">The same text on a dark box</div>
+      </div>
+    </div>
+  </div>
+  <figcaption><strong>A contrast ladder, measured with the WCAG formula.</strong> One notch of grey separates a fail
+    from a pass, and a warm cream background quietly pulls a passing grey under the bar. Below: white text over a
+    bright sky and dark ground, with and without a backing box.</figcaption>
+</figure>
+
+<p>Look at how thin the line is. Grey <code>#777777</code> on white comes out at 4.48:1 and fails; <code>#767676</code>,
+  one notch darker, passes at 4.54:1. Now the cream row. Swap white for a soft cream, as the BDA suggests for
+  dyslexic readers, and that same passing grey drops to 4.21:1. If you warm the background, darken the text.</p>
+
+<p>Video breaks the formula, because the background moves. White text that&#39;s easy to read over a dark street
+  vanishes when the shot cuts to sky. That&#39;s why the BBC&#39;s default is white text on a black box: it holds the
+  contrast whatever the footage does. Bare text over footage is a bet.</p>
+
+<h2>Why ALL CAPS <em>slows</em> reading</h2>
+<p>Capitals look loud, which is why thumbnails love them. For anything longer than a few words, they cost time.
+  Studies going back decades found lowercase text read 5 to 10% faster than all capitals, as Kevin Larson sets out in
+  his review of word-recognition research for Microsoft&#39;s typography team.</p>
+
+<blockquote>
+  <p>&ldquo;Lowercase is faster than uppercase because of practice.&rdquo; — Kevin Larson, &ldquo;The Science of Word
+    Recognition&rdquo;</p>
+</blockquote>
+
+<p>That&#39;s the surprising bit. The old explanation was that lowercase words have distinctive outlines, with
+  ascenders and descenders, that we recognise as shapes. Larson argues the evidence points elsewhere: we recognise the
+  letters, all at once, and we&#39;re quicker with lowercase simply because we read so much more of it. The advice
+  comes out the same. Your viewers are trained on lowercase. Save capitals for a two- or three-word label or a
+  thumbnail hook, and set anything longer in sentence case. The BDA&#39;s guide says the same.</p>
+
+<h2>Designing for <em>dyslexic</em> readers</h2>
+<p>The British Dyslexia Association&#39;s style guide is the most practical single reference we know, and nearly
+  everything in it helps every reader. It asks for a plain sans-serif font such as Arial, Verdana, Tahoma, Century
+  Gothic, Trebuchet, Calibri or Open Sans, at 12 to 14 point. It suggests letter spacing of about 35% of the average
+  letter width, word spacing at least 3.5 times the letter spacing, and line spacing of 1.5. Use bold for emphasis,
+  because italics and underlining make letters seem to run together. Avoid capitals for continuous text. Align left,
+  without justifying. Use dark text on a cream or soft pastel background rather than bright white, and avoid green and
+  red or pink, which are hard for colour-blind readers too.</p>
+
+<p>The research mostly backs the font advice. In 2013 Luz Rello and Ricardo Baeza-Yates tracked the eyes of 48
+  dyslexic readers across 12 fonts. Sans-serif, monospaced and upright (roman) fonts helped reading, and italics hurt
+  it. Taking performance and preference together, Helvetica, Courier, Arial, Verdana and Computer Modern Unicode came
+  out best.</p>
+
+<p>What the research doesn&#39;t back is the special dyslexia font. When Jessica Wery and Jennifer Diliberto compared
+  OpenDyslexic with Arial and Times New Roman for children with dyslexia, they found no improvement in reading rate or
+  accuracy, and none of the children said they preferred it. Size, spacing and a calm layout do more than a novelty
+  typeface.</p>
+
+<div class="callout">
+  <span class="callout-icon">📏</span>
+  <p><strong>One setup that suits almost everyone.</strong> A sans-serif at 18 to 19 pixels, line height 1.5, a column
+    of 60 to 70 characters, dark text on an off-white background checked at 4.5:1 or better, left-aligned, bold
+    instead of italics. That sits inside the BDA&#39;s guide and WCAG, and it reads comfortably for everyone
+    else.</p>
+</div>
+
+<h2>Putting it on <em>screen</em></h2>
+<p>For slides and title cards, all of this comes down to less text, bigger. A card you&#39;d read in ten seconds
+  needs ten seconds on screen. If you can&#39;t give it that, cut words, not time.</p>
+
+<p>For captions, break lines where a speaker would pause. Netflix&#39;s guide says to break after punctuation and
+  before conjunctions and prepositions, and never to split an article from its noun or a first name from a surname.
+  Then keep each caption up long enough for its length, using the chart above.</p>
+
+<p>For highlight videos, where an article sits on screen and the camera glides from phrase to phrase, the same reading
+  rate applies to every phrase you light up. Give people time to read it before the camera moves on.</p>
+
+<div class="try-banner">
+  <img src="/app/readflow/assets/icon-192.png" alt="" width="64" height="64" loading="lazy" decoding="async"
+    style="display:block;margin:0 auto 14px;border-radius:16px;" />
+  <h3>Make the article video in <em>ReadFlow</em></h3>
+  <p>Paste your text, pick a page theme, font, size and column width, then mark phrases as beats: the camera pans to
+    each one and the highlight lands. Tap along to your narration to time them, and export MP4, WebM or GIF in 16:9,
+    9:16 or 1:1. Free, and nothing leaves your device.</p>
+  <a class="btn btn-primary" href="/app/readflow/">Open ReadFlow <span class="btn-arrow">↗</span></a>
+</div>
+
+<section class="sources">
+  <h2>Sources</h2>
+  <ol>
+    <li><span class="src-pub">Journal of Memory and Language</span> —
+      <a href="https://doi.org/10.1016/j.jml.2019.104047">Brysbaert, M. (2019). &ldquo;How many words do we read per
+      minute? A review and meta-analysis of reading rate.&rdquo;</a> The 238 and 260 wpm silent and 183 wpm aloud
+      averages.</li>
+    <li><span class="src-pub">BBC</span> —
+      <a href="https://www.bbc.co.uk/accessibility/forproducts/guides/subtitles/">&ldquo;Subtitle Guidelines.&rdquo;</a>
+      Reading rate, line width, font size by aspect ratio, white-on-black, and subtitle usage figures.</li>
+    <li><span class="src-pub">Netflix</span> —
+      <a href="https://partnerhelp.netflixstudios.com/hc/en-us/articles/217350977-English-USA-Timed-Text-Style-Guide">&ldquo;English
+      (USA) Timed Text Style Guide.&rdquo;</a> 42 characters per line, two lines, 20 and 17 characters per second,
+      line-break rules.</li>
+    <li><span class="src-pub">W3C</span> —
+      <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">&ldquo;Understanding success
+      criterion 1.4.3: Contrast (Minimum).&rdquo;</a> The 4.5:1 and 3:1 thresholds and where they come from.</li>
+    <li><span class="src-pub">W3C</span> —
+      <a href="https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html">&ldquo;Understanding success
+      criterion 1.4.8: Visual Presentation.&rdquo;</a> The 80-character line, 1.5 line spacing, no justification.</li>
+    <li><span class="src-pub">W3C</span> —
+      <a href="https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html">&ldquo;Understanding success criterion
+      1.4.12: Text Spacing.&rdquo;</a></li>
+    <li><span class="src-pub">British Dyslexia Association</span> —
+      <a href="https://web.archive.org/web/20250701150153/https://www.bdadyslexia.org.uk/advice/employers/creating-a-dyslexia-friendly-workplace/dyslexia-friendly-style-guide">&ldquo;Dyslexia
+      friendly style guide.&rdquo;</a> Archived copy of the BDA page, which has since moved.</li>
+    <li><span class="src-pub">Behaviour &amp; Information Technology</span> —
+      <a href="https://doi.org/10.1080/01449290410001715714">Dyson, M. C. (2004). &ldquo;How physical text layout
+      affects reading from screen.&rdquo;</a> Review of line-length studies, including Dyson and Haselgrove
+      (2001).</li>
+    <li><span class="src-pub">CHI 2016</span> —
+      <a href="https://doi.org/10.1145/2858036.2858204">Rello, L., Pielot, M. &amp; Marcos, M.-C. &ldquo;Make it big!
+      The effect of font size and line spacing on online readability.&rdquo;</a></li>
+    <li><span class="src-pub">Microsoft Typography</span> —
+      <a href="https://learn.microsoft.com/en-us/typography/develop/word-recognition">Larson, K. &ldquo;The science of
+      word recognition.&rdquo;</a> Uppercase versus lowercase reading speed, and why.</li>
+    <li><span class="src-pub">ASSETS 2013</span> —
+      <a href="https://doi.org/10.1145/2513383.2513447">Rello, L. &amp; Baeza-Yates, R. &ldquo;Good fonts for
+      dyslexia.&rdquo;</a></li>
+    <li><span class="src-pub">Annals of Dyslexia</span> —
+      <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5629233/">Wery, J. J. &amp; Diliberto, J. A. (2017). &ldquo;The
+      effect of a specialized dyslexia font, OpenDyslexic, on reading rate and accuracy.&rdquo;</a></li>
+  </ol>
+</section>
+
+      </div>
+
+      <div class="sp-ad" data-ad="article-end"></div>
+
+      <div class="article-foot">
+        <a class="back-link" href="/mind/">← Back to Mind</a>
+        <div class="article-tags"><span class="post-tag">Design</span><span class="post-tag">Typography</span><span class="post-tag">Accessibility</span><span class="post-tag">How-to</span></div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© 2026 Sadapanna <img class="foot-icon" src="/assets/brand/icon-192.webp" alt="" width="192"
+          height="186" /> made slowly</span>
+      <nav class="footer-links">
+        <a href="/mind/">Mind</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/backyard/">Backyard</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+(function () {
+  function rel(iso) {
+    var t = new Date(iso).getTime();
+    if (isNaN(t)) return null;
+    var d = Date.now() - t;
+    if (d < 0) return null;
+    var m = Math.floor(d / 6e4);
+    if (m < 1) return "just now";
+    if (m < 60) return m + " min" + (m === 1 ? "" : "s") + " ago";
+    var h = Math.floor(m / 60);
+    if (h < 24) return h + " hour" + (h === 1 ? "" : "s") + " ago";
+    return null;
+  }
+  document.querySelectorAll(".post-date[data-ts]").forEach(function (el) {
+    var r = rel(el.getAttribute("data-ts"));
+    if (r) el.textContent = r;
+  });
+})();
+</script>
+</body>
+
+</html>

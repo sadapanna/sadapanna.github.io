@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to make a chart that doesn&#39;t mislead · Sadapanna Mind</title>
+  <meta name="description" content="Most misleading charts aren&#39;t lies. They&#39;re defaults nobody questioned: an axis that starts at 48, a date range that begins in a bad month, two colours that one in twelve men can&#39;t tell apart. Here&#39;s how to catch each one before you export, and the research behind every rule." />
+  <link rel="canonical" href="https://sadapanna.com/mind/charts-that-dont-lie/" />
+  <meta name="theme-color" content="#ffffff" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Sadapanna" />
+  <meta property="og:title" content="How to make a chart that doesn&#39;t mislead" />
+  <meta property="og:description" content="Most misleading charts aren&#39;t lies. They&#39;re defaults nobody questioned: an axis that starts at 48, a date range that begins in a bad month, two colours that one in twelve men can&#39;t tell apart. Here&#39;s how to catch each one before you export, and the research behind every rule." />
+  <meta property="og:url" content="https://sadapanna.com/mind/charts-that-dont-lie/" />
+  <meta property="og:image" content="https://sadapanna.com/assets/brand/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="article:published_time" content="2026-12-08T19:00:00+05:30" />
+  <meta property="article:author" content="Sadapanna" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://sadapanna.com/assets/brand/og-image.png" />
+  <meta name="twitter:title" content="How to make a chart that doesn&#39;t mislead" />
+  <meta name="twitter:description" content="Most misleading charts aren&#39;t lies. They&#39;re defaults nobody questioned: an axis that starts at 48, a date range that begins in a bad month, two colours that one in twelve men can&#39;t tell apart. Here&#39;s how to catch each one before you export, and the research behind every rule." />
+
+  <link rel="preload" href="/assets/fonts/madimi-one-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/styles.css?v=14" />
+  <link rel="icon" href="/assets/brand/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/brand/favicon-96.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png" />
+  <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png" />
+
+  <style>
+    /* Inline chart illustrations for this post */
+    .prose .cf-fig {
+      margin: 34px 0 36px;
+    }
+
+    .prose .cf-frame {
+      background: #fff;
+      border: 1.5px solid var(--lavender);
+      border-radius: 20px;
+      padding: 18px 14px 12px;
+    }
+
+    .prose .cf-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      font-family: var(--sans);
+    }
+
+    .prose .cf-svg .cf-h {
+      font-size: 15px;
+      font-weight: 600;
+      fill: var(--ink);
+    }
+
+    .prose .cf-svg .cf-t {
+      font-size: 12.5px;
+      fill: var(--ink-soft);
+    }
+
+    .prose .cf-svg .cf-v {
+      font-size: 13px;
+      font-weight: 600;
+      fill: var(--ink);
+    }
+
+    .prose .cf-svg .cf-on {
+      paint-order: stroke;
+      stroke: #fff;
+      stroke-width: 3px;
+      stroke-linejoin: round;
+    }
+
+    .prose .cf-fig figcaption {
+      margin-top: 12px;
+      font-family: var(--sans);
+      font-size: 0.86rem;
+      line-height: 1.55;
+      color: var(--ink-soft);
+    }
+
+    .prose .cf-fig figcaption strong {
+      color: var(--ink);
+    }
+
+    @media (max-width: 620px) {
+      .prose .cf-frame {
+        padding: 12px 6px 8px;
+        border-radius: 16px;
+      }
+    }
+  </style>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "How to make a chart that doesn't mislead",
+  "description": "Most misleading charts aren't lies. They're defaults nobody questioned: an axis that starts at 48, a date range that begins in a bad month, two colours that one in twelve men can't tell apart. Here's how to catch each one before you export, and the research behind every rule.",
+  "image": "https://sadapanna.com/assets/brand/og-image.png",
+  "datePublished": "2026-12-08T19:00:00+05:30",
+  "dateModified": "2026-12-08T19:00:00+05:30",
+  "author": {
+    "@type": "Organization",
+    "name": "The Sadapanna team",
+    "url": "https://sadapanna.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Sadapanna",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://sadapanna.com/assets/brand/logo-white.png"
+    }
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "Sadapanna Mind",
+    "url": "https://sadapanna.com/mind/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://sadapanna.com/mind/charts-that-dont-lie/"
+  }
+}
+  </script>
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js'
+    data-cf-beacon='{"token": "decf7f7fdb114793be902266b9912861"}'></script>
+  <meta name="google-adsense-account" content="ca-pub-4418409691211102">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4418409691211102" crossorigin="anonymous"></script>
+  <script src="/assets/js/ads.js" defer></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="/">
+        <img class="brand-icon" src="/assets/brand/icon-192.webp" alt="" width="192" height="186" />
+        <span class="brand-word">Sadapanna</span>
+      </a>
+      <nav class="site-nav">
+        <a class="nav-pill" href="/#projects">Projects</a>
+        <a class="nav-pill" href="/yt/">For YouTubers</a>
+        <a class="nav-pill is-active" href="/mind/" aria-current="page">Mind</a>
+        <a class="nav-pill" href="/about/">About</a>
+      </nav>
+      <a class="btn btn-outline header-cta" href="mailto:hello@sadapanna.com">Say hello <span
+          class="btn-arrow">↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <article class="container article">
+      <nav class="breadcrumb">
+        <a href="/mind/">Mind</a><span>/</span>charts
+      </nav>
+
+      <header class="article-header">
+        <div class="post-meta">
+          <span class="post-tag">Design</span>
+          <time class="post-date" datetime="2026-12-08T19:00:00+05:30" data-ts="2026-12-08T19:00:00+05:30">December 8, 2026</time>
+          <span>·</span><span>8 min read</span>
+        </div>
+        <h1>How to make a chart that doesn&#39;t <em>mislead</em></h1>
+        <p class="article-lede">Most misleading charts aren&#39;t lies. They&#39;re defaults nobody questioned: an axis that starts at 48, a date range that begins in a bad month, two colours that one in twelve men can&#39;t tell apart. Here&#39;s how to catch each one before you export, and the research behind every rule.</p>
+        <div class="byline">
+          <img src="/assets/brand/icon-192.webp" alt="" />
+          <div>
+            <div class="byline-name">The Sadapanna team</div>
+            <div class="byline-sub">Published December 8, 2026</div>
+          </div>
+        </div>
+      </header>
+
+      <figure class="article-figure">
+        <div class="figure-frame">📊</div>
+        <figcaption>Every chart makes its choices before anyone reads it: where the axis starts, which months are in, what each colour means.</figcaption>
+      </figure>
+
+      <div class="prose">
+<p>A friend sent us a draft stat clip for his channel last month. Two thumbnails, tested against each other, and a
+  bar chart of how much of the video people watched after clicking each one. Thumbnail B&#39;s bar towered over A&#39;s,
+  three times as tall. The actual numbers were 50% and 54%.</p>
+
+<p>Nothing in the chart was false. Every label was right. The software had simply started the axis at 48, and he
+  hadn&#39;t noticed. That&#39;s the uncomfortable thing about charts: you can mislead people with perfectly accurate
+  data just by accepting the defaults. And in a video or a slide, nobody studies your axis labels. They get two
+  seconds and a shape, and the shape is the message.</p>
+
+<p>This is the guide we wish he&#39;d had: the common traps, why each one works on the eye, and what to do
+  instead.</p>
+
+<h2>Where the axis <em>starts</em></h2>
+<p>A bar chart shows numbers as lengths. The bar for 54 should be 54/50ths of the bar for 50, about 8% taller. Start
+  the axis at 48 and you&#39;re no longer drawing 50 and 54. You&#39;re drawing 2 and 6, and the eye reads the second
+  bar as three times the first.</p>
+
+<figure class="cf-fig">
+  <div class="cf-frame">
+  <svg class="cf-svg" viewBox="0 0 660 290" role="img" aria-labelledby="f1t f1d">
+    <title id="f1t">The same two numbers drawn with a truncated axis and with a zero baseline</title>
+    <desc id="f1d">Two bar charts of the same data: thumbnail A at 50 percent and thumbnail B at 54 percent. On the left the axis starts at 48, so B's bar is three times as tall as A's. On the right the axis starts at zero, and the bars look nearly equal.</desc>
+    <text class="cf-h" x="10" y="28">Axis starts at 48</text>
+    <line x1="44" y1="248" x2="294" y2="248" stroke="#e4e1ee" />
+    <text class="cf-t" x="36" y="252" text-anchor="end">48</text>
+    <line x1="44" y1="193.7" x2="294" y2="193.7" stroke="#e4e1ee" />
+    <text class="cf-t" x="36" y="197.7" text-anchor="end">50</text>
+    <line x1="44" y1="139.4" x2="294" y2="139.4" stroke="#e4e1ee" />
+    <text class="cf-t" x="36" y="143.4" text-anchor="end">52</text>
+    <line x1="44" y1="85.1" x2="294" y2="85.1" stroke="#e4e1ee" />
+    <text class="cf-t" x="36" y="89.1" text-anchor="end">54</text>
+    <rect x="74" y="193.7" width="70" height="54.3" fill="#56B4E9" />
+    <text class="cf-v" x="109.0" y="185.7" text-anchor="middle">50%</text>
+    <text class="cf-t" x="109.0" y="268" text-anchor="middle">Thumbnail A</text>
+    <rect x="194" y="85.1" width="70" height="162.9" fill="#0072B2" />
+    <text class="cf-v" x="229.0" y="77.1" text-anchor="middle">54%</text>
+    <text class="cf-t" x="229.0" y="268" text-anchor="middle">Thumbnail B</text>
+    <line x1="44" y1="248" x2="294" y2="248" stroke="#1d1b26" stroke-width="1.5" />
+    <text class="cf-h" x="340" y="28">Axis starts at 0</text>
+    <line x1="374" y1="248" x2="624" y2="248" stroke="#e4e1ee" />
+    <text class="cf-t" x="366" y="252" text-anchor="end">0</text>
+    <line x1="374" y1="184.7" x2="624" y2="184.7" stroke="#e4e1ee" />
+    <text class="cf-t" x="366" y="188.7" text-anchor="end">20</text>
+    <line x1="374" y1="121.3" x2="624" y2="121.3" stroke="#e4e1ee" />
+    <text class="cf-t" x="366" y="125.3" text-anchor="end">40</text>
+    <line x1="374" y1="58" x2="624" y2="58" stroke="#e4e1ee" />
+    <text class="cf-t" x="366" y="62" text-anchor="end">60</text>
+    <rect x="404" y="89.7" width="70" height="158.3" fill="#56B4E9" />
+    <text class="cf-v" x="439.0" y="81.7" text-anchor="middle">50%</text>
+    <text class="cf-t" x="439.0" y="268" text-anchor="middle">Thumbnail A</text>
+    <rect x="524" y="77" width="70" height="171" fill="#0072B2" />
+    <text class="cf-v" x="559.0" y="69" text-anchor="middle">54%</text>
+    <text class="cf-t" x="559.0" y="268" text-anchor="middle">Thumbnail B</text>
+    <line x1="374" y1="248" x2="624" y2="248" stroke="#1d1b26" stroke-width="1.5" />
+  </svg>
+  </div>
+  <figcaption><strong>Same two numbers.</strong> On the left the axis starts at 48, so thumbnail B&#39;s bar is three
+    times as tall as A&#39;s. On the right it starts at zero, and an 8% difference looks like an 8%
+    difference.</figcaption>
+</figure>
+
+<p>Edward Tufte, in <em>The Visual Display of Quantitative Information</em>, called the ratio between the effect a
+  graphic shows and the effect in the data its &ldquo;lie factor&rdquo;. The left panel turns an 8% difference into
+  a 200% one. That&#39;s a lie factor of 25.</p>
+
+<p>Does every axis have to start at zero, then? No. Line charts and dot plots show values as position and slope,
+  not length, so there&#39;s no bar for a zero baseline to protect. A fever chart from 36 to 40&nbsp;°C would be
+  useless with zero at the bottom. The rule is about the mark: bars and filled areas need zero; lines and dots need
+  a range you could defend out loud.</p>
+
+<p>That matters more than it sounds. In 2020, Michael Correll, Enrico Bertini and Steven Franconeri found in
+  crowdsourced experiments that truncation made people judge effects as bigger, and not only in bar charts. Visual
+  warnings that the axis had been cut, like a zig-zag break, didn&#39;t remove the exaggeration. Their advice: decide
+  first how big a difference actually matters, then pick the axis so a meaningful change looks meaningful and a
+  trivial one looks trivial.</p>
+
+<div class="sp-ad" data-ad="article-mid"></div>
+
+<h2>Two axes, one story <em>you picked</em></h2>
+<p>A dual-axis chart puts two series with different units on one plot, one read against the left axis and one
+  against the right. It looks efficient. It&#39;s also the most flexible trick in the box, because the two scales
+  are independent. Stretch or slide either one and you can make the lines cross wherever you like, march in step,
+  or drift apart.</p>
+
+<figure class="cf-fig">
+  <div class="cf-frame">
+  <svg class="cf-svg" viewBox="0 0 660 296" role="img" aria-labelledby="f2t f2d">
+    <title id="f2t">One dataset, two dual-axis charts that tell different stories</title>
+    <desc id="f2d">Both panels plot the same eight months: new subscribers rising from 10 thousand to 20 thousand, and uploads per month rising from 3 to 5. On the left both axes run from 0 to 25, so the upload line lies flat near the bottom while subscribers climb. On the right the axes are stretched to fit each series, so the two lines appear to move in lockstep and the dashed upload line seems to drive the subscriber line.</desc>
+    <text class="cf-h" x="10" y="26">Both axes start at 0</text>
+    <line x1="40" y1="226" x2="260" y2="226" stroke="#e4e1ee" />
+    <text class="cf-t" x="34" y="230" text-anchor="end" style="fill:#005A8C">0k</text>
+    <line x1="40" y1="158" x2="260" y2="158" stroke="#e4e1ee" />
+    <text class="cf-t" x="34" y="162" text-anchor="end" style="fill:#005A8C">10k</text>
+    <line x1="40" y1="90" x2="260" y2="90" stroke="#e4e1ee" />
+    <text class="cf-t" x="34" y="94" text-anchor="end" style="fill:#005A8C">20k</text>
+    <text class="cf-t" x="266" y="230" style="fill:#A3470A">0</text>
+    <text class="cf-t" x="266" y="162" style="fill:#A3470A">10</text>
+    <text class="cf-t" x="266" y="94" style="fill:#A3470A">20</text>
+    <line x1="40" y1="226" x2="260" y2="226" stroke="#1d1b26" stroke-width="1.5" />
+    <polyline points="40,158 71.4,151.2 102.9,137.6 134.3,130.8 165.7,124 197.1,110.4 228.6,103.6 260,90" fill="none" stroke="#0072B2" stroke-width="3" stroke-linejoin="round" />
+    <polyline points="40,205.6 71.4,205.6 102.9,198.8 134.3,198.8 165.7,198.8 197.1,192 228.6,192 260,192" fill="none" stroke="#D55E00" stroke-width="3" stroke-dasharray="7 5" stroke-linejoin="round" />
+    <text class="cf-t" x="40" y="244" text-anchor="middle">Jan</text>
+    <text class="cf-t" x="260" y="244" text-anchor="middle">Aug</text>
+    <text class="cf-h" x="340" y="26">Each axis stretched to fit</text>
+    <line x1="370" y1="201.7" x2="590" y2="201.7" stroke="#e4e1ee" />
+    <text class="cf-t" x="364" y="205.7" text-anchor="end" style="fill:#005A8C">10k</text>
+    <line x1="370" y1="141" x2="590" y2="141" stroke="#e4e1ee" />
+    <text class="cf-t" x="364" y="145" text-anchor="end" style="fill:#005A8C">15k</text>
+    <line x1="370" y1="80.3" x2="590" y2="80.3" stroke="#e4e1ee" />
+    <text class="cf-t" x="364" y="84.3" text-anchor="end" style="fill:#005A8C">20k</text>
+    <text class="cf-t" x="596" y="201.7" style="fill:#A3470A">3</text>
+    <text class="cf-t" x="596" y="145" style="fill:#A3470A">4</text>
+    <text class="cf-t" x="596" y="88.3" style="fill:#A3470A">5</text>
+    <line x1="370" y1="226" x2="590" y2="226" stroke="#1d1b26" stroke-width="1.5" />
+    <polyline points="370,201.7 401.4,189.6 432.9,165.3 464.3,153.1 495.7,141 527.1,116.7 558.6,104.6 590,80.3" fill="none" stroke="#0072B2" stroke-width="3" stroke-linejoin="round" />
+    <polyline points="370,197.7 401.4,197.7 432.9,141 464.3,141 495.7,141 527.1,84.3 558.6,84.3 590,84.3" fill="none" stroke="#D55E00" stroke-width="3" stroke-dasharray="7 5" stroke-linejoin="round" />
+    <text class="cf-t" x="370" y="244" text-anchor="middle">Jan</text>
+    <text class="cf-t" x="590" y="244" text-anchor="middle">Aug</text>
+    <line x1="40" y1="276" x2="70" y2="276" stroke="#0072B2" stroke-width="3" /><text class="cf-t" x="78" y="280">New subscribers (left axis, thousands)</text><line x1="360" y1="276" x2="390" y2="276" stroke="#D55E00" stroke-width="3" stroke-dasharray="7 5" /><text class="cf-t" x="398" y="280">Uploads per month (right axis)</text>
+  </svg>
+  </div>
+  <figcaption><strong>Same data both times.</strong> On the left, uploads barely move while new subscribers double. On
+    the right, each axis is stretched to fill the panel, and the two lines move together as if uploads were driving
+    the growth. That lockstep is a product of where we put the axes, not of the data.</figcaption>
+</figure>
+
+<blockquote>
+  <p>&ldquo;We can make all kinds of statements with our two data sets if we just tweak the scales a little
+    bit.&rdquo; — Lisa Charlotte Muth, Datawrapper</p>
+</blockquote>
+
+<p>People struggle with these charts even when nobody is trying to fool them. When Petra Isenberg and colleagues
+  compared ways of showing data at two scales in 2011, the superimposed version, the classic dual-axis overlay, did
+  worst on both accuracy and time.</p>
+
+<p>The fixes are plain. Stack two small charts sharing one time axis. Or, if change is what you care about, index both
+  series to 100 at the start and plot them on one scale. Then the comparison is honest: subscribers up 100%, uploads
+  up 67%.</p>
+
+<h2>What the eye reads well, and what it <em>guesses</em></h2>
+<p>In 1984 the statisticians William Cleveland and Robert McGill set out a ranking of the basic visual judgements
+  people make when they read a graph, and tested key parts of it in experiments. Position along a common scale came
+  first. Then position on separate, unaligned scales. Then length, direction and angle. Then area. Then volume and
+  curvature, and last of all shading and colour saturation. In 2010 Jeffrey Heer and Michael Bostock repeated the
+  core experiments with crowdsourced participants and got results that matched the earlier work.</p>
+
+<p>This is why a plain bar chart beats almost anything for comparing a handful of numbers. It&#39;s also why bubbles
+  mislead without anyone meaning to: double a circle&#39;s radius and its area goes up four times, so a value twice as
+  big looks four times as big. Scale the area, never the radius.</p>
+
+<p>Pies have a more specific weakness. In 2016 Drew Skau and Robert Kosara isolated each cue a slice gives you: its
+  angle at the centre, its outer arc, and its area. Angle was the weakest; charts showing only the angle did much
+  worse than the rest. People seem to read pies mostly by arc and area. On a flat pie all three agree. Tilt it into
+  3D and they stop agreeing.</p>
+
+<figure class="cf-fig">
+  <div class="cf-frame">
+  <svg class="cf-svg" viewBox="0 0 660 290" role="img" aria-labelledby="f3t f3d">
+    <title id="f3t">A flat pie and a tilted 3D pie of the same four numbers</title>
+    <desc id="f3d">Both pies show four slices: 26, 26, 22 and 26 percent. In the flat pie the 22 percent slice at the bottom is visibly the smallest. In the tilted 3D pie the same 22 percent slice faces the viewer, gains a thick coloured side wall, and covers more coloured area than any other slice.</desc>
+    <text class="cf-h" x="150" y="28" text-anchor="middle">Flat</text>
+    <text class="cf-h" x="495" y="28" text-anchor="middle">Tilted, with depth</text>
+    <path d="M150,150 L80.7,85 A95,95 0 0 1 219.3,85 Z" fill="#0072B2" stroke="#fff" stroke-width="2" />
+    <text class="cf-v cf-on" x="150" y="98" text-anchor="middle">26%</text>
+    <path d="M150,150 L219.3,85 A95,95 0 0 1 210.6,223.2 Z" fill="#E69F00" stroke="#fff" stroke-width="2" />
+    <text class="cf-v cf-on" x="206.9" y="158.6" text-anchor="middle">26%</text>
+    <path d="M150,150 L210.6,223.2 A95,95 0 0 1 89.4,223.2 Z" fill="#D55E00" stroke="#fff" stroke-width="2" />
+    <text class="cf-v cf-on" x="150" y="212" text-anchor="middle">22%</text>
+    <path d="M150,150 L89.4,223.2 A95,95 0 0 1 80.7,85 Z" fill="#009E73" stroke="#fff" stroke-width="2" />
+    <text class="cf-v cf-on" x="93.1" y="158.6" text-anchor="middle">26%</text>
+    <polygon points="615,135 614.9,136.8 614.7,138.7 614.3,140.5 613.7,142.3 613,144.1 612.1,145.9 611.1,147.7 609.9,149.5 608.5,151.2 607,152.9 605.4,154.6 603.6,156.3 601.6,157.9 599.5,159.5 597.3,161.1 595,162.7 592.5,164.2 589.8,165.6 587.1,167.1 584.2,168.5 581.2,169.8 578.1,171.1 574.8,172.3 571.5,173.5 571.5,203.5 574.8,202.3 578.1,201.1 581.2,199.8 584.2,198.5 587.1,197.1 589.8,195.6 592.5,194.2 595,192.7 597.3,191.1 599.5,189.5 601.6,187.9 603.6,186.3 605.4,184.6 607,182.9 608.5,181.2 609.9,179.5 611.1,177.7 612.1,175.9 613,174.1 613.7,172.3 614.3,170.5 614.7,168.7 614.9,166.8 615,165" fill="#a57200" stroke="#fff" stroke-width="1" />
+    <polygon points="571.5,173.5 566,175.3 560.4,176.9 554.5,178.4 548.4,179.8 542.1,181 535.6,182 529.1,182.9 522.4,183.7 515.6,184.3 508.8,184.7 501.9,184.9 495,185 488.1,184.9 481.2,184.7 474.4,184.3 467.6,183.7 460.9,182.9 454.4,182 447.9,181 441.6,179.8 435.5,178.4 429.6,176.9 424,175.3 418.5,173.5 418.5,203.5 424,205.3 429.6,206.9 435.5,208.4 441.6,209.8 447.9,211 454.4,212 460.9,212.9 467.6,213.7 474.4,214.3 481.2,214.7 488.1,214.9 495,215 501.9,214.9 508.8,214.7 515.6,214.3 522.4,213.7 529.1,212.9 535.6,212 542.1,211 548.4,209.8 554.5,208.4 560.4,206.9 566,205.3 571.5,203.5" fill="#994300" stroke="#fff" stroke-width="1" />
+    <polygon points="418.5,173.5 415.2,172.3 411.9,171.1 408.8,169.8 405.8,168.5 402.9,167.1 400.2,165.6 397.5,164.2 395,162.7 392.7,161.1 390.5,159.5 388.4,157.9 386.4,156.3 384.6,154.6 383,152.9 381.5,151.2 380.1,149.5 378.9,147.7 377.9,145.9 377,144.1 376.3,142.3 375.7,140.5 375.3,138.7 375.1,136.8 375,135 375,165 375.1,166.8 375.3,168.7 375.7,170.5 376.3,172.3 377,174.1 377.9,175.9 378.9,177.7 380.1,179.5 381.5,181.2 383,182.9 384.6,184.6 386.4,186.3 388.4,187.9 390.5,189.5 392.7,191.1 395,192.7 397.5,194.2 400.2,195.6 402.9,197.1 405.8,198.5 408.8,199.8 411.9,201.1 415.2,202.3 418.5,203.5" fill="#007152" stroke="#fff" stroke-width="1" />
+    <path d="M495,135 L407.5,100.8 A120,50 0 0 1 582.5,100.8 Z" fill="#0072B2" stroke="#fff" stroke-width="2" />
+    <path d="M495,135 L582.5,100.8 A120,50 0 0 1 571.5,173.5 Z" fill="#E69F00" stroke="#fff" stroke-width="2" />
+    <path d="M495,135 L571.5,173.5 A120,50 0 0 1 418.5,173.5 Z" fill="#D55E00" stroke="#fff" stroke-width="2" />
+    <path d="M495,135 L418.5,173.5 A120,50 0 0 1 407.5,100.8 Z" fill="#009E73" stroke="#fff" stroke-width="2" />
+    <text class="cf-v cf-on" x="495" y="109" text-anchor="middle">26%</text>
+    <text class="cf-v cf-on" x="569.3" y="141.9" text-anchor="middle">26%</text>
+    <text class="cf-v cf-on" x="495" y="171" text-anchor="middle">22%</text>
+    <text class="cf-v cf-on" x="420.7" y="141.9" text-anchor="middle">26%</text>
+    <text class="cf-t" x="495" y="272" text-anchor="middle">Front slice: 22% of the data, 33.5% of the ink</text>
+    <text class="cf-t" x="150" y="272" text-anchor="middle">Bottom slice: 22% of the data, 22% of the ink</text>
+  </svg>
+  </div>
+  <figcaption><strong>We measured the coloured area in our own drawing.</strong> In the tilted pie, the 22% slice
+    at the front covers 33.5% of the coloured ink, because it gets the widest stretch of the front wall. The 26% slice at the
+    back covers 18.8%. Spin the same pie and a different slice wins.</figcaption>
+</figure>
+
+<p>The depth adds a wall of colour only to the front slices, and our drawing isn&#39;t extreme: the wall is an eighth
+  of the pie&#39;s width. If the part-of-a-whole is the point, use a flat pie with a few labelled slices. If comparing
+  the parts is the point, use bars.</p>
+
+<h2>The time window <em>is</em> the claim</h2>
+<p>Every line chart starts somewhere, and the start date is an argument. &ldquo;Up 40% since March&rdquo; sounds like
+  growth. If March was the worst month of the year, it&#39;s a recovery to where you already were. The same series
+  can show a crash, a boom or a flat line depending on which twelve months you crop.</p>
+
+<p>The habit that prevents this is dull and effective. Look at the longest history you have before you crop. If
+  your window starts at a peak or a trough, widen it or say so on screen. If the number is seasonal, like sales
+  before Diwali, compare it with the same period a year earlier, not the month before. And keep one window across
+  every chart in a video.</p>
+
+<h2>Totals, or <em>per person</em>?</h2>
+<p>Big places have more of everything. A map of the total number of anything, whether crimes, cafés or YouTube
+  subscribers, tends to be a map of where people live. Totals answer &ldquo;where is there most of this?&rdquo; Rates
+  answer &ldquo;where is this most common?&rdquo; Those are different questions.</p>
+
+<p>A quick example with made-up round numbers. City A records 1,200 cases of something among 4 million people. Town
+  B records 300 among half a million. A&#39;s total is four times B&#39;s. But per 100,000 residents, A has 30 and B
+  has 60: B&#39;s rate is double. Neither number is wrong. The chart goes wrong only when it answers a question your
+  viewer didn&#39;t ask. Say which one you&#39;re showing in the title (&ldquo;per 100,000 residents&rdquo;), and use
+  the same denominator everywhere.</p>
+
+<h2>Colour that <em>everyone</em> can read</h2>
+<p>About 1 in 12 men and 1 in 200 women have some form of colour vision deficiency, according to the charity Colour
+  Blind Awareness, and red&ndash;green types are the most common. Out of 10,000 men watching, more than 800 may see
+  your red &ldquo;loss&rdquo; line and green &ldquo;profit&rdquo; line as the same muddy colour.</p>
+
+<p>Masataka Okabe and Kei Ito, two scientists who are themselves colour-blind, wrote the guide many designers still
+  rely on. Their first rule: don&#39;t carry information by colour alone. Pair it with a dashed line, a marker shape
+  or, best of all, a label written right on the chart instead of a legend matched by hue. The W3C&#39;s web
+  accessibility guidelines make this a baseline requirement (success criterion 1.4.1).</p>
+
+<p>For the colours themselves, the digital version of Okabe and Ito&#39;s palette ships in many plotting tools: orange
+  <code>#E69F00</code>, sky blue <code>#56B4E9</code>, bluish green <code>#009E73</code>, yellow
+  <code>#F0E442</code>, blue <code>#0072B2</code>, vermilion <code>#D55E00</code>, reddish purple
+  <code>#CC79A7</code>, and black. The charts on this page use it.</p>
+
+<div class="callout">
+  <span class="callout-icon">🩶</span>
+  <p><strong>The grey test.</strong> Turn on your phone&#39;s greyscale filter (it&#39;s in the accessibility
+    settings), look at the chart and cover the legend with your thumb. If two series become the same grey, or you
+    can&#39;t tell the lines apart, add a dash, a marker or a direct label. It isn&#39;t a true colour-blindness
+    simulation, but it catches the worst clashes in ten seconds.</p>
+</div>
+
+<h2>When the chart <em>moves</em></h2>
+<p>Bar chart races, lines drawing themselves and counters ticking up are a big part of why stat clips work on
+  YouTube. They also add a new way to mislead: time. In a 2008 study, George Robertson and colleagues found animation
+  was the least effective way to analyse trends; static views were faster, and small multiples more accurate.
+  Participants found the animation enjoyable and exciting, but it led to many errors. Animation is for telling a
+  story you already understand, not for asking viewers to find one.</p>
+
+<p><strong>Keep the scale still.</strong> If the axis rescales while the bars grow, the viewer can&#39;t tell whether
+  the data changed or the ruler did. Jeffrey Heer and George Robertson&#39;s experiments on animated transitions point
+  to avoiding axis rescaling where you can; where you can&#39;t, keep gridlines on screen as landmarks and rescale in
+  its own step. In a bar chart race, an axis that resets to the leader every frame makes a growing bar look as if
+  it&#39;s standing still.</p>
+
+<p><strong>Pace it for reading.</strong> Heer and Robertson suggest transitions of around a second. Then hold. A value
+  that lands and vanishes hasn&#39;t been communicated; keep the final frame up as long as it takes you to read every
+  label aloud, and a beat longer.</p>
+
+<p><strong>Move one thing at a time.</strong> Their participants preferred staged animations, axis first and values
+  second, over everything changing at once. If the counter, the bars and the camera all move together, the viewer
+  watches the camera.</p>
+
+<h2>A last check before you <em>export</em></h2>
+<p>We run five questions over every chart we make:</p>
+
+<ul>
+  <li>If someone sees this for two seconds, do they come away with the right size of difference?</li>
+  <li>Do the bars start at zero, and is every other axis range one I could defend out loud?</li>
+  <li>Would a longer or different time window change the story?</li>
+  <li>Am I showing totals when the question is about rates, or the other way round?</li>
+  <li>Does it still work in greyscale, with the legend covered?</li>
+</ul>
+
+<p>If any answer makes you wince, the fix is usually a smaller, plainer chart. Honest charts are rarely the flashiest
+  thing in the edit. They&#39;re the ones nobody has to correct in the comments.</p>
+
+<div class="try-banner">
+  <img src="/app/chartflow/assets/icon-192.png" alt="" width="64" height="64" loading="lazy" decoding="async"
+    style="display:block;margin:0 auto 14px;border-radius:16px;" />
+  <h3>Make the stat clip in <em>ChartFlow</em></h3>
+  <p>Our free in-browser maker for animated chart videos. Nine chart types, palettes checked so neighbouring colours
+    stay apart for colour-blind viewers, values labelled on the chart, and MP4, GIF or transparent exports. Your data
+    never leaves your device.</p>
+  <a class="btn btn-primary" href="/app/chartflow/">Open ChartFlow <span class="btn-arrow">↗</span></a>
+</div>
+
+<section class="sources">
+  <h2>Sources</h2>
+  <ol>
+    <li><span class="src-pub">Journal of the American Statistical Association</span> —
+      <a href="https://doi.org/10.1080/01621459.1984.10478080">Cleveland, W. S. &amp; McGill, R. (1984). &ldquo;Graphical
+      perception: theory, experimentation, and application to the development of graphical methods.&rdquo;</a> The
+      ranking of elementary perceptual tasks.</li>
+    <li><span class="src-pub">CHI 2010</span> —
+      <a href="https://homes.cs.washington.edu/~jheer/files/2010-MTurk-CHI.pdf">Heer, J. &amp; Bostock, M.
+      &ldquo;Crowdsourcing graphical perception: using Mechanical Turk to assess visualization design.&rdquo;</a>
+      Replication of Cleveland and McGill&#39;s experiments.</li>
+    <li><span class="src-pub">CHI 2020</span> —
+      <a href="https://arxiv.org/abs/1907.02035">Correll, M., Bertini, E. &amp; Franconeri, S. &ldquo;Truncating the
+      y-axis: threat or menace?&rdquo;</a> Truncation inflates perceived effect size, even with break marks.</li>
+    <li><span class="src-pub">IEEE TVCG</span> —
+      <a href="https://www.lri.fr/~isenberg/publications/papers/Isenberg_2011_ASO.pdf">Isenberg, P., Bezerianos, A.,
+      Dragicevic, P. &amp; Fekete, J.-D. (2011). &ldquo;A study on dual-scale data charts.&rdquo;</a> Superimposed
+      dual-scale charts performed worst.</li>
+    <li><span class="src-pub">Datawrapper</span> —
+      <a href="https://www.datawrapper.de/blog/dualaxis">Muth, L. C. (2018). &ldquo;Why not to use two axes, and what
+      to use instead.&rdquo;</a> The source of the quote above, plus alternatives.</li>
+    <li><span class="src-pub">Computer Graphics Forum</span> —
+      <a href="https://doi.org/10.1111/cgf.12888">Skau, D. &amp; Kosara, R. (2016). &ldquo;Arcs, angles, or areas:
+      individual data encodings in pie and donut charts.&rdquo;</a> See also Kosara&#39;s
+      <a href="https://eagereyes.org/blog/2016/an-illustrated-tour-of-the-pie-chart-study-results">illustrated summary
+      of the results</a>.</li>
+    <li><span class="src-pub">IEEE TVCG</span> —
+      <a href="https://faculty.cc.gatech.edu/~stasko/papers/infovis08-anim.pdf">Robertson, G., Fernandez, R., Fisher,
+      D., Lee, B. &amp; Stasko, J. (2008). &ldquo;Effectiveness of animation in trend visualization.&rdquo;</a></li>
+    <li><span class="src-pub">IEEE TVCG</span> —
+      <a href="https://homes.cs.washington.edu/~jheer/files/2007-AnimatedTrans-InfoVis.pdf">Heer, J. &amp; Robertson,
+      G. (2007). &ldquo;Animated transitions in statistical data graphics.&rdquo;</a> Staging, timing and axis
+      rescaling.</li>
+    <li><span class="src-pub">Okabe &amp; Ito</span> —
+      <a href="https://jfly.uni-koeln.de/color/">&ldquo;Color Universal Design: how to make figures and presentations
+      that are friendly to colorblind people.&rdquo;</a> The palette and the rule against colour-only coding.</li>
+    <li><span class="src-pub">Colour Blind Awareness</span> —
+      <a href="https://www.colourblindawareness.org/colour-blindness/">&ldquo;What is colour blindness?&rdquo;</a>
+      Prevalence figures for men and women.</li>
+    <li><span class="src-pub">W3C</span> —
+      <a href="https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html">&ldquo;Understanding success criterion
+      1.4.1: Use of Color.&rdquo;</a></li>
+  </ol>
+</section>
+
+      </div>
+
+      <div class="sp-ad" data-ad="article-end"></div>
+
+      <div class="article-foot">
+        <a class="back-link" href="/mind/">← Back to Mind</a>
+        <div class="article-tags"><span class="post-tag">Design</span><span class="post-tag">Data</span><span class="post-tag">How-to</span></div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© 2026 Sadapanna <img class="foot-icon" src="/assets/brand/icon-192.webp" alt="" width="192"
+          height="186" /> made slowly</span>
+      <nav class="footer-links">
+        <a href="/mind/">Mind</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/backyard/">Backyard</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+(function () {
+  function rel(iso) {
+    var t = new Date(iso).getTime();
+    if (isNaN(t)) return null;
+    var d = Date.now() - t;
+    if (d < 0) return null;
+    var m = Math.floor(d / 6e4);
+    if (m < 1) return "just now";
+    if (m < 60) return m + " min" + (m === 1 ? "" : "s") + " ago";
+    var h = Math.floor(m / 60);
+    if (h < 24) return h + " hour" + (h === 1 ? "" : "s") + " ago";
+    return null;
+  }
+  document.querySelectorAll(".post-date[data-ts]").forEach(function (el) {
+    var r = rel(el.getAttribute("data-ts"));
+    if (r) el.textContent = r;
+  });
+})();
+</script>
+</body>
+
+</html>

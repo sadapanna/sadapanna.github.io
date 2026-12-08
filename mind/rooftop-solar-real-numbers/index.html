@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rooftop solar for an Indian home: the real numbers · Sadapanna Mind</title>
+  <meta name="description" content="What PM Surya Ghar actually pays, how many kilowatts a home needs, what a 3 kW system costs in 2026, how net metering changes from state to state, and a worked payback for a 300-unit-a-month household, with every assumption shown." />
+  <link rel="canonical" href="https://sadapanna.com/mind/rooftop-solar-real-numbers/" />
+  <meta name="theme-color" content="#ffffff" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Sadapanna" />
+  <meta property="og:title" content="Rooftop solar for an Indian home: the real numbers" />
+  <meta property="og:description" content="What PM Surya Ghar actually pays, how many kilowatts a home needs, what a 3 kW system costs in 2026, how net metering changes from state to state, and a worked payback for a 300-unit-a-month household, with every assumption shown." />
+  <meta property="og:url" content="https://sadapanna.com/mind/rooftop-solar-real-numbers/" />
+  <meta property="og:image" content="https://sadapanna.com/assets/brand/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="article:published_time" content="2026-12-08T21:10:00+05:30" />
+  <meta property="article:author" content="Sadapanna" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://sadapanna.com/assets/brand/og-image.png" />
+  <meta name="twitter:title" content="Rooftop solar for an Indian home: the real numbers" />
+  <meta name="twitter:description" content="What PM Surya Ghar actually pays, how many kilowatts a home needs, what a 3 kW system costs in 2026, how net metering changes from state to state, and a worked payback for a 300-unit-a-month household, with every assumption shown." />
+
+  <link rel="preload" href="/assets/fonts/madimi-one-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/styles.css?v=14" />
+  <link rel="icon" href="/assets/brand/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/brand/favicon-96.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png" />
+  <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png" />
+
+  <style>
+    .prose .table-wrap {
+      margin: 8px 0 32px;
+      overflow-x: auto;
+      border: 1.5px solid var(--lavender);
+      border-radius: 16px;
+    }
+
+    .prose table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--sans);
+      font-size: 0.92rem;
+      line-height: 1.45;
+      min-width: 520px;
+    }
+
+    .prose caption {
+      caption-side: bottom;
+      text-align: left;
+      padding: 10px 16px 12px;
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+    }
+
+    .prose th,
+    .prose td {
+      padding: 12px 16px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--lavender);
+    }
+
+    .prose thead th {
+      background: var(--lavender-soft);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .prose tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .prose .sum-lines {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9rem;
+      line-height: 1.7;
+      background: var(--lavender-soft);
+      border-radius: 16px;
+      padding: 18px 22px;
+      margin: 0 0 24px;
+      white-space: pre-wrap;
+      color: var(--ink);
+    }
+  </style>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Rooftop solar for an Indian home: the real numbers",
+  "description": "What PM Surya Ghar actually pays, how many kilowatts a home needs, what a 3 kW system costs in 2026, how net metering changes from state to state, and a worked payback for a 300-unit-a-month household, with every assumption shown.",
+  "image": "https://sadapanna.com/assets/brand/og-image.png",
+  "datePublished": "2026-12-08T21:10:00+05:30",
+  "dateModified": "2026-12-08T21:10:00+05:30",
+  "author": {
+    "@type": "Organization",
+    "name": "The Sadapanna team",
+    "url": "https://sadapanna.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Sadapanna",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://sadapanna.com/assets/brand/logo-white.png"
+    }
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "Sadapanna Mind",
+    "url": "https://sadapanna.com/mind/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://sadapanna.com/mind/rooftop-solar-real-numbers/"
+  }
+}
+  </script>
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js'
+    data-cf-beacon='{"token": "decf7f7fdb114793be902266b9912861"}'></script>
+  <meta name="google-adsense-account" content="ca-pub-4418409691211102">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4418409691211102" crossorigin="anonymous"></script>
+  <script src="/assets/js/ads.js" defer></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="/">
+        <img class="brand-icon" src="/assets/brand/icon-192.webp" alt="" width="192" height="186" />
+        <span class="brand-word">Sadapanna</span>
+      </a>
+      <nav class="site-nav">
+        <a class="nav-pill" href="/#projects">Projects</a>
+        <a class="nav-pill" href="/yt/">For YouTubers</a>
+        <a class="nav-pill is-active" href="/mind/" aria-current="page">Mind</a>
+        <a class="nav-pill" href="/about/">About</a>
+      </nav>
+      <a class="btn btn-outline header-cta" href="mailto:hello@sadapanna.com">Say hello <span
+          class="btn-arrow">↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <article class="container article">
+      <nav class="breadcrumb">
+        <a href="/mind/">Mind</a><span>/</span>numbers
+      </nav>
+
+      <header class="article-header">
+        <div class="post-meta">
+          <span class="post-tag">Energy</span>
+          <time class="post-date" datetime="2026-12-08T21:10:00+05:30" data-ts="2026-12-08T21:10:00+05:30">December 8, 2026</time>
+          <span>·</span><span>9 min read</span>
+        </div>
+        <h1>Rooftop solar for an Indian home: the real <em>numbers</em></h1>
+        <p class="article-lede">What PM Surya Ghar actually pays, how many kilowatts a home needs, what a 3 kW system costs in 2026, how net metering changes from state to state, and a worked payback for a 300-unit-a-month household, with every assumption shown.</p>
+        <div class="byline">
+          <img src="/assets/brand/icon-192.webp" alt="" />
+          <div>
+            <div class="byline-name">The Sadapanna team</div>
+            <div class="byline-sub">Published December 8, 2026</div>
+          </div>
+        </div>
+      </header>
+
+      <figure class="article-figure">
+        <div class="figure-frame">☀️</div>
+        <figcaption>Three kilowatts of panels need roughly 30 to 36 square metres of roof that no shadow ever touches. That one condition decides more than any brochure.</figcaption>
+      </figure>
+
+      <div class="prose">
+<p>The May bill arrives folded inside the newspaper. Three hundred and some units,
+  because the cooler has been running since March and the fan never stops. Two
+  terraces down, a neighbour's water tank now sits beside a tilted blue frame of
+  panels, and he tells anyone who asks that his bill is "almost zero". You want to
+  know if that is true for your house. You also want to know what it costs, who pays
+  for what, and what nobody mentions until after the panels are bolted down.</p>
+
+<p>We wanted the same answers, so we read the scheme's guidelines, the ministry's
+  press notes and a few months of news, then sat down with a calculator. Everything
+  below comes from a source listed at the end or is clearly marked as our
+  assumption.</p>
+
+<div class="key-points">
+  <p class="eyebrow">The short version</p>
+  <ul>
+    <li>The central subsidy is ₹30,000 per kW for the first 2 kW and ₹18,000 for the
+      third, capped at ₹78,000 (₹85,800 in hill, North-East and island
+      regions).</li>
+    <li>Sizing shortcut: monthly units ÷ 100 ≈ kilowatts. A 300-unit home needs
+      about 3 kW and 30–36 m² of shadow-free roof.</li>
+    <li>A typical 3 kW system cost ₹1.5–2 lakh in 2026 before subsidy. In our
+      example it pays for itself in under four and a half years.</li>
+    <li>Net metering rules belong to your state and can change. Shade, slow net
+      meters and weak vendors are where it usually goes wrong.</li>
+  </ul>
+</div>
+
+<h2>What the government actually <em>pays</em></h2>
+
+<p>PM Surya Ghar: Muft Bijli Yojana was launched on 13 February 2024 with an
+  outlay of ₹75,021 crore and a target of one crore homes. Its guidelines run the
+  scheme until 31 March 2027, so as of December 2026 the window is open but
+  closing. Uptake has been quick: in August 2026 the Ministry of New and Renewable
+  Energy (MNRE) said more than 50.6 lakh households had installed systems.</p>
+
+<p>The subsidy is counted on panel capacity, not inverter size. You get ₹30,000
+  per kW for the first 2 kW, ₹18,000 for the third, and nothing beyond that. The
+  guidelines' own examples: 1.5 kW earns ₹45,000, 2.5 kW earns ₹69,000, and 6 kW
+  still earns only ₹78,000. In the special-category states and UTs (Uttarakhand,
+  Himachal Pradesh, Jammu &amp; Kashmir, Ladakh, the North-East including Sikkim,
+  Andaman &amp; Nicobar and Lakshadweep) the rates are ₹33,000 and ₹19,800.
+  Housing societies can claim ₹18,000 per kW for common facilities.</p>
+
+<div class="table-wrap">
+  <table>
+    <caption>Size bands from MNRE's March 2025 backgrounder; subsidy rates from the scheme guidelines; roof area at MNRE's 10–12 m² per kW. Some states add their own top-up on the same portal.</caption>
+    <thead>
+      <tr>
+        <th>Your average monthly use</th>
+        <th>Suitable system</th>
+        <th>Shadow-free roof</th>
+        <th>Central subsidy</th>
+        <th>Special-category states</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>0–150 units</td>
+        <td>1–2 kW</td>
+        <td>10–24 m²</td>
+        <td>₹30,000–₹60,000</td>
+        <td>₹33,000–₹66,000</td>
+      </tr>
+      <tr>
+        <td>150–300 units</td>
+        <td>2–3 kW</td>
+        <td>20–36 m²</td>
+        <td>₹60,000–₹78,000</td>
+        <td>₹66,000–₹85,800</td>
+      </tr>
+      <tr>
+        <td>Above 300 units</td>
+        <td>Above 3 kW</td>
+        <td>Over 30 m²</td>
+        <td>₹78,000 (cap)</td>
+        <td>₹85,800 (cap)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Three conditions sit underneath. You need your own house with a usable roof, a
+  valid electricity connection, and no earlier solar subsidy. The panels must be
+  made in India from Indian-made cells. And the money is not a discount at the
+  shop: you pay the vendor, the system is inspected, and the subsidy lands in your
+  bank account, or your loan account if you borrowed.</p>
+
+<div class="sp-ad" data-ad="article-mid"></div>
+
+<h2>How many kilowatts your home <em>needs</em></h2>
+
+<p>Start with a year of bills, not the worst month. Summer alone will push you to
+  oversize. Then the rule of thumb. MNRE's FAQ says one kilowatt of panels makes 4
+  to 5.5 units on a clear, sunny day. The word doing the work there is
+  <em>clear</em>. Monsoon weeks, winter haze and dust pull the average down, and the
+  ministry's own backgrounder puts a 3 kW system at "over 300 units per month on
+  average", a little over 3.3 units per kW per day. So we treat 4 as a bright-day
+  number and plan with 3.3. That gives a shortcut you can do in your head:
+  <strong>monthly units ÷ 100 ≈ kW</strong>.</p>
+
+<p>Roof space is the other limit. MNRE says each kilowatt needs 10 to 12 square
+  metres of shadow-free area, so 3 kW wants 30 to 36 m². Measure only the part that
+  stays in sun all day. And don't go far beyond your use. The subsidy stops at
+  3 kW, and in many states the surplus you export earns less than the units you
+  avoid buying.</p>
+
+<h2>What it <em>costs</em> in 2026</h2>
+
+<p>The government's yardstick, fixed in February 2024, is ₹50,000 per kW for the
+  first 2 kW and ₹45,000 for the third. The subsidy is 60% and 40% of those
+  figures. But the benchmark is not a price list; you and the vendor agree the
+  price. What people actually pay: Business Today reported in July 2026 that a
+  typical 3 kW setup costs ₹1.5 lakh to ₹2 lakh, roughly ₹50,000 to ₹67,000 per
+  kW. A tall mounting structure or a long cable run pushes you to the top of that
+  range. One thing helped. GST on solar equipment fell from 12% to 5% from 22
+  September 2025, which MNRE said cut ₹9,000 to ₹10,500 off a typical 3 kW
+  system.</p>
+
+<p>To borrow, the guidelines ask banks for collateral-free loans on systems up to
+  3 kW at the RBI repo rate plus half a percentage point. MNRE quoted 5.75% in
+  August 2026, but the rate moves with the repo rate, so ask the bank for today's
+  figure.</p>
+
+<h2>Net metering, and why your <em>state</em> matters</h2>
+
+<p>Panels make power at noon; families use most of theirs in the evening. Net
+  metering bridges the gap. A bi-directional meter counts what you export by day
+  and import by night, and you pay only for the difference. Its cousin, net billing,
+  buys your exports at a fixed rate each billing cycle, with nothing carried over.
+  Which one you get, and what leftover units fetch at year-end, depends on where
+  you live.</p>
+
+<p>The central rules, amended in 2021, allow net metering up to 500 kW or your
+  sanctioned load, whichever is lower. But each state's regulator writes the
+  details, and they change. In 2025 Kerala's regulator published a draft that would
+  have limited net metering to systems up to 3 kW (5 kW with a battery) and added a
+  ₹1 per unit charge on exported power, and rooftop owners protested. Read your
+  state's current rules before you size the system.</p>
+
+<p>Selling power is a bonus, not a business: MNRE said 12 lakh-plus households
+  earned ₹421 crore from surplus in 2024–25, about ₹3,500 each. And a surprise for
+  many: an ordinary grid-connected system switches off during a power cut, so it
+  cannot feed current into lines a lineman may be repairing. Lights during outages
+  need a costlier hybrid system with a battery.</p>
+
+<h2>A worked example: 300 <em>units</em> a month</h2>
+
+<p>Our assumptions: a household averaging 300 units a month, a 3 kW system in a
+  general-category state, a price of ₹1,80,000 (₹60,000 per kW, the middle of the
+  reported range), and 3.3 units per kW per day across the year. Each solar unit
+  saves ₹6.50, standing in for the energy charge on your top slab; fixed charges and
+  duties stay. We pay cash, and we ignore tariff rises and panel ageing, which pull
+  in opposite directions.</p>
+
+<div class="sum-lines">Subsidy        = 2 kW × ₹30,000 + 1 kW × ₹18,000 = ₹78,000
+Your cost      = ₹1,80,000 − ₹78,000           = ₹1,02,000
+Units per year = 3 kW × 3.3 × 365              ≈ 3,600 units
+Saving / year  = 3,600 × ₹6.50                 = ₹23,400
+Payback        = ₹1,02,000 ÷ ₹23,400           ≈ 4.4 years</div>
+
+<p>About four years and four months. Your tariff moves the answer most. If each
+  unit saves only ₹5, the saving drops to ₹18,000 a year and payback stretches to
+  about 5.7 years. At ₹8, it is ₹28,800 and about 3.5 years. A ₹2 lakh quote makes
+  your share ₹1,22,000, and payback at ₹6.50 about 5.2 years. Borrowing adds
+  interest: at 6% on ₹1 lakh, roughly ₹6,000 in the first year.</p>
+
+<p>The long run looks good. The model net-metering agreement runs 25 years, and
+  ₹23,400 a year over that stretch is about ₹5.85 lakh of bills avoided, in today's
+  rupees, on a ₹1.02 lakh outlay. Keep some aside; an inverter may need replacing
+  once in that time.</p>
+
+<div class="callout">
+  <span class="callout-icon">🧾</span>
+  <p><strong>Check your slab before you trust any payback figure.</strong> Most
+    state tariffs charge more per unit as use climbs, so solar knocks off your
+    dearest units first. That helps a 300-unit home. It does far less for a
+    100-unit home, or one whose state already gives free or cheap units. And "Muft
+    Bijli" rarely means a zero bill. Fixed charges stay.</p>
+</div>
+
+<h2>What can <em>go wrong</em></h2>
+
+<p><strong>Shade.</strong> The water tank, the stair room, a neighbour's new floor,
+  a mango tree that grows two metres in three years. Panels are wired in strings,
+  so a shadow on one can drag down the rest. Walk your roof at 9 am, noon and 3 pm,
+  ideally in December when the sun sits lowest.</p>
+
+<p><strong>DISCOM delays.</strong> Panels can sit idle for weeks waiting for a net
+  meter and inspection. The portal flags delays, MNRE says systems up to 10 kW now
+  get deemed approval, and 32 states and UTs have waived application and net
+  metering charges. Complaints on the national portal are meant to be settled
+  within 30 days. Use that route, and keep screenshots.</p>
+
+<p><strong>Vendor quality.</strong> Pick a vendor registered on the portal and read
+  its rating. Ask for the domestic-content certificate, check the module model on
+  MNRE's Approved List of Models and Manufacturers (ALMM), and match panel serial
+  numbers to the invoice; panels that fail these checks can cost you the subsidy.
+  Look at the structure, earthing and lightning protection, not just the panels.
+  The scheme also puts a promise in writing:</p>
+
+<blockquote>
+  <p>"Registered vendors shall provide the services to the beneficiaries for
+    repairs/maintenance of the RTS plant free of cost for 5 years of the
+    Comprehensive Maintenance Contract (CMC) period from the date of commissioning."
+    — PM Surya Ghar implementation guidelines, MNRE</p>
+</blockquote>
+
+<p>Get that with a phone number attached. And look after the roof itself. Every
+  bolt through a terrace is a possible leak in July.</p>
+
+<h2>Applying on the national <em>portal</em></h2>
+
+<p>Everything runs on pmsuryaghar.gov.in. In the order MNRE lists it:</p>
+
+<ol>
+  <li>Register with your state, DISCOM, electricity consumer number, mobile and
+    email.</li>
+  <li>Log in with the consumer number and mobile, and fill the rooftop solar
+    application.</li>
+  <li>Wait for the DISCOM's feasibility approval, then have a registered vendor
+    install the system.</li>
+  <li>Upload the plant details and apply for the net meter.</li>
+  <li>The DISCOM installs the meter and inspects; the portal issues a commissioning
+    certificate.</li>
+  <li>Submit bank details and a cancelled cheque. The guidelines say the subsidy is
+    processed within 15 days of a complete request; the ministry's public material
+    says within 30 days.</li>
+</ol>
+
+<p>Note the order. The application comes first. A vendor who offers to install now
+  and "do the paperwork later" is offering you a problem.</p>
+
+<h2>So, is it <em>worth it</em>?</h2>
+
+<p>For a home that really uses about 300 units a month, with a sunny roof and fair
+  net metering, the numbers are hard to argue with: about a lakh after subsidy,
+  back in four to six years. The case weakens fast with shade, low use, already
+  cheap power, or surplus rules about to change. Do the sums with your own bill.
+  No scheme can do that part for you.</p>
+
+<section class="sources">
+  <h2>Sources</h2>
+  <ol>
+    <li><span class="src-pub">Ministry of New and Renewable Energy</span> —
+      <a href="https://pmsg-production-public.s3.ap-south-1.amazonaws.com/notifications/Guidelines_for_Implementation_of_PM_Surya_Ghar_Muft_Bijli_Yojana.pdf">"Guidelines
+      for implementation of PM-Surya Ghar: Muft Bijli Yojana."</a> Subsidy rates,
+      benchmark cost, special-category states, loans, vendor maintenance duty,
+      metering and grievance timelines.</li>
+    <li><span class="src-pub">PIB / MNRE</span> —
+      <a href="https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/mar/doc2025313520001.pdf">"PM
+      Surya Ghar: Muft Bijli Yojana crosses milestone of 10 lakh installations"
+      (March 2025).</a> Consumption-to-size bands, eligibility, the nine application
+      steps and the "over 300 units per month" figure for 3 kW.</li>
+    <li><span class="src-pub">DD India</span> —
+      <a href="https://ddindia.co.in/2026/08/pm-surya-ghar-scheme-crosses-50-lakh-rooftop-solar-installations/">"PM
+      Surya Ghar Scheme crosses 50 lakh rooftop solar installations" (August 2026).</a>
+      Installations, surplus-power earnings, loan rate, deemed approvals and waived
+      charges.</li>
+    <li><span class="src-pub">PIB / MNRE</span> —
+      <a href="https://pib.gov.in/PressReleasePage.aspx?PRID=2167486">GST
+      rationalisation on renewable energy devices (September 2025).</a> The cut from
+      12% to 5% and the ₹9,000–10,500 saving on a 3 kW system.</li>
+    <li><span class="src-pub">Business Today</span> —
+      <a href="https://www.businesstoday.in/india/story/high-power-bills-burning-pockets-claim-up-to-rs78000-under-pm-surya-ghar-scheme-545483-2026-07-28">"High
+      power bills burning pockets? Claim up to ₹78,000 under PM Surya Ghar scheme"
+      (July 2026).</a> The ₹1.5–2 lakh cost range for a typical 3 kW system.</li>
+    <li><span class="src-pub">MNRE (via PIB)</span> —
+      <a href="https://static.pib.gov.in/WriteReadData/specificdocs/documents/2022/apr/doc202242850101.pdf">"Frequently
+      asked questions: solar rooftop system."</a> Clear-day output of 4 to 5.5 units
+      per kW, 10–12 m² per kW, and how net metering and net billing differ.</li>
+    <li><span class="src-pub">Mercom India</span> —
+      <a href="https://mercomindia.com/government-approves-net-metering-rooftop-solar">"Government
+      approves net metering for rooftop solar systems up to 500 kW capacity."</a> The
+      2021 amendment to the Electricity (Rights of Consumers) Rules.</li>
+    <li><span class="src-pub">The South First</span> —
+      <a href="https://thesouthfirst.com/kerala/from-sunny-hopes-to-clouded-prospects-keralas-solar-power-sector-boils-over/">"From
+      sunny hopes to clouded prospects: Kerala's solar power sector boils over."</a>
+      Kerala's 2025 draft rules and the protests against them.</li>
+    <li><span class="src-pub">Ministry of New and Renewable Energy</span> —
+      <a href="https://mnre.gov.in/en/approved-list-of-models-and-manufacturers-almm/">"Approved
+      List of Models and Manufacturers (ALMM)."</a> The official lists of approved
+      solar modules and cells.</li>
+    <li><span class="src-pub">Delhi Solar Portal, Government of NCT of Delhi</span> —
+      <a href="https://solar.delhi.gov.in/page/central-subsidy">"Central
+      subsidy."</a> A state government's summary of the same subsidy slabs and RWA
+      rules.</li>
+  </ol>
+</section>
+
+      </div>
+
+      <div class="sp-ad" data-ad="article-end"></div>
+
+      <div class="article-foot">
+        <a class="back-link" href="/mind/">← Back to Mind</a>
+        <div class="article-tags"><span class="post-tag">Energy</span><span class="post-tag">India</span><span class="post-tag">Money</span><span class="post-tag">Explainer</span></div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© 2026 Sadapanna <img class="foot-icon" src="/assets/brand/icon-192.webp" alt="" width="192"
+          height="186" /> made slowly</span>
+      <nav class="footer-links">
+        <a href="/mind/">Mind</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/backyard/">Backyard</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+(function () {
+  function rel(iso) {
+    var t = new Date(iso).getTime();
+    if (isNaN(t)) return null;
+    var d = Date.now() - t;
+    if (d < 0) return null;
+    var m = Math.floor(d / 6e4);
+    if (m < 1) return "just now";
+    if (m < 60) return m + " min" + (m === 1 ? "" : "s") + " ago";
+    var h = Math.floor(m / 60);
+    if (h < 24) return h + " hour" + (h === 1 ? "" : "s") + " ago";
+    return null;
+  }
+  document.querySelectorAll(".post-date[data-ts]").forEach(function (el) {
+    var r = rel(el.getAttribute("data-ts"));
+    if (r) el.textContent = r;
+  });
+})();
+</script>
+</body>
+
+</html>

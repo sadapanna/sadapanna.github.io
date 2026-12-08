@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Arrow Flux — Sadapanna</title>
   <meta name="description"
-    content="Arrow Flux is a tap-timing puzzle game by Sadapanna, now live on Google Play. Tap an arrow, clear its lane, empty the board before the timer runs out." />
+    content="Arrow Flux is a free arrow puzzle game for Android by Sadapanna. How to play, what makes a level hard, lives, the garden, tips and answers to common questions." />
   <link rel="canonical" href="https://sadapanna.com/arrow-flux/" />
   <meta name="theme-color" content="#ffffff" />
 
@@ -28,7 +28,7 @@
 
   <link rel="preload" href="/assets/fonts/madimi-one-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../styles.css?v=13" />
+  <link rel="stylesheet" href="../styles.css?v=14" />
   <link rel="icon" href="/assets/brand/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/brand/favicon-96.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png" />
@@ -36,6 +36,114 @@
   <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png" />
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js'
     data-cf-beacon='{"token": "decf7f7fdb114793be902266b9912861"}'></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Arrow Flux",
+  "url": "https://sadapanna.com/arrow-flux/",
+  "image": "https://sadapanna.com/assets/arrow-flux/icon-384.webp",
+  "description": "A tap puzzle game. Tap an arrow and it flies off the board if its lane to the edge is clear. Clear the whole board before the timer runs out.",
+  "genre": "Puzzle",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Android",
+  "gamePlatform": "Android",
+  "installUrl": "https://play.google.com/store/apps/details?id=com.sadapanna.arrowflux.game",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "Sadapanna", "url": "https://sadapanna.com/" }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Arrow Flux free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. It is free on Google Play and paid for by ads: a banner, a full-screen ad after every third level (never after a loss), and optional ads you can choose to watch for an extra life or a helper refill."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can every level really be solved?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Because each board is built backwards from a solution, there are no impossible boards. A test in our code checks this on hundreds of generated boards."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens when I lose a level?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You lose a life. You can also watch an ad to keep going: you get 20 more seconds if the clock beat you, or two stars back if blocked taps did. A level finished that way is rated one star."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many levels are there?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There is no last level. Boards are generated as you go, and a retry deals a fresh layout."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Arrow Flux on iPhone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not yet. Right now it is on Android, through Google Play."
+      }
+    }
+  ]
+}
+  </script>
+  <style>
+    /* Arrow Flux page: a readable column for the guide below the hero. */
+    .af-section { padding: 56px 0; }
+    .af-section + .af-section { padding-top: 0; }
+    .af-text { max-width: 760px; }
+    .af-text > p, .af-text > ul > li { color: var(--ink-soft); line-height: 1.7; }
+    .af-text > p { margin-top: 16px; }
+    .af-text a { text-decoration: underline; text-underline-offset: 3px; }
+    .af-text h3 { font-size: 1.3rem; font-weight: 700; margin-top: 40px; }
+    .af-text > ul { margin: 18px 0 0; padding-left: 22px; }
+    .af-text > ul > li { margin-bottom: 10px; }
+    .af-text > ul > li::marker { color: var(--purple); }
+    .af-text strong { color: var(--ink); font-weight: 600; }
+    .af-steps { list-style: none; counter-reset: af; margin: 24px 0 0; padding: 0; display: grid; gap: 14px; }
+    .af-steps li {
+      counter-increment: af;
+      position: relative;
+      background: var(--lavender-soft);
+      border-radius: 18px;
+      padding: 18px 20px 18px 66px;
+      color: var(--ink-soft);
+      line-height: 1.65;
+    }
+    .af-steps li::before {
+      content: counter(af);
+      position: absolute;
+      left: 18px;
+      top: 16px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--purple);
+      color: var(--white);
+      font-weight: 700;
+      text-align: center;
+      line-height: 32px;
+    }
+    .af-text .feature-grid { margin: 22px 0 0; }
+    .af-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; }
+    .af-text .callout { margin-top: 22px; }
+    .af-text .callout p + p { margin-top: 10px; }
+    .af-text .faq-list { margin-top: 24px; }
+  </style>
 </head>
 
 <body>
@@ -49,7 +157,7 @@
         <a class="nav-pill" href="/#projects">Projects</a>
         <a class="nav-pill" href="/yt/">For YouTubers</a>
         <a class="nav-pill" href="/mind/">Mind</a>
-        <a class="nav-pill" href="/#about">About</a>
+        <a class="nav-pill" href="/about/">About</a>
       </nav>
       <a class="btn btn-outline header-cta" href="mailto:hello@sadapanna.com">Say hello <span
           class="btn-arrow">↗</span></a>
@@ -81,6 +189,161 @@
       <div class="doodle doodle-rings" aria-hidden="true"></div>
       <div class="doodle doodle-dots" aria-hidden="true"></div>
     </section>
+
+    <section class="section af-section" id="how-to-play">
+      <div class="container">
+        <div class="af-text">
+          <h2 class="section-title">How to <em class="hl hl-purple">play</em></h2>
+          <p>The board is a square grid of small jelly characters we call buddies. Each one can only fly the way
+            the arrow on its forehead points.</p>
+          <ol class="af-steps">
+            <li>Tap a buddy. If nothing stands between it and the edge of the board in the direction it points, it
+              flies off.</li>
+            <li>If another buddy is in the way, it bonks into it and stays put. That blocked tap costs one of your
+              three stars for the level.</li>
+            <li>Clear every buddy before the clock runs out. Run out of time, or lose all three stars, and the level
+              is lost.</li>
+          </ol>
+          <p>Keep all three stars and the level is Perfect. The first five levels are a gentle on-ramp, and on
+            those the clock waits for your first tap.</p>
+
+          <h3>Special buddies</h3>
+          <div class="feature-grid">
+            <div class="feature">
+              <h4><span class="af-dot" style="background:#FF9838"></span>Bomb</h4>
+              <p>Always flies when tapped and clears the eight buddies around it. Bombs join your boards after
+                three wins in a row, and a loss takes them away.</p>
+            </div>
+            <div class="feature">
+              <h4><span class="af-dot" style="background:#FFC53D"></span>Star</h4>
+              <p>Flies like any other buddy but is worth three times the points.</p>
+            </div>
+            <div class="feature">
+              <h4><span class="af-dot" style="background:#B07FE8"></span>Spinner</h4>
+              <p>Arrives at level 26 and turns a quarter turn every two seconds. Tap it while it points down a
+                clear lane.</p>
+            </div>
+          </div>
+
+          <h3>Combo and Flux Rush</h3>
+          <p>Clear buddies quickly, one after another, and your score multiplier climbs to ×8. A pause or a blocked
+            tap breaks the chain. Every sixth clear in a chain lights a Flux Rush: eight seconds of double
+            points.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section af-section" id="difficulty">
+      <div class="container">
+        <div class="af-text">
+          <h2 class="section-title">What makes a level <em class="hl hl-yellow">hard</em></h2>
+          <p>Every board is built on your phone, backwards: each buddy goes only where its lane to the edge is
+            clear of the ones placed before it, so clearing them in reverse always works. Four dials set the
+            difficulty:</p>
+          <ul>
+            <li><strong>Size.</strong> Level 1 is 4×4. The board grows about every seven levels until it reaches
+              9×9 at level 30, and stays there.</li>
+            <li><strong>How full it is.</strong> Early boards are about half full. By around level 33, nearly three
+              cells in four hold a buddy.</li>
+            <li><strong>How tangled it is.</strong> Later boards put buddies in each other's lanes on purpose, so you
+              unpick long chains in order.</li>
+            <li><strong>The clock.</strong> Early on you get 2.6 seconds per buddy. That shrinks level by level,
+              down to 1.35 seconds.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section af-section" id="progress">
+      <div class="container">
+        <div class="af-text">
+          <h2 class="section-title">Lives, the map and the <em class="hl hl-purple">garden</em></h2>
+          <p>Levels sit on a map in worlds of ten, each with its own sky, from Sunrise Meadow to Frosted Peaks and
+            beyond. You hold up to five lives. Losing a level costs
+            one, except on the five teaching levels, and a life comes back every 20 minutes.</p>
+          <p>Every win also earns a water drop, and three drops water your tree. Skip a whole day and it wilts,
+            but it never dies. A fully grown tree goes into your Grove for good, and there are 21 kinds to collect,
+            from Sunny Sprig to Aurora Banyan. Once you've grown one, the garden bears a fruit each day that gives
+            you a free helper.</p>
+          <p>The helpers are <strong>Peek</strong>, which lights up the buddies that can fly right now, and
+            <strong>Zap</strong>, which removes any one buddy, blocked or not. Finish fast to earn more of them.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section af-section" id="tips">
+      <div class="container">
+        <div class="af-text">
+          <h2 class="section-title">A few <em class="hl hl-yellow">tips</em></h2>
+          <ul>
+            <li><strong>Start at the edges.</strong> A buddy on the edge pointing outward has nothing in its way.</li>
+            <li><strong>Look before you tap.</strong> Follow the arrow to the edge first. A blocked tap costs a star
+              and breaks your combo, so a second of looking beats a guess.</li>
+            <li><strong>Work backwards from a stuck buddy.</strong> Find who sits in its lane and clear that one
+              first. Hard boards are long chains of exactly this.</li>
+            <li><strong>Save Zap for a tangle.</strong> Use it on a buddy buried deep in a chain, not one you could
+              free in two moves.</li>
+            <li><strong>Guard your streak.</strong> Three wins in a row bring bombs, and one bomb in a crowded middle
+              clears up to nine cells at once.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section af-section" id="privacy">
+      <div class="container">
+        <div class="af-text">
+          <h2 class="section-title">Privacy, in <em class="hl hl-purple">short</em></h2>
+          <div class="callout">
+            <div>
+              <p>You don't need an account to play. Your progress, scores and settings are saved on your phone and
+                are not sent to us.</p>
+              <p>Ads come from Google AdMob, which may use your phone's advertising ID. Where the law asks for it,
+                as in the EEA and the UK, the game asks for consent first, and you can change it later in settings.
+                It doesn't ask for your camera, microphone, contacts, location or photos. Details are in the
+                <a href="/arrow-flux/privacy-policy/">Arrow Flux privacy policy</a>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section af-section" id="faq">
+      <div class="container">
+        <div class="af-text">
+          <h2 class="section-title">Questions, <em class="hl hl-yellow">answered</em></h2>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>Is Arrow Flux free?</summary>
+              <p>Yes. It's free on Google Play and paid for by ads: a banner, a full-screen ad after every third
+                level (never after a loss), and optional ads you can choose to watch for an extra life or a helper
+                refill.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Can every level really be solved?</summary>
+              <p>Yes. Because each board is built backwards from a solution, there are no impossible boards. A test
+                in our code checks this on hundreds of generated boards.</p>
+            </details>
+            <details class="faq-item">
+              <summary>What happens when I lose a level?</summary>
+              <p>You lose a life. You can also watch an ad to keep going: you get 20 more seconds if the clock beat
+                you, or two stars back if blocked taps did. A level finished that way is rated one star.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How many levels are there?</summary>
+              <p>There's no last level. Boards are generated as you go, and a retry deals a fresh layout.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Is Arrow Flux on iPhone?</summary>
+              <p>Not yet. Right now it's on Android, through
+                <a href="https://play.google.com/store/apps/details?id=com.sadapanna.arrowflux.game" target="_blank"
+                  rel="noopener">Google Play</a>. Stuck, or found a bug? <a href="mailto:hello@sadapanna.com">Email
+                  us</a>.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -92,7 +355,7 @@
         <a href="/terms/">Terms</a>
         <a href="/arrow-flux/privacy-policy/">Arrow Flux Privacy</a>
         <a href="/backyard/">Backyard</a>
-        <a href="/#contact">Contact</a>
+        <a href="/contact/">Contact</a>
       </nav>
     </div>
   </footer>

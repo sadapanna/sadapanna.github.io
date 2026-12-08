@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Five constructions you can do with just a compass and a ruler · Sadapanna Mind</title>
+  <meta name="description" content="The perpendicular bisector, the angle bisector, the equilateral triangle, the perpendicular from a point and the regular hexagon: steps, a diagram and the plain-words reason each one works, for students in classes 6 to 10 and the parents sitting beside them." />
+  <link rel="canonical" href="https://sadapanna.com/mind/five-compass-constructions/" />
+  <meta name="theme-color" content="#ffffff" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Sadapanna" />
+  <meta property="og:title" content="Five constructions you can do with just a compass and a ruler" />
+  <meta property="og:description" content="The perpendicular bisector, the angle bisector, the equilateral triangle, the perpendicular from a point and the regular hexagon: steps, a diagram and the plain-words reason each one works, for students in classes 6 to 10 and the parents sitting beside them." />
+  <meta property="og:url" content="https://sadapanna.com/mind/five-compass-constructions/" />
+  <meta property="og:image" content="https://sadapanna.com/assets/brand/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="article:published_time" content="2026-12-08T20:45:00+05:30" />
+  <meta property="article:author" content="Sadapanna" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://sadapanna.com/assets/brand/og-image.png" />
+  <meta name="twitter:title" content="Five constructions you can do with just a compass and a ruler" />
+  <meta name="twitter:description" content="The perpendicular bisector, the angle bisector, the equilateral triangle, the perpendicular from a point and the regular hexagon: steps, a diagram and the plain-words reason each one works, for students in classes 6 to 10 and the parents sitting beside them." />
+
+  <link rel="preload" href="/assets/fonts/madimi-one-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/styles.css?v=14" />
+  <link rel="icon" href="/assets/brand/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/brand/favicon-96.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png" />
+  <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Five constructions you can do with just a compass and a ruler",
+  "description": "The perpendicular bisector, the angle bisector, the equilateral triangle, the perpendicular from a point and the regular hexagon: steps, a diagram and the plain-words reason each one works, for students in classes 6 to 10 and the parents sitting beside them.",
+  "image": "https://sadapanna.com/assets/brand/og-image.png",
+  "datePublished": "2026-12-08T20:45:00+05:30",
+  "dateModified": "2026-12-08T20:45:00+05:30",
+  "author": {
+    "@type": "Organization",
+    "name": "The Sadapanna team",
+    "url": "https://sadapanna.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Sadapanna",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://sadapanna.com/assets/brand/logo-white.png"
+    }
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "Sadapanna Mind",
+    "url": "https://sadapanna.com/mind/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://sadapanna.com/mind/five-compass-constructions/"
+  }
+}
+  </script>
+  <style>
+    /* Construction diagrams: inline SVG on a paper-coloured card. Straight
+       strokes bow by about a pixel so they read as hand-drawn; every point,
+       arc centre and radius is computed exactly. Scoped to this post. */
+    .cx-fig {
+      margin: 28px 0 32px;
+      padding: 14px 14px 12px;
+      background: #fffdf5;
+      border: 1.5px solid var(--lavender);
+      border-radius: 20px;
+    }
+    .cx-fig svg { display: block; width: 100%; height: auto; }
+    .cx-fig figcaption {
+      font-family: var(--sans);
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: var(--ink-soft);
+      text-align: center;
+      margin-top: 8px;
+    }
+    .cx-fig .given { fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; }
+    .cx-fig .arc { fill: none; stroke: #8f86b8; stroke-width: 1.8; stroke-linecap: round; }
+    .cx-fig .result { fill: none; stroke: var(--purple); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+    .cx-fig .guide { fill: none; stroke: #8f86b8; stroke-width: 1.6; stroke-dasharray: 6 7; stroke-linecap: round; }
+    .cx-fig .mark { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; }
+    .cx-fig .pt { fill: var(--ink); }
+    .cx-fig .lbl { font-family: var(--hand); font-weight: 700; font-size: 28px; fill: var(--ink); }
+    .cx-fig .note { font-family: var(--hand); font-weight: 700; font-size: 22px; fill: var(--purple); }
+    .prose .why {
+      margin: -4px 0 28px;
+      padding: 16px 20px;
+      background: var(--lavender-soft);
+      border-radius: 16px;
+      font-size: 1.06rem;
+    }
+    .prose .why strong { color: var(--purple-deep); }
+  </style>
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js'
+    data-cf-beacon='{"token": "decf7f7fdb114793be902266b9912861"}'></script>
+  <meta name="google-adsense-account" content="ca-pub-4418409691211102">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4418409691211102" crossorigin="anonymous"></script>
+  <script src="/assets/js/ads.js" defer></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="/">
+        <img class="brand-icon" src="/assets/brand/icon-192.webp" alt="" width="192" height="186" />
+        <span class="brand-word">Sadapanna</span>
+      </a>
+      <nav class="site-nav">
+        <a class="nav-pill" href="/#projects">Projects</a>
+        <a class="nav-pill" href="/yt/">For YouTubers</a>
+        <a class="nav-pill is-active" href="/mind/" aria-current="page">Mind</a>
+        <a class="nav-pill" href="/about/">About</a>
+      </nav>
+      <a class="btn btn-outline header-cta" href="mailto:hello@sadapanna.com">Say hello <span
+          class="btn-arrow">↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <article class="container article">
+      <nav class="breadcrumb">
+        <a href="/mind/">Mind</a><span>/</span>Constructions
+      </nav>
+
+      <header class="article-header">
+        <div class="post-meta">
+          <span class="post-tag">Learning</span>
+          <time class="post-date" datetime="2026-12-08T20:45:00+05:30" data-ts="2026-12-08T20:45:00+05:30">December 8, 2026</time>
+          <span>·</span><span>8 min read</span>
+        </div>
+        <h1>Five constructions you can do with just a <em>compass</em> and a ruler</h1>
+        <p class="article-lede">Five classic constructions, each with the steps, a drawing, and the reason it works
+          in plain words. For students in classes 6 to 10, and the parent sitting next to them.</p>
+        <div class="byline">
+          <img src="/assets/brand/icon-192.webp" alt="" />
+          <div>
+            <div class="byline-name">The Sadapanna team</div>
+            <div class="byline-sub">Published December 8, 2026</div>
+          </div>
+        </div>
+      </header>
+
+      <figure class="article-figure">
+        <div class="figure-frame">📐</div>
+        <figcaption>A compass, a pencil and a straight edge with no numbers on it. Euclid needed nothing more, and
+          neither does your homework.</figcaption>
+      </figure>
+
+      <div class="prose">
+<p>It is nine at night and the homework says: <em>construct the perpendicular bisector of a line segment of length
+  7.3 cm.</em> The compass from the geometry box has a pencil stub that keeps slipping out. The parent at the table
+  remembers that there are arcs, one pair above the line and one below. They don&#39;t remember why. The child would
+  quite like to know why before drawing it a fourth time.</p>
+
+<p>We have sat at that table. Here are five constructions that keep coming up in school geometry, each with steps,
+  a drawing, and the reason it works. The reasons are the part textbooks hurry through, and they make the steps
+  stick.</p>
+
+<h2>The rules of the <em>game</em></h2>
+<p>You get two tools. The ruler only draws straight lines through points you already have; you never read its
+  scale. The compass draws circles and carries a distance from one place to another. No protractor, no measuring, no
+  &ldquo;that looks about right&rdquo;.</p>
+
+<p>The rules are old. Euclid&#39;s <em>Elements</em>, written in Greek around 300 BCE, begins with exactly this kind of
+  problem. Proposition 1 of Book I is the equilateral triangle below. Proposition 9 bisects an angle, 10 bisects a
+  line, and 12 drops a perpendicular from a point to a line. So four of our five come from the opening pages of
+  Book I. The fifth, the hexagon, is Book IV, Proposition 15.</p>
+
+<blockquote>
+  <p>&ldquo;To construct an equilateral triangle on a given finite straight line.&rdquo; — Euclid, <em>Elements</em>,
+    Book I, Proposition 1</p>
+</blockquote>
+
+<p>India has its own old line of this. The Śulba-Sūtras, Vedic texts on building fire altars, make perpendiculars
+  with a stretched rope as both ruler and compass; NCERT&#39;s Class 7 book shows one method.</p>
+
+<p>In today&#39;s NCERT books they arrive in steps. Class 6 <em>Ganita Prakash</em>, Chapter 8 (&ldquo;Playing with
+  Constructions&rdquo;), is about getting comfortable with the compass, including a little house whose roof point must
+  be 5 cm from two corners at once. Class 7 Part 1, Chapter 7, builds the equilateral triangle. Class 7 Part 2, Chapter
+  6 (&ldquo;Constructions and Tilings&rdquo;), covers the perpendicular bisector, angle bisection, the 60° angle and the
+  hexagon, and asks for a perpendicular from a point outside a line. Class 9 <em>Ganita Manjari</em>, Chapter 5, uses
+  the perpendicular bisector to find the circle through three points. The Class 10 book has dropped its old
+  Constructions chapter, so these earlier ones carry the load.</p>
+
+<div class="callout">
+  <span class="callout-icon">⭕</span>
+  <p><strong>One idea runs under all five.</strong> Every point on a circle is the same distance from its centre. So
+    where two arcs cross, you have found a point that sits at a known distance from two places at once. Each
+    construction below is that sentence, used cleverly.</p>
+</div>
+
+<div class="sp-ad" data-ad="article-mid"></div>
+
+<h2>1. The perpendicular <em>bisector</em></h2>
+<p>This line cuts a segment in half and crosses it at a right angle. Homework usually asks for it first.</p>
+
+<ol>
+  <li>Draw the segment AB.</li>
+  <li>Open the compass to a bit more than half of AB. Three-quarters is a comfortable guess.</li>
+  <li>Put the point on A and draw an arc above the line and another below it.</li>
+  <li>Without changing the width, put the point on B and draw arcs that cross the first two. Call the crossings P and
+    Q.</li>
+  <li>Join P and Q with the ruler. Where PQ cuts AB, mark M. That is the midpoint, and PQ is the perpendicular
+    bisector.</li>
+</ol>
+
+<figure class="cx-fig">
+  <svg viewBox="0 0 600 380" role="img" aria-labelledby="cx-t1"><title id="cx-t1">Perpendicular bisector: arcs from A and B meet at P and Q; line PQ crosses AB at its midpoint M at a right angle.</title><g><path class="given" d="M150 190 Q300 191.2 450 190"/><path class="arc" d="M267.3 40.6 A190 190 0 0 1 323.8 113.1"/><path class="arc" d="M323.8 266.9 A190 190 0 0 1 267.3 339.4"/><path class="arc" d="M276.2 113.1 A190 190 0 0 1 332.7 40.6"/><path class="arc" d="M332.7 339.4 A190 190 0 0 1 276.2 266.9"/><path class="result" d="M300 40 Q301.2 190 300 340"/><path class="mark" d="M314 190 L314 176 L300 176"/></g><circle class="pt" cx="150" cy="190" r="4.5"/><circle class="pt" cx="450" cy="190" r="4.5"/><circle class="pt" cx="300" cy="73.4" r="4.5"/><circle class="pt" cx="300" cy="306.6" r="4.5"/><circle class="pt" cx="300" cy="190" r="4.5"/><text class="lbl" x="124" y="198">A</text><text class="lbl" x="462" y="198">B</text><text class="lbl" x="312" y="67.4">P</text><text class="lbl" x="312" y="328.6">Q</text><text class="lbl" x="272" y="216">M</text></svg>
+  <figcaption>Equal arcs from A and B meet at P and Q. The line PQ passes through the midpoint M at a right
+    angle.</figcaption>
+</figure>
+
+<p class="why"><strong>Why it works.</strong> P was drawn with the same compass width from A and from B, so PA = PB.
+  The same goes for Q. Triangles APQ and BPQ have all three sides equal in pairs (they share PQ), so they are
+  congruent, and PQ splits the angle at P into two equal parts. Now triangles APM and BPM share PM, have PA = PB and
+  equal angles at P, so they are congruent too. That gives AM = MB, and two equal angles at M that make a straight
+  line: 90° each. Why more than half of AB? With less, the arcs never meet. With exactly half,
+  they touch only at M, and one point can&#39;t fix a line.</p>
+
+<h2>2. Bisecting an <em>angle</em></h2>
+<p>Splitting an angle into two equal parts is how you get 30° from 60°, or 45° from 90°, with no protractor in
+  sight.</p>
+
+<ol>
+  <li>Put the compass point on the vertex O. With any width, draw an arc that cuts both arms. Call the cuts D and
+    E.</li>
+  <li>Put the point on D and draw an arc inside the angle. Use a width of more than half of DE.</li>
+  <li>Keep that width, put the point on E, and draw an arc that crosses the last one at F.</li>
+  <li>Join O to F. That line splits the angle in half.</li>
+</ol>
+
+<figure class="cx-fig">
+  <svg viewBox="0 0 600 360" role="img" aria-labelledby="cx-t2"><title id="cx-t2">Angle bisector: an arc from O cuts the arms at D and E; equal arcs from D and E meet at F; OF splits the angle in two.</title><g><path class="given" d="M80 320 Q310 321.2 540 320"/><path class="given" d="M80 320 Q201.2 173.7 324.3 28.9"/><path class="arc" d="M159.5 192.8 A150 150 0 0 1 228.5 340.9"/><path class="arc" d="M280.4 200.2 A130 130 0 0 1 327.8 234.4"/><path class="arc" d="M304.9 185.2 A130 130 0 0 1 300.6 243.5"/><path class="result" d="M80 320 Q275.4 230.2 469.7 138.3"/><path class="mark" d="M133.8 298.3 A58 58 0 0 1 137.9 317"/><path class="mark" d="M125 271.7 A66 66 0 0 1 138.3 289"/></g><circle class="pt" cx="80" cy="320" r="4.5"/><circle class="pt" cx="230" cy="320" r="4.5"/><circle class="pt" cx="176.4" cy="205.1" r="4.5"/><circle class="pt" cx="306.1" cy="214.6" r="4.5"/><text class="lbl" x="54" y="330">O</text><text class="lbl" x="234" y="350">D</text><text class="lbl" x="146.4" y="201.1">E</text><text class="lbl" x="314.1" y="202.6">F</text><text class="lbl" x="546" y="328">X</text><text class="lbl" x="334.3" y="38.9">Y</text></svg>
+  <figcaption>One arc from O gives D and E. Equal arcs from D and E meet at F, and OF bisects the angle XOY.</figcaption>
+</figure>
+
+<p class="why"><strong>Why it works.</strong> OD = OE, because both came from the same first arc. DF = EF, because
+  the compass width didn&#39;t change. OF belongs to both triangles. Three pairs of equal sides make triangles ODF and
+  OEF congruent, so their angles at O are equal. Euclid (Proposition 9) found F with an equilateral triangle on DE;
+  any pair of equal arcs does the same job.</p>
+
+<h2>3. An equilateral <em>triangle</em></h2>
+<p>Euclid&#39;s very first construction, and the quickest. It hands you a 60° angle for free.</p>
+
+<ol>
+  <li>Draw the segment AB, say 5 cm.</li>
+  <li>Set the compass to exactly AB: point on A, pencil on B.</li>
+  <li>Draw an arc above the line from A. Then, with the same width, draw an arc from B that crosses it. Call the
+    crossing C.</li>
+  <li>Join AC and BC.</li>
+</ol>
+
+<figure class="cx-fig">
+  <svg viewBox="0 0 600 330" role="img" aria-labelledby="cx-t3"><title id="cx-t3">Equilateral triangle: arcs of radius AB from A and from B meet at C; AB, BC and CA are equal.</title><g><path class="arc" d="M192.2 112.4 A160 160 0 0 1 372.2 220.6"/><path class="arc" d="M227.8 220.6 A160 160 0 0 1 407.8 112.4"/><path class="given" d="M220 270 Q300 268.9 380 270"/><path class="result" d="M220 270 Q260.9 201.3 300 131.4"/><path class="result" d="M380 270 Q339.1 201.3 300 131.4"/><line class="mark" x1="300" y1="262" x2="300" y2="278"/><line class="mark" x1="253.1" y1="196.7" x2="266.9" y2="204.7"/><line class="mark" x1="333.1" y1="204.7" x2="346.9" y2="196.7"/><path class="mark" d="M232 249.2 A24 24 0 0 1 244 270"/></g><circle class="pt" cx="220" cy="270" r="4.5"/><circle class="pt" cx="380" cy="270" r="4.5"/><circle class="pt" cx="300" cy="131.4" r="4.5"/><text class="lbl" x="194" y="280">A</text><text class="lbl" x="392" y="280">B</text><text class="lbl" x="292" y="115.4">C</text><text class="note" x="250" y="258">60°</text></svg>
+  <figcaption>Arcs with radius AB, one from each end, meet at C. All three sides are equal, so every angle is
+    60°.</figcaption>
+</figure>
+
+<p class="why"><strong>Why it works.</strong> C is on the circle around A, so AC equals that circle&#39;s radius,
+  which is AB. C is also on the circle around B, so BC equals BA. Things equal to the same thing are equal to each
+  other, so all three sides match. That is Euclid&#39;s whole proof. The three angles are then equal and share 180°,
+  so each is 60°. A footnote: Euclid never proves the two circles actually meet. It is plain on paper but
+  doesn&#39;t follow from his own starting rules, a gap later mathematicians had to close.</p>
+
+<h2>4. A perpendicular from a point <em>outside</em> the line</h2>
+<p>You have a line l and a point P off it, and you want the path from P that meets l at a right angle. It is also
+  the shortest path from P to the line, which is why &ldquo;distance from a point to a line&rdquo; means this
+  one.</p>
+
+<ol>
+  <li>Put the compass point on P. Open it wide enough that an arc cuts l in two places. Call them E and G.</li>
+  <li>Put the point on E and draw an arc on the far side of l, away from P. Use a width of more than half of EG.</li>
+  <li>With the same width, draw an arc from G that crosses it. Call the crossing Q.</li>
+  <li>Join P to Q. It meets l at H, and PH is the perpendicular.</li>
+</ol>
+
+<figure class="cx-fig">
+  <svg viewBox="0 0 600 360" role="img" aria-labelledby="cx-t4"><title id="cx-t4">Perpendicular from P: an arc from P cuts line l at E and G; equal arcs from E and G meet at Q below the line; PQ meets l at H at a right angle.</title><g><path class="given" d="M40 220 Q300 221.2 560 220"/><path class="arc" d="M459.4 196.8 A210 210 0 0 1 409.3 239.3"/><path class="arc" d="M190.7 239.3 A210 210 0 0 1 140.6 196.8"/><path class="arc" d="M319.5 288.8 A170 170 0 0 1 273.6 350"/><path class="arc" d="M326.4 350 A170 170 0 0 1 280.5 288.8"/><path class="result" d="M300 60 Q301.1 140 300 220"/><path class="guide" d="M300 220 Q299.3 271 300 322"/><path class="mark" d="M314 220 L314 206 L300 206"/></g><circle class="pt" cx="300" cy="60" r="4.5"/><circle class="pt" cx="164" cy="220" r="4.5"/><circle class="pt" cx="436" cy="220" r="4.5"/><circle class="pt" cx="300" cy="322" r="4.5"/><circle class="pt" cx="300" cy="220" r="4.5"/><text class="lbl" x="312" y="64">P</text><text class="lbl" x="140" y="210">E</text><text class="lbl" x="446" y="210">G</text><text class="lbl" x="312" y="342">Q</text><text class="lbl" x="272" y="248">H</text><text class="lbl" x="554" y="210">l</text></svg>
+  <figcaption>An arc from P cuts the line at E and G. Equal arcs from E and G meet at Q, and PQ crosses the line at H
+    at a right angle.</figcaption>
+</figure>
+
+<p class="why"><strong>Why it works.</strong> PE = PG, since E and G both sit on the arc from P. So P is equally
+  far from E and G, which puts it on the perpendicular bisector of EG (construction 1). Q was built to be equally far
+  from E and G too. Two such points fix that bisector, and it meets l at a right angle. Euclid&#39;s Proposition 12
+  finds the midpoint H of EG instead and joins P to it. Same line.</p>
+
+<h2>5. A regular <em>hexagon</em></h2>
+<p>Six equal sides, six equal angles, and the neatest trick in the set: the compass never changes width.</p>
+
+<ol>
+  <li>Draw a circle with centre O. Don&#39;t touch the compass width after this.</li>
+  <li>Mark any point A on the circle.</li>
+  <li>Put the point on A and cut the circle at B. Move to B and cut at C. Carry on to D, E and F.</li>
+  <li>The sixth step should land back on A. If it misses, the compass slipped somewhere. Join A, B, C, D, E, F in
+    order.</li>
+</ol>
+
+<figure class="cx-fig">
+  <svg viewBox="0 0 600 380" role="img" aria-labelledby="cx-t5"><title id="cx-t5">Regular hexagon: with the compass set to the radius, step around the circle from A to B, C, D, E, F and back to A.</title><g><circle class="given" cx="300" cy="190" r="140"/><path class="arc" d="M367.4 42 A140 140 0 0 1 367.4 95.5"/><path class="arc" d="M461.8 174.4 A140 140 0 0 1 415.6 201.1"/><path class="arc" d="M394.4 322.4 A140 140 0 0 1 348.2 295.7"/><path class="arc" d="M232.6 338 A140 140 0 0 1 232.6 284.5"/><path class="arc" d="M138.2 205.6 A140 140 0 0 1 184.4 178.9"/><path class="arc" d="M205.6 57.6 A140 140 0 0 1 251.8 84.3"/><path class="result" d="M230 68.8 L370 68.8 L440 190 L370 311.2 L230 311.2 L160 190 Z"/><path class="guide" d="M300 190 Q264.2 129.8 230 68.8"/><path class="guide" d="M300 190 Q335.8 129.8 370 68.8"/></g><circle class="pt" cx="300" cy="190" r="4.5"/><text class="lbl" x="290" y="218">O</text><circle class="pt" cx="230" cy="68.8" r="4.5"/><text class="lbl" x="204" y="60.8">A</text><circle class="pt" cx="370" cy="68.8" r="4.5"/><text class="lbl" x="380" y="60.8">B</text><circle class="pt" cx="440" cy="190" r="4.5"/><text class="lbl" x="454" y="200">C</text><circle class="pt" cx="370" cy="311.2" r="4.5"/><text class="lbl" x="378" y="339.2">D</text><circle class="pt" cx="230" cy="311.2" r="4.5"/><text class="lbl" x="204" y="339.2">E</text><circle class="pt" cx="160" cy="190" r="4.5"/><text class="lbl" x="130" y="200">F</text><text class="note" x="236" y="140">r</text></svg>
+  <figcaption>Step around the circle six times with the compass set to the radius r. Triangle OAB is
+    equilateral.</figcaption>
+</figure>
+
+<p class="why"><strong>Why it works.</strong> Join O to A and to B. OA and OB are radii, and AB was drawn with the
+  same compass width, so it is a radius too. Triangle OAB is equilateral and its angle at O is 60°. Six such steps make
+  6 × 60° = 360°, one full turn, which is why the sixth arc comes home to A. Euclid states it as a corollary: the side
+  of the hexagon equals the radius. Join every other corner, A to C to E, and you get an equilateral triangle as a
+  bonus.</p>
+
+<h2>What a compass <em>can&#39;t</em> do</h2>
+<p>After bisecting an angle, the next question asks itself. Can you split one into three? In 1837 the French mathematician Pierre Wantzel proved that, with compass and unmarked ruler alone,
+  you can&#39;t, at least not for every angle. Gauss had said so earlier but gave no proof. The same paper settled
+  doubling the cube. The classic example is the 60° angle from construction 3: no sequence of steps turns it into
+  20°. Roughly, here is why. Every compass-and-ruler step can only produce lengths built from the ones you have
+  with adding, multiplying, dividing and square roots. But cos 20° is a solution of 8x³ − 6x − 1 = 0, a cubic equation
+  that square roots alone can&#39;t reach.</p>
+
+<p>It doesn&#39;t mean no angle can be trisected: 90° splits into three 30° angles, because you can already build
+  30°. And with marks on the ruler, trisection works. The rules just forbid it.</p>
+
+<h2>Habits that keep them <em>neat</em></h2>
+<ul>
+  <li><strong>A sharp pencil and a stiff compass.</strong> Most wrong constructions come from a compass that crept
+    open between two arcs. Tighten the hinge screw.</li>
+  <li><strong>Arcs long enough to cross.</strong> An arc that stops just short is how guessing starts.</li>
+  <li><strong>Leave the arcs in.</strong> They are your working, and the teacher wants to see them.</li>
+  <li><strong>Measure afterwards, never during.</strong> When you&#39;re done, the protractor should read 90° or 60°.
+    That check is the reward, not a step.</li>
+</ul>
+
+<h2>Try it where it <em>moves</em></h2>
+<p>Paper has one weakness: the drawing is frozen. On a screen it isn&#39;t. In GeoFlow, the free geometry canvas we built, select a segment and it offers the
+  midpoint and the perpendicular bisector. Select three points and it offers the circle through all three. Then drag
+  any point, and everything built on it follows. A real construction holds; a lucky-looking one falls apart.
+  Teachers call this the drag test.</p>
+
+<div class="try-banner">
+  <h3>Drag a <em>construction</em></h3>
+  <p>GeoFlow is free, runs in your browser, works offline and needs no account. Build a perpendicular bisector, then
+    pull A around and watch M stay in the middle.</p>
+  <a class="btn btn-primary" href="/app/geoflow/">Open GeoFlow <span class="btn-arrow">↗</span></a>
+</div>
+
+<p>Then go back to paper. The exam still wants to see your arcs.</p>
+
+<section class="sources">
+  <h2>Sources</h2>
+  <ol>
+    <li><span class="src-pub">Euclid&#39;s Elements, ed. D. E. Joyce, Clark University</span> —
+      <a href="https://mathcs.clarku.edu/~djoyce/java/elements/bookI/propI1.html">Book I, Proposition 1.</a> The
+      equilateral triangle, with commentary on the unproved meeting of the two circles.</li>
+    <li><span class="src-pub">Euclid&#39;s Elements, ed. D. E. Joyce</span> —
+      <a href="https://mathcs.clarku.edu/~djoyce/java/elements/bookI/propI9.html">Book I, Proposition 9.</a> Bisecting
+      an angle.</li>
+    <li><span class="src-pub">Euclid&#39;s Elements, ed. D. E. Joyce</span> —
+      <a href="https://mathcs.clarku.edu/~djoyce/java/elements/bookI/propI10.html">Book I, Proposition 10.</a>
+      Bisecting a line segment.</li>
+    <li><span class="src-pub">Euclid&#39;s Elements, ed. D. E. Joyce</span> —
+      <a href="https://mathcs.clarku.edu/~djoyce/java/elements/bookI/propI12.html">Book I, Proposition 12.</a> The
+      perpendicular from a point not on a line.</li>
+    <li><span class="src-pub">Euclid&#39;s Elements, ed. D. E. Joyce</span> —
+      <a href="https://mathcs.clarku.edu/~djoyce/java/elements/bookIV/propIV15.html">Book IV, Proposition 15.</a> The
+      hexagon in a circle, and the corollary that its side equals the radius.</li>
+    <li><span class="src-pub">NCERT</span> —
+      <a href="https://ncert.nic.in/textbook/pdf/fegp108.pdf"><em>Ganita Prakash</em>, Grade 6, Chapter 8:
+      &ldquo;Playing with Constructions&rdquo;.</a> Compass basics and the house figure.</li>
+    <li><span class="src-pub">NCERT</span> —
+      <a href="https://ncert.nic.in/textbook/pdf/gegp107.pdf"><em>Ganita Prakash</em>, Grade 7 Part 1, Chapter 7:
+      &ldquo;A Tale of Three Intersecting Lines&rdquo;.</a> Constructing the equilateral triangle; Euclid dated to
+      around 300 BCE.</li>
+    <li><span class="src-pub">NCERT</span> —
+      <a href="https://ncert.nic.in/textbook/pdf/gegp206.pdf"><em>Ganita Prakash</em>, Grade 7 Part 2, Chapter 6:
+      &ldquo;Constructions and Tilings&rdquo;.</a> Perpendicular bisector, angle bisection, 60° angle, regular
+      hexagon, and the Kātyāyana-Śulbasūtra rope method.</li>
+    <li><span class="src-pub">NCERT</span> —
+      <a href="https://ncert.nic.in/textbook/pdf/iemh105.pdf"><em>Ganita Manjari</em>, Grade 9 Part I, Chapter 5:
+      &ldquo;I&#39;m Up and Down, and Round and Round&rdquo;.</a> The perpendicular bisector as a locus and the circle
+      through three points.</li>
+    <li><span class="src-pub">NCERT</span> —
+      <a href="https://ncert.nic.in/textbook/pdf/jemh111.pdf">Mathematics, Class 10, Chapter 11: &ldquo;Areas Related
+      to Circles&rdquo;.</a> The current Chapter 11, where Constructions used to be.</li>
+    <li><span class="src-pub">MacTutor, University of St Andrews</span> —
+      <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Wantzel/">&ldquo;Pierre Laurent Wantzel&rdquo;.</a>
+      His 1837 proof on trisecting the angle and doubling the cube, and Gauss&#39;s earlier unproved claim.</li>
+    <li><span class="src-pub">Journal de Mathématiques Pures et Appliquées</span> —
+      <a href="https://www.numdam.org/item/JMPA_1837_1_2__366_0/">P. L. Wantzel, &ldquo;Recherches sur les moyens de
+      reconnaître si un Problème de Géométrie peut se résoudre avec la règle et le compas,&rdquo; 1837.</a> The
+      original paper.</li>
+  </ol>
+</section>
+
+      </div>
+
+      <div class="sp-ad" data-ad="article-end"></div>
+
+      <div class="article-foot">
+        <a class="back-link" href="/mind/">← Back to Mind</a>
+        <div class="article-tags"><span class="post-tag">Learning</span><span class="post-tag">Geometry</span><span class="post-tag">Students</span></div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© 2026 Sadapanna <img class="foot-icon" src="/assets/brand/icon-192.webp" alt="" width="192"
+          height="186" /> made slowly</span>
+      <nav class="footer-links">
+        <a href="/mind/">Mind</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/backyard/">Backyard</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+(function () {
+  function rel(iso) {
+    var t = new Date(iso).getTime();
+    if (isNaN(t)) return null;
+    var d = Date.now() - t;
+    if (d < 0) return null;
+    var m = Math.floor(d / 6e4);
+    if (m < 1) return "just now";
+    if (m < 60) return m + " min" + (m === 1 ? "" : "s") + " ago";
+    var h = Math.floor(m / 60);
+    if (h < 24) return h + " hour" + (h === 1 ? "" : "s") + " ago";
+    return null;
+  }
+  document.querySelectorAll(".post-date[data-ts]").forEach(function (el) {
+    var r = rel(el.getAttribute("data-ts"));
+    if (r) el.textContent = r;
+  });
+})();
+</script>
+</body>
+
+</html>

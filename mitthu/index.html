@@ -29,7 +29,7 @@
 
   <link rel="preload" href="/assets/fonts/madimi-one-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../styles.css?v=13" />
+  <link rel="stylesheet" href="../styles.css?v=14" />
   <link rel="icon" href="/assets/brand/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/brand/favicon-96.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png" />
@@ -57,6 +57,54 @@
   "publisher": { "@type": "Organization", "name": "Sadapanna", "url": "https://sadapanna.com/" }
 }
   </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does Mitthu need the internet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The Android app does not ask for internet permission at all. It speaks with the phone's own offline voice, which some phones need to download once for some languages."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will it ring if the phone is on silent?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Mitthu rings on the alarm sound channel, the one an alarm clock uses, so silent mode does not stop it. It also rings after the app was swiped away."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I set it up for my parents from my own phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Make the reminders on your phone and send them as a Mitthu file. Send a changed dose again later and their copy is updated, not doubled."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which phones will it work on?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Android 8 and newer at launch. An iPhone version is planned after Android."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When will Mitthu be out?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We don't have a date yet. Email hello@sadapanna.com for one note when it is on Google Play."
+      }
+    }
+  ]
+}
+  </script>
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js'
     data-cf-beacon='{"token": "decf7f7fdb114793be902266b9912861"}'></script>
   <style>
@@ -79,6 +127,50 @@
     }
     .mitthu-tile.is-playing img { visibility: hidden; }
     .mitthu-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    /* Long-form sections below the hero. */
+    .mt-section { padding: 56px 0; }
+    .mt-section + .mt-section { padding-top: 0; }
+    .mt-text { max-width: 760px; }
+    .mt-text > p, .mt-text > ul > li { color: var(--ink-soft); line-height: 1.7; }
+    .mt-text > p { margin-top: 16px; }
+    .mt-text a { text-decoration: underline; text-underline-offset: 3px; }
+    .mt-text h3 { font-size: 1.3rem; font-weight: 700; margin-top: 40px; }
+    .mt-text > ul { margin: 18px 0 0; padding-left: 22px; }
+    .mt-text > ul > li { margin-bottom: 10px; }
+    .mt-text > ul > li::marker { color: var(--purple); }
+    .mt-text strong { color: var(--ink); font-weight: 600; }
+    .mt-steps { list-style: none; counter-reset: mt; margin: 24px 0 0; padding: 0; display: grid; gap: 14px; }
+    .mt-steps li {
+      counter-increment: mt;
+      position: relative;
+      background: var(--lavender-soft);
+      border-radius: 18px;
+      padding: 18px 20px 18px 66px;
+      color: var(--ink-soft);
+      line-height: 1.65;
+    }
+    .mt-steps li::before {
+      content: counter(mt);
+      position: absolute;
+      left: 18px;
+      top: 16px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #10313A;
+      color: #3DCB6E;
+      font-weight: 700;
+      text-align: center;
+      line-height: 32px;
+    }
+    .mt-text .mt-langs { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+    .mt-text .mt-langs li { margin: 0; background: var(--white); border: 1.5px solid #ece8f9; border-radius: 14px; padding: 12px 16px; }
+    .mt-langs span { display: block; font-size: 1.15rem; color: var(--ink); }
+    .mt-langs small { color: var(--ink-soft); font-size: 0.85rem; }
+    .mt-text .callout { margin-top: 22px; }
+    .mt-text .callout p + p { margin-top: 10px; }
+    .mt-text .faq-list { margin-top: 24px; }
   </style>
 </head>
 
@@ -93,7 +185,7 @@
         <a class="nav-pill" href="/#projects">Projects</a>
         <a class="nav-pill" href="/yt/">For YouTubers</a>
         <a class="nav-pill" href="/mind/">Mind</a>
-        <a class="nav-pill" href="/#about">About</a>
+        <a class="nav-pill" href="/about/">About</a>
       </nav>
       <a class="btn btn-outline header-cta" href="mailto:hello@sadapanna.com">Say hello <span
           class="btn-arrow">↗</span></a>
@@ -133,6 +225,138 @@
       <div class="doodle doodle-rings" aria-hidden="true"></div>
       <div class="doodle doodle-dots" aria-hidden="true"></div>
     </section>
+
+    <section class="section mt-section" id="who">
+      <div class="container">
+        <div class="mt-text">
+          <h2 class="section-title">Who it's <em class="hl hl-purple">for</em></h2>
+          <p>Mitthu is what many Indian families call the pet parrot. You teach it a line and it says it back. The
+            app works the same way.</p>
+          <p>We made it for the people who take the most tablets: a grandmother who never went to school, a father
+            who reads Hindi but not English, someone whose eyes have gone weak. A notification that says "Metformin
+            500" is no use to them. And we made it for whoever looks after their medicines, usually a son or a
+            daughter, often in another city. That person sets it up. The parent only listens and presses one big
+            button.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section mt-section" id="how-it-works">
+      <div class="container">
+        <div class="mt-text">
+          <h2 class="section-title">How it works, step by <em class="hl hl-yellow">step</em></h2>
+          <ol class="mt-steps">
+            <li><strong>Add the medicine.</strong> Photograph the real strip or bottle. Pick the dose from pictures
+              (half a tablet, one, two, a capsule, a spoon), the time of day from a sun or a moon, and before or
+              after food from a plate. If you enter how many tablets are left, Mitthu warns you when they run
+              low.</li>
+            <li><strong>Record your voice, if you want.</strong> Up to 30 seconds, in any language or dialect, like
+              "Maa, BP ki goli kha lo". It plays before Mitthu's own sentence.</li>
+            <li><strong>Try it.</strong> A test ring goes off ten seconds later, so you hear exactly what your
+              parent will hear.</li>
+            <li><strong>At the right minute, it rings like an alarm</strong>, even on silent, over the lock screen,
+              and after a restart. The photo fills the screen and Mitthu says: "Time for Metformin 500, half a
+              tablet, before food."</li>
+            <li><strong>One press to answer.</strong> A green tick for taken, a yellow clock for later, a grey cross
+              for skip. The voice says which one to press. If nobody answers, it rings again ten minutes later, up to
+              three rings in all, and then writes the dose down as missed.</li>
+          </ol>
+          <p>In <strong>patient mode</strong> the phone shows only today's medicines as big photo cards, and the
+            setup sits behind a four-digit helper number. A <strong>speaker button</strong> reads the screen out
+            loud. And you can set everything up on your own phone, then send it as a small Mitthu file over Quick
+            Share or WhatsApp. On your parent's phone, one green button adds it all.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section mt-section" id="languages">
+      <div class="container">
+        <div class="mt-text">
+          <h2 class="section-title">Ten <em class="hl hl-purple">languages</em></h2>
+          <p>The screens and the voice both follow the language you choose. The first screen shows each language
+            in its own script and says its name out loud when tapped.</p>
+          <ul class="mt-langs">
+            <li><span lang="en">English</span><small>English</small></li>
+            <li><span lang="hi">हिन्दी</span><small>Hindi</small></li>
+            <li><span lang="bn">বাংলা</span><small>Bengali</small></li>
+            <li><span lang="mr">मराठी</span><small>Marathi</small></li>
+            <li><span lang="gu">ગુજરાતી</span><small>Gujarati</small></li>
+            <li><span lang="pa">ਪੰਜਾਬੀ</span><small>Punjabi</small></li>
+            <li><span lang="ta">தமிழ்</span><small>Tamil</small></li>
+            <li><span lang="te">తెలుగు</span><small>Telugu</small></li>
+            <li><span lang="kn">ಕನ್ನಡ</span><small>Kannada</small></li>
+            <li><span lang="ml">മലയാളം</span><small>Malayalam</small></li>
+          </ul>
+          <p>Each sentence is written for its own language, not translated word by word. Mitthu speaks with the
+            phone's built-in offline voice. If that voice is missing, Mitthu shows how to download it once from the
+            phone's settings.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section mt-section" id="privacy">
+      <div class="container">
+        <div class="mt-text">
+          <h2 class="section-title">Nothing leaves the <em class="hl hl-yellow">phone</em></h2>
+          <div class="callout">
+            <div>
+              <p>Mitthu has no server, no account and no analytics. The Android app doesn't even ask for permission
+                to use the internet, so it cannot send anything anywhere. Medicines, photos, recordings and history
+                stay on the phone, and only move to another phone inside a Mitthu file that you choose to send.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section mt-section" id="status">
+      <div class="container">
+        <div class="mt-text">
+          <h2 class="section-title">Where it <em class="hl hl-purple">stands</em></h2>
+          <p>Mitthu isn't out yet. It's coming soon to Android, for phones on Android 8 and newer, and an iPhone
+            version comes after. The alarm, the voice, the photos, patient mode and sending between phones all
+            work on our test phones today. Before launch we want a native speaker to check each of the ten
+            languages, because a reminder in a stiff sentence is one people learn to ignore. We don't have a
+            release date, and we won't guess one here.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section mt-section" id="faq">
+      <div class="container">
+        <div class="mt-text">
+          <h2 class="section-title">Questions, <em class="hl hl-yellow">answered</em></h2>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>Does Mitthu need the internet?</summary>
+              <p>No. The Android app doesn't ask for internet permission at all. It speaks with the phone's own
+                offline voice, which some phones need to download once for some languages.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Will it ring if the phone is on silent?</summary>
+              <p>Yes. Mitthu rings on the alarm sound channel, the one an alarm clock uses, so silent mode doesn't
+                stop it. It also rings after the app was swiped away.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Can I set it up for my parents from my own phone?</summary>
+              <p>Yes. Make the reminders on your phone and send them as a Mitthu file. Send a changed dose again
+                later and their copy is updated, not doubled.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Which phones will it work on?</summary>
+              <p>Android 8 and newer at launch. An iPhone version is planned after Android.</p>
+            </details>
+            <details class="faq-item">
+              <summary>When will Mitthu be out?</summary>
+              <p>We don't have a date yet. <a
+                  href="mailto:hello@sadapanna.com?subject=Tell%20me%20when%20Mitthu%20is%20out">Email us</a> for one
+                note when it's on Google Play, or read the longer story in
+                <a href="/mind/introducing-mitthu/">Meet Mitthu</a>.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -144,7 +368,7 @@
         <a href="/terms/">Terms</a>
         <a href="/mind/">Mind</a>
         <a href="/backyard/">Backyard</a>
-        <a href="/#contact">Contact</a>
+        <a href="/contact/">Contact</a>
       </nav>
     </div>
   </footer>

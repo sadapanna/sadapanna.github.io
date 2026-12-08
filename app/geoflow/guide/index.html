@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to use GeoFlow — dynamic geometry guide | Sadapanna</title>
+  <meta name="description" content="A practical guide to GeoFlow, our free geometry canvas: the five tools, context actions, snapping, graphs and sliders, keyboard shortcuts, saving and exporting files, plus classroom examples and an FAQ." />
+  <link rel="canonical" href="https://sadapanna.com/app/geoflow/guide/" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#ffffff" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Sadapanna" />
+  <meta property="og:title" content="How to use GeoFlow — dynamic geometry guide" />
+  <meta property="og:description" content="Tools, context actions, snapping, graphs, shortcuts and files in GeoFlow, with worked constructions you can try in a minute." />
+  <meta property="og:url" content="https://sadapanna.com/app/geoflow/guide/" />
+  <meta property="og:image" content="https://sadapanna.com/assets/brand/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://sadapanna.com/assets/brand/og-image.png" />
+  <meta name="twitter:title" content="How to use GeoFlow — dynamic geometry guide" />
+  <meta name="twitter:description" content="Tools, context actions, snapping, graphs, shortcuts and files in GeoFlow, with worked constructions you can try in a minute." />
+
+  <link rel="preload" href="/assets/fonts/madimi-one-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/styles.css?v=14" />
+  <link rel="icon" href="/assets/brand/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/brand/favicon-96.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png" />
+  <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sadapanna.com/" },
+    { "@type": "ListItem", "position": 2, "name": "GeoFlow", "item": "https://sadapanna.com/app/geoflow/" },
+    { "@type": "ListItem", "position": 3, "name": "Guide", "item": "https://sadapanna.com/app/geoflow/guide/" }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to construct a triangle's circumcircle in GeoFlow",
+  "description": "Build a triangle, its perpendicular bisectors and circumcircle in GeoFlow, then drag a vertex and watch the whole construction follow.",
+  "totalTime": "PT2M",
+  "tool": [{ "@type": "HowToTool", "name": "GeoFlow (free, runs in the browser)" }],
+  "step": [
+    { "@type": "HowToStep", "position": 1, "name": "Place three points", "text": "Pick the Point tool and tap three places on the canvas.", "url": "https://sadapanna.com/app/geoflow/guide/#first" },
+    { "@type": "HowToStep", "position": 2, "name": "Make the triangle", "text": "Switch to Move, click all three points, then press Triangle in the action bar.", "url": "https://sadapanna.com/app/geoflow/guide/#first" },
+    { "@type": "HowToStep", "position": 3, "name": "Add two perpendicular bisectors", "text": "Click one side and press ⊥ bisector, then do the same for a second side.", "url": "https://sadapanna.com/app/geoflow/guide/#first" },
+    { "@type": "HowToStep", "position": 4, "name": "Find the center", "text": "Select both bisectors and press Intersect.", "url": "https://sadapanna.com/app/geoflow/guide/#first" },
+    { "@type": "HowToStep", "position": 5, "name": "Draw the circle", "text": "Select the new center and one vertex, then press the Circle action.", "url": "https://sadapanna.com/app/geoflow/guide/#first" },
+    { "@type": "HowToStep", "position": 6, "name": "Drag a vertex", "text": "Drag any corner of the triangle; the bisectors, center and circle follow live.", "url": "https://sadapanna.com/app/geoflow/guide/#first" }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Do I need an account to use GeoFlow?", "acceptedAnswer": { "@type": "Answer", "text": "No. GeoFlow has no sign-up. Open the page and start drawing; your work saves in your own browser." } },
+    { "@type": "Question", "name": "Where are my GeoFlow files stored?", "acceptedAnswer": { "@type": "Answer", "text": "In your browser's local storage on that device. Clearing site data or using a private window removes them, so use Export file to keep a .geometry.json copy of anything important." } },
+    { "@type": "Question", "name": "How do I move my work to another computer?", "acceptedAnswer": { "@type": "Answer", "text": "Open the files panel, press Export file to download a .geometry.json file, copy it across, and press Import file on the other device." } },
+    { "@type": "Question", "name": "Why did my point not move with the line?", "acceptedAnswer": { "@type": "Answer", "text": "It was placed as a free point. Only points placed while a snap tag such as Midpoint or On circle is showing are attached. Select the point and use Link if it offers one, or undo and place it again on the tag." } },
+    { "@type": "Question", "name": "Does GeoFlow work offline?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. After the page has loaded once over the internet, a service worker keeps a copy and the app opens without a connection." } },
+    { "@type": "Question", "name": "Can I export an image of my construction?", "acceptedAnswer": { "@type": "Answer", "text": "GeoFlow exports constructions as JSON files, not images. For a picture, take a screenshot with your system's screenshot tool." } },
+    { "@type": "Question", "name": "Does GeoFlow work on a tablet or phone?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Tap to place and select, drag with one finger, and pinch with two fingers to zoom." } }
+  ]
+}
+  </script>
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js'
+    data-cf-beacon='{"token": "decf7f7fdb114793be902266b9912861"}'></script>
+  <meta name="google-adsense-account" content="ca-pub-4418409691211102">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4418409691211102" crossorigin="anonymous"></script>
+  <script src="/assets/js/ads.js" defer></script>
+
+  <style>
+    .guide .guide-open { margin-top: 22px; }
+    .guide .prose ol.guide-steps { list-style: none; counter-reset: gstep; padding-left: 0; }
+    .guide .prose ol.guide-steps > li { counter-increment: gstep; position: relative; padding-left: 46px; margin-bottom: 18px; }
+    .guide .prose ol.guide-steps > li::before {
+      content: counter(gstep); position: absolute; left: 0; top: 2px;
+      width: 30px; height: 30px; border-radius: 50%;
+      background: var(--lavender); color: var(--purple-deep);
+      font: 600 0.9rem/30px Poppins, sans-serif; text-align: center;
+    }
+    .guide .prose dl { margin: 0 0 24px; }
+    .guide .prose dt { font-weight: 600; color: var(--ink); margin-top: 16px; }
+    .guide .prose dd { margin: 4px 0 0; }
+    .guide .prose kbd {
+      font: 600 0.8em ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: #fff; border: 1px solid rgba(0,0,0,0.15); border-bottom-width: 2px;
+      border-radius: 6px; padding: 1px 6px; color: var(--ink);
+    }
+    .guide .guide-faq details { border-bottom: 1px solid rgba(0,0,0,0.08); padding: 14px 0; }
+    .guide .guide-faq summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+    .guide .guide-faq details p { margin: 10px 0 0; }
+    .guide .ui { font-weight: 600; color: var(--ink); }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="/">
+        <img class="brand-icon" src="/assets/brand/icon-192.webp" alt="" width="192" height="186" />
+        <span class="brand-word">Sadapanna</span>
+      </a>
+      <nav class="site-nav">
+        <a class="nav-pill" href="/#projects">Projects</a>
+        <a class="nav-pill" href="/yt/">For YouTubers</a>
+        <a class="nav-pill" href="/mind/">Mind</a>
+        <a class="nav-pill" href="/about/">About</a>
+      </nav>
+      <a class="btn btn-outline header-cta" href="mailto:hello@sadapanna.com">Say hello <span
+          class="btn-arrow">↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <article class="container article guide">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a><span>/</span><a href="/app/geoflow/">GeoFlow</a><span>/</span>Guide
+      </nav>
+
+      <header class="article-header">
+        <div class="post-meta">
+          <span class="post-tag">Guide</span>
+          <span>Updated December 8, 2026</span>
+          <span>·</span><span>6 min read</span>
+        </div>
+        <h1>How to use <em>GeoFlow</em></h1>
+        <p class="article-lede">Our geometry canvas has five tools and one big idea: build something once, then drag it
+          and watch every part that depends on it follow. This page covers the rest.</p>
+        <a class="btn btn-primary guide-open" href="/app/geoflow/">Open GeoFlow <span class="btn-arrow">↗</span></a>
+      </header>
+
+      <div class="prose">
+        <h2 id="what">What GeoFlow is for</h2>
+        <p>GeoFlow is a dynamic geometry canvas in the browser. You place points, lines, circles, shapes and function
+          graphs, and GeoFlow remembers how each one was built. A midpoint stays a midpoint. A perpendicular stays at
+          90°. So when you drag a corner, the whole construction moves with it, which is how most of us finally see why
+          a theorem is true instead of memorising it.</p>
+
+        <div class="sp-ad" data-ad="guide-mid"></div>
+
+        <h2 id="tools">The five tools, and the Graph button</h2>
+        <dl>
+          <dt>Move <kbd>M</kbd></dt>
+          <dd>Select and drag. Every click adds to the selection; drag on empty canvas to box-select.</dd>
+          <dt>Point <kbd>P</kbd></dt>
+          <dd>Tap to place a point. Hover a segment and it offers midpoints, thirds and quarters.</dd>
+          <dt>Line <kbd>L</kbd></dt>
+          <dd>Two taps. The row under the toolbar switches between <span class="ui">Segment</span>,
+            <span class="ui">Ray</span> and <span class="ui">Line</span>.</dd>
+          <dt>Circle <kbd>C</kbd></dt>
+          <dd>Tap the center, then a point on the circle. The radius snaps to half units, labelled like "r = 2.5".</dd>
+          <dt>Shape <kbd>S</kbd></dt>
+          <dd><span class="ui">Free</span> places corners one by one; tap the first corner again to close. △ ◻ ⬠ ⬡ draw
+            a regular shape corner to corner, and the small <em>n</em> box takes any count from 3 to 60.</dd>
+          <dt>Graph <kbd>G</kbd></dt>
+          <dd>Type a function after <span class="ui">f(x) =</span>, such as <code>x^2/4</code> or
+            <code>sin(x)*2</code>, and press <span class="ui">Plot</span>. Optional limits crop it on x and y.</dd>
+        </dl>
+
+        <h2 id="first">Your first construction: the circumcircle</h2>
+        <p>GeoFlow opens with this demo on a first visit. Building it yourself takes about two minutes.</p>
+        <ol class="guide-steps">
+          <li>Pick <span class="ui">Point</span> and tap three places.</li>
+          <li>Pick <span class="ui">Move</span>, click all three points, and press <span class="ui">Triangle</span>
+            in the action bar that appears.</li>
+          <li>Click one side and press <span class="ui">⊥ bisector</span>. Do the same for a second side.</li>
+          <li>Select both bisectors and press <span class="ui">Intersect</span>.</li>
+          <li>Select the new point and one corner, then press the <span class="ui">Circle</span> action.</li>
+          <li>Drag any corner. The bisectors, center and circle follow.</li>
+        </ol>
+        <p>That action bar is the heart of GeoFlow. A segment offers Midpoint, ⊥ bisector and Divide. A point and a line
+          offer ⊥ through, ⊥ + foot and ∥ through. Three points offer Triangle, Angle at, Bisector at and ◯ through 3.
+          For angles, the second point you click is the vertex.</p>
+
+        <h2 id="examples">Things to try</h2>
+        <ul>
+          <li><strong>Centroid.</strong> Midpoints of all three sides, a segment from each to the opposite corner, then
+            Intersect two of them. Drag a corner: the third median always passes through it.</li>
+          <li><strong>Thales' theorem.</strong> Place points A and B, select both and press Midpoint, then select the
+            midpoint and A and press the Circle action; it passes through B too. Put a point P on the circle (wait for
+            the "On circle" tag), select A, P and B in that order, and press Angle at P. It reads 90° wherever P goes.</li>
+          <li><strong>Slope and intercept.</strong> Graph <code>a*x+b</code>. GeoFlow turns <em>a</em> and
+            <em>b</em> into sliders at the top right. Press <span class="ui">≋</span> on a slider to draw the whole
+            family at once.</li>
+          <li><strong>Regular polygons.</strong> Shift-drag from any point, pick a shape, then spin it by a vertex or
+            move it by the ✛ center.</li>
+        </ul>
+
+        <h2 id="tips">Tips and common mistakes</h2>
+        <ul>
+          <li><strong>Read the tag before you click.</strong> Labels like "Midpoint", "1/3 point" or "Intersection of
+            …" mean the point will be attached. No tag means a free point that won't follow anything.</li>
+          <li><strong>Hold <kbd>Ctrl</kbd> or <kbd>Cmd</kbd></strong> to switch all snapping off for a moment.</li>
+          <li><strong>Unlink, don't rebuild.</strong> <span class="ui">Unlink</span> (<kbd>U</kbd>) lists each link in
+            plain words and breaks only the ones you pick.</li>
+          <li><strong>Shortcuts.</strong> Arrow keys nudge, <kbd>Esc</kbd> cancels a half-built object,
+            <kbd>Del</kbd> deletes, <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes one click at a time, <kbd>+</kbd>
+            <kbd>−</kbd> <kbd>0</kbd> zoom. Shift-drag on empty canvas pans.</li>
+          <li><strong>Turn on sizes.</strong> The ruler button at the top shows live lengths and radii in grid units.</li>
+        </ul>
+
+        <h2 id="files">Saving, files and sharing</h2>
+        <p>GeoFlow saves as you work. The folder button at the top left opens <span class="ui">My
+          constructions</span>, with a thumbnail of each file; rename the current one in the name field beside it.
+          <span class="ui">Export file</span> downloads a small <code>.geometry.json</code> you can email to a student
+          or keep as a backup, and <span class="ui">Import file</span> opens one. There is no image export; take a
+          screenshot when you need a picture.</p>
+
+        <h2 id="privacy">What stays on your device</h2>
+        <p>Everything. GeoFlow has no accounts and does all its maths in your browser. Files live in your browser's
+          local storage and are never uploaded. After one visit, a service worker keeps a copy so the canvas opens
+          offline. The flip side: clearing site data deletes your files, so export anything you care about. The page
+          carries ads and a visit counter, as our <a href="/privacy/">privacy policy</a> explains.</p>
+
+        <h2 id="faq">FAQ</h2>
+        <div class="guide-faq">
+          <details>
+            <summary>Do I need an account?</summary>
+            <p>No. Open the page and start drawing.</p>
+          </details>
+          <details>
+            <summary>Where are my files stored?</summary>
+            <p>In this browser on this device. A private window or clearing site data removes them, so export
+              important work.</p>
+          </details>
+          <details>
+            <summary>How do I move my work to another computer?</summary>
+            <p>Export file, copy the <code>.geometry.json</code> across, then Import file on the other device.</p>
+          </details>
+          <details>
+            <summary>Why did my point not move with the line?</summary>
+            <p>It was placed free, without a snap tag. Select it and use Link if offered, or undo and place it on the
+              tag.</p>
+          </details>
+          <details>
+            <summary>Does it work offline?</summary>
+            <p>Yes, once the page has loaded online at least once.</p>
+          </details>
+          <details>
+            <summary>Can I export an image?</summary>
+            <p>Not yet. Files export as JSON; use a screenshot for pictures.</p>
+          </details>
+          <details>
+            <summary>Does it work on a tablet or phone?</summary>
+            <p>Yes. Tap to place and select, drag with one finger, pinch to zoom.</p>
+          </details>
+        </div>
+
+        <div class="try-banner">
+          <h3>Try <em>GeoFlow</em></h3>
+          <p>It loads straight into the circumcircle demo. Drag a corner first; read the rest later.</p>
+          <a class="btn btn-primary" href="/app/geoflow/">Open GeoFlow <span class="btn-arrow">↗</span></a>
+        </div>
+      </div>
+
+      <div class="sp-ad" data-ad="guide-end"></div>
+
+      <div class="article-foot">
+        <a class="back-link" href="/app/geoflow/">← Back to GeoFlow</a>
+        <div class="article-tags"><a class="post-tag" href="/mind/introducing-geoflow/">Why we built GeoFlow</a></div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© 2026 Sadapanna <img class="foot-icon" src="/assets/brand/icon-192.webp" alt="" width="192"
+          height="186" /> made slowly</span>
+      <nav class="footer-links">
+        <a href="/mind/">Mind</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/backyard/">Backyard</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+
+</html>
