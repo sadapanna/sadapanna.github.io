@@ -1,9 +1,10 @@
-/* Ekka — rooms. HostRoom owns the game state and runs in the host's browser;
-   GuestClient is the thin connection every other player holds. */
+/* Ekka — rooms. HostRoom owns the game state. For a same-wifi room it runs in the host's
+   browser; for an online game (o.online) the same class runs on the game server
+   (backend/ekka) and every player, the host included, is a GuestClient. */
 (function (root) {
   'use strict';
   const E = root.EkkaEngine;
-  const Net = root.EkkaNet;
+  const Net = root.EkkaNet; // absent on the game server
 
   const MAX_PLAYERS = 8;
   const BOT_NAMES = ['Chai', 'Jalebi', 'Momo', 'Kulfi', 'Pixel', 'Biscuit', 'Mishti'];
@@ -19,11 +20,22 @@
   };
   const SNAP_KEY = 'ekka.host2';
   const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
-  const SPEED = /[?&]fast=1/.test(location.search) ? 0.12 : 1; // test hook
+  const SPEED = root.EKKA_SPEED || (typeof location !== 'undefined' && /[?&]fast=1/.test(location.search) ? 0.12 : 1); // test hook
+  /* online games: always a five minute points match */
+  const ONLINE_OPTS = { mode: 'timed', stack: false, minutes: 5, turn: 15 };
+  const ONLINE_OK = { stack: OPT_OK.stack, turn: (v) => [15, 30].includes(v) };
+  const NEXT_MS = 8000;        // online: the next round deals itself
+  const IDLE_MS = 10 * 60000;  // online: a room nobody is playing in closes
+  const EMPTY_GAME_MS = 45000; // online: everyone gone, mid-game
+  const EMPTY_LOBBY_MS = 5 * 60000 * SPEED; // ...or in the lobby, where the host may be off sending invites
 
-  function makeCode() {
-    let s = '';
-    for (let i = 0; i < 4; i++) s += ALPHABET[Math.floor(Math.random() * ALPHABET.length)];
+  /* the first letter says which kind of room it is: A-M same wifi, N-Z online */
+  const HALF = ALPHABET.indexOf('N');
+  const isOnlineCode = (code) => String(code)[0] >= 'N';
+  const newId = () => Math.random().toString(36).slice(2, 10); // public handle for a member; the pid stays private
+  function makeCode(online) {
+    let s = ALPHABET[Math.floor(Math.random() * HALF) + (online ? HALF : 0)];
+    for (let i = 0; i < 3; i++) s += ALPHABET[Math.floor(Math.random() * ALPHABET.length)];
     return s;
   }
   const cleanName = (n) => String(n || '').replace(/\s+/g, ' ').trim().slice(0, 14) || 'Player';
@@ -36,13 +48,18 @@
 
   /* ============================ HOST ============================ */
   class HostRoom {
-    /* o: {name, av, pid, solo, onSync(msg), onReact(seat, emoji), onError(type), snapshot} */
+    /* o: {name, av, pid, solo, onSync(msg), onReact(seat, emoji), onError(type), snapshot}
+       on the server: {online: true, code, snapshot, onSave(snapshot), onEnd()} */
     constructor(o) {
       this.o = o;
       this.isHost = true;
       this.solo = !!o.solo;
+      this.online = !!o.online;
+      this.nextTimer = null; this.nextAt = 0; this.savedAt = 0;
+      this.busyAt = Date.now();   // last time a round was on, or somebody joined
+      this.peopleAt = Date.now(); // last time anybody was connected
       this.state = null;
-      this.opts = { mode: 'classic', stack: false, minutes: 10, turn: o.solo ? 0 : 30 };
+      this.opts = this.online ? Object.assign({}, ONLINE_OPTS) : { mode: 'classic', stack: false, minutes: 10, turn: o.solo ? 0 : 30 };
       this.timer = null; this.callTimer = null; this.catchTimer = null; this.clockTimer = null;
       this.rolled = '';
       this.turnKey = ''; this.turnEnd = 0;
@@ -55,14 +72,26 @@
         this.opts = Object.assign(this.opts, sn.opts);
         this.state = sn.state;
         this.clockLeft = sn.clockLeft || 0;
-        this.members = sn.members.map((m) => Object.assign({}, m, { conn: null, connected: !!(m.host || m.bot), seen: 0 }));
+        this.owner = sn.owner === undefined ? null : sn.owner;
+        this.members = sn.members.map((m) => Object.assign({ id: newId() }, m, { conn: null, connected: !!((m.host && !this.online) || m.bot), seen: Date.now() }));
+      } else if (this.online) {
+        this.code = o.code;
+        this.owner = null; // pid of whoever opened the room: gets the host role back on return
+        this.members = []; // the first person through the door is the host
       } else {
         this.code = this.solo ? 'SOLO' : makeCode();
-        this.members = [{ pid: o.pid, name: cleanName(o.name), av: cleanAv(o.av, o.pid), bot: false, host: true, conn: null, connected: true, seen: 0 }];
+        this.members = [{ id: newId(), pid: o.pid, name: cleanName(o.name), av: cleanAv(o.av, o.pid), bot: false, host: true, conn: null, connected: true, seen: 0 }];
       }
     }
 
     open(onReady) {
+      if (this.online) { // connections are handed to handleConn() by the server
+        this.schedule(1500);
+        this.runClock(1500);
+        this.planNext();
+        this.beat = setInterval(() => this.checkAlive(), 3000);
+        return;
+      }
       if (this.solo) {
         for (let i = 0; i < 3; i++) this.addBot();
         onReady && onReady();
@@ -113,6 +142,8 @@
           if (!r.ok) conn.send({ t: 'err', msg: r.err });
         } else if (m.t === 'react') {
           this.react(member, m.e);
+        } else if (m.t === 'cmd') {
+          if (this.online && member.host && m.c && typeof m.c === 'object') this.cmd(m.c);
         } else if (m.t === 'leave') {
           this.remove(member);
         }
@@ -121,7 +152,8 @@
         if (!member || member.conn !== conn) return;
         member.conn = null;
         member.connected = false;
-        if (!this.state) this.members = this.members.filter((x) => x !== member);
+        // an online host who drops keeps the seat for a while: tidy() hands it on
+        if (!this.state && !(this.online && member.host)) this.members = this.members.filter((x) => x !== member);
         this.sync([], true);
         this.schedule();
       };
@@ -129,31 +161,38 @@
 
     attach(conn, m) {
       const pid = String(m.pid || '').slice(0, 40);
+      if (this.online && !pid) { conn.send({ t: 'bye', why: 'closed' }); return null; }
       let member = this.members.find((x) => x.pid === pid && !x.bot);
       if (member) {
-        if (member.conn && member.conn !== conn) { const old = member.conn; member.conn = null; old.close(); }
-        if (!member.host) { member.name = cleanName(m.name); member.av = cleanAv(m.av, pid); }
+        if (member.conn && member.conn !== conn) { const old = member.conn; member.conn = null; old.send({ t: 'bye', why: 'moved' }); setTimeout(() => old.close(), 150); }
+        if (!member.host || this.online) { member.name = cleanName(m.name); member.av = cleanAv(m.av, pid); }
       } else {
         if (this.members.length >= MAX_PLAYERS) {
           conn.send({ t: 'bye', why: 'full' });
           return null;
         }
-        member = { pid, name: cleanName(m.name), av: cleanAv(m.av, pid), bot: false, host: false, conn: null, connected: true, seen: 0 };
+        member = { id: newId(), pid, name: cleanName(m.name), av: cleanAv(m.av, pid), bot: false, host: this.online && !this.members.some((x) => x.host), conn: null, connected: true, seen: 0 };
         this.members.push(member);
+      }
+      if (this.online) {
+        if (this.owner === null) this.owner = pid;
+        if (pid === this.owner) for (const x of this.members) x.host = x === member;
       }
       member.conn = conn;
       member.connected = true;
-      member.seen = Date.now();
+      member.seen = this.busyAt = this.peopleAt = Date.now();
       this.sync([], true);
       this.schedule();
+      this.save();
       return member;
     }
 
     checkAlive() {
       const now = Date.now();
       let changed = false;
+      if (this.online && this.tidy(now)) return;
       for (const m of this.members) {
-        if (m.bot || m.host || !m.connected) continue;
+        if (m.bot || (m.host && !this.online) || !m.connected) continue;
         if (now - m.seen > 9000) { m.connected = false; changed = true; }
       }
       if (changed) {
@@ -163,8 +202,45 @@
       }
     }
 
+    /* online only: hand the room on if the host is gone, close it if nobody is using it */
+    tidy(now) {
+      if (this.members.some((m) => !m.bot && m.connected)) this.peopleAt = now;
+      if (this.state && this.state.phase === 'play') this.busyAt = now;
+      if (now - this.savedAt > 30000) this.save(); // the server may put an empty room to sleep: keep its snapshot fresh
+      if (now - this.peopleAt > (this.state ? EMPTY_GAME_MS : EMPTY_LOBBY_MS) || now - this.busyAt > IDLE_MS) { this.end('idle'); return true; }
+      const host = this.members.find((m) => m.host);
+      if (!host || (!host.connected && now - host.seen > 9000)) this.passHost();
+      return false;
+    }
+    passHost() {
+      const next = this.members.find((m) => !m.bot && !m.host && m.connected);
+      if (!next) return;
+      for (const m of this.members) m.host = m === next;
+      if (!this.state) this.members = this.members.filter((m) => m.bot || m.connected);
+      this.sync([], true);
+      this.save();
+    }
+    end(why) {
+      if (this.closed) return;
+      this.closed = true;
+      this.clearTimers();
+      clearInterval(this.beat);
+      for (const m of this.members) if (m.conn) { m.conn.send({ t: 'bye', why }); m.conn.close(); }
+      this.o.onEnd && this.o.onEnd();
+    }
+    /* online only: deal the next round by itself so the match keeps moving */
+    planNext() {
+      clearTimeout(this.nextTimer);
+      this.nextAt = 0;
+      const s = this.state;
+      if (!this.online || this.closed || !s || s.phase !== 'over' || s.final) return;
+      this.nextAt = Date.now() + NEXT_MS * SPEED;
+      this.nextTimer = setTimeout(() => { if (this.state === s) this.start(); }, NEXT_MS * SPEED);
+    }
+
     remove(member, why) {
-      if (!member || member.host) return;
+      if (!member || (member.host && !this.online)) return;
+      if (member.pid === this.owner) this.owner = false; // left on purpose: the role stays with the next host
       this.members = this.members.filter((x) => x !== member);
       if (member.conn) {
         const c = member.conn; member.conn = null;
@@ -175,6 +251,7 @@
         const sp = this.state.players.find((p) => p.pid === member.pid);
         if (sp) sp.bot = true; // the computer finishes their hand
       }
+      if (member.host) this.passHost();
       this.sync([], true);
       this.schedule();
     }
@@ -188,19 +265,22 @@
       if (this.members.length >= MAX_PLAYERS) return;
       const used = this.members.map((m) => m.name);
       const name = BOT_NAMES.find((n) => !used.includes(n)) || 'Bot';
-      this.members.push({ pid: 'bot-' + Math.random().toString(36).slice(2, 8), name, av: BOT_AVS[BOT_NAMES.indexOf(name)] || '🤖', bot: true, host: false, conn: null, connected: true, seen: 0 });
+      this.members.push({ id: newId(), pid: 'bot-' + Math.random().toString(36).slice(2, 8), name, av: BOT_AVS[BOT_NAMES.indexOf(name)] || '🤖', bot: true, host: false, conn: null, connected: true, seen: 0 });
     }
 
     cmd(c) {
       if (c.type === 'addBot') { this.addBot(); this.sync([], true); }
-      else if (c.type === 'kick') { this.remove(this.members[c.index], 'kicked'); }
+      else if (c.type === 'kick') { const m = this.members.find((x) => x.id === c.id); if (m && !m.host) this.remove(m, 'kicked'); }
       else if (c.type === 'opt') {
-        if (this.state || !OPT_OK[c.key] || !OPT_OK[c.key](c.value)) return;
+        const ok = this.online ? ONLINE_OK : OPT_OK;
+        if (this.state || !Object.prototype.hasOwnProperty.call(ok, c.key) || !ok[c.key](c.value)) return;
         this.opts[c.key] = c.value;
         this.sync([], true);
       }
-      else if (c.type === 'start' || c.type === 'next') { this.start(); }
-      else if (c.type === 'lobby') { this.state = null; this.clockLeft = 0; this.clearTimers(); this.sync([], true); }
+      else if (c.type === 'start' || c.type === 'next') { if (!this.online || !this.state || this.state.phase === 'over') this.start(); }
+      else if (c.type === 'lobby') {
+        this.members = this.members.filter((m) => m.bot || m.host || m.connected);
+        this.state = null; this.clockLeft = 0; this.clearTimers(); this.sync([], true); }
       this.save();
     }
 
@@ -216,7 +296,7 @@
       if (this.closed) return;
       for (const m of this.members) {
         if (m.bot) continue;
-        if (m.host) this.o.onReact && this.o.onReact(pi, e);
+        if (m.host && !this.online) this.o.onReact && this.o.onReact(pi, e);
         else if (m.conn) m.conn.send({ t: 'react', p: pi, e });
       }
     }
@@ -237,9 +317,15 @@
     }
 
     start() {
-      // drop humans who are gone; everyone present plays
-      this.members = this.members.filter((m) => m.bot || m.host || m.connected);
-      if (this.members.length < 2) return;
+      // drop humans who are gone; everyone present plays. Online, somebody who lost signal
+      // mid-match stays in (the computer plays for them), so they keep their points.
+      const playing = this.online && this.state && !this.state.final ? this.state.players.map((p) => p.pid) : [];
+      this.members = this.members.filter((m) => m.bot || m.host || m.connected || playing.includes(m.pid));
+      if (this.members.length < 2) {
+        if (this.online) { this.clearTimers(); this.state = null; this.clockLeft = 0; this.sync([], true); }
+        return;
+      }
+      clearTimeout(this.nextTimer); this.nextAt = 0;
       const players = this.members.map((m) => ({ pid: m.pid, name: m.name, bot: m.bot }));
       const fresh = !this.state || this.state.final;
       this.state = E.newRound(players, { mode: this.opts.mode, stack: this.opts.stack }, fresh ? null : this.state);
@@ -265,7 +351,7 @@
         if (this.state !== s || s.phase !== 'play') return;
         this.clockLeft = 0; this.clockEnd = 0;
         const r = E.timeUp(s);
-        if (r.ok) { this.sync(r.events); this.botReact(r.events); this.schedule(); this.save(); }
+        if (r.ok) { this.planNext(); this.sync(r.events); this.botReact(r.events); this.schedule(); this.save(); }
       }, this.clockEnd - Date.now());
     }
     clockNow() {
@@ -287,7 +373,7 @@
       if (!this.state) return { ok: false, err: 'No round running' };
       const r = E.act(this.state, pi, a);
       if (!r.ok) return r;
-      if (this.state.phase === 'over') this.stopClock();
+      if (this.state.phase === 'over') { this.stopClock(); this.planNext(); }
       const heavy = r.events.some((e) => e.t === 'draw' && e.n > 1);
       this.stampTurn(heavy ? 300 : 0);
       this.sync(pre ? pre.concat(r.events) : r.events);
@@ -298,8 +384,9 @@
     }
 
     clearTimers() {
-      clearTimeout(this.timer); clearTimeout(this.callTimer); clearTimeout(this.catchTimer); clearTimeout(this.clockTimer);
-      this.timer = this.callTimer = this.catchTimer = this.clockTimer = null;
+      clearTimeout(this.timer); clearTimeout(this.callTimer); clearTimeout(this.catchTimer); clearTimeout(this.clockTimer); clearTimeout(this.nextTimer);
+      this.timer = this.callTimer = this.catchTimer = this.clockTimer = this.nextTimer = null;
+      this.nextAt = 0;
       this.clockEnd = 0;
     }
 
@@ -379,13 +466,14 @@
       return {
         code: this.code,
         solo: this.solo,
+        online: this.online,
         opts: this.opts,
         max: MAX_PLAYERS,
         running: !!s,
         isHost: !!member.host,
         you: this.members.indexOf(member),
         players: this.members.map((m) => ({
-          name: m.name, av: m.av, bot: m.bot, host: m.host, connected: m.connected,
+          id: m.id, name: m.name, av: m.av, bot: m.bot, host: m.host, connected: m.connected,
           waiting: !!s && !s.players.some((p) => p.pid === m.pid),
         })),
       };
@@ -410,24 +498,27 @@
           view.turnLeft = timed ? Math.max(0, this.turnEnd - Date.now()) : null;
           view.turnTotal = timed ? this.opts.turn * 1000 * SPEED : null;
           view.clock = this.opts.mode === 'timed' ? { left: this.clockNow(), running: !!this.clockEnd, total: this.opts.minutes * 60000 * SPEED } : null;
+          view.nextIn = this.nextAt ? Math.max(0, this.nextAt - Date.now()) : null;
         }
         const msg = {
           t: 'sync', lobby: this.lobbyFor(m), view,
           events: view ? E.eventsFor(events || [], pi) : [],
           full: !!full,
         };
-        if (m.host) this.o.onSync(msg);
+        if (m.host && !this.online) this.o.onSync(msg);
         else if (m.conn) m.conn.send(msg);
       }
     }
 
     save() {
       if (this.solo || this.closed) return;
+      const snap = {
+        code: this.code, opts: this.opts, state: this.state, t: Date.now(), clockLeft: this.clockNow(), owner: this.owner,
+        members: this.members.map((m) => ({ id: m.id, pid: m.pid, name: m.name, av: m.av, bot: m.bot, host: m.host })),
+      };
+      if (this.online) { this.savedAt = snap.t; this.o.onSave && this.o.onSave(snap); return; }
       try {
-        sessionStorage.setItem(SNAP_KEY, JSON.stringify({
-          code: this.code, opts: this.opts, state: this.state, t: Date.now(), clockLeft: this.clockNow(),
-          members: this.members.map((m) => ({ pid: m.pid, name: m.name, av: m.av, bot: m.bot, host: m.host })),
-        }));
+        sessionStorage.setItem(SNAP_KEY, JSON.stringify(snap));
       } catch (e) { /* storage full or blocked — hosting still works */ }
     }
 
@@ -452,7 +543,7 @@
 
   /* ============================ GUEST ============================ */
   class GuestClient {
-    /* o: {code, name, av, pid, onSync, onReact, onStatus(text|null), onError(type), onErrMsg(msg)} */
+    /* o: {code, online, name, av, pid, onSync, onReact, onStatus(text|null), onError(type), onErrMsg(msg)} */
     constructor(o) {
       this.o = o;
       this.isHost = false;
@@ -471,12 +562,12 @@
 
     connect() {
       if (this.left) return;
-      this.pending = Net.join(this.code, {
+      this.pending = (this.o.online ? Net.joinOnline : Net.join)(this.code, {
         onOpen: (conn) => {
           this.conn = conn;
           this.retries = 0;
           this.lastPong = Date.now();
-          conn.onData = (m) => this.onData(m);
+          conn.onData = (m) => { if (this.conn === conn) this.onData(m); }; // nothing from a connection we gave up on
           conn.onClose = () => this.lost(conn);
           conn.send({ t: 'join', name: this.o.name, av: this.o.av, pid: this.o.pid });
           clearInterval(this.beat);
@@ -490,7 +581,8 @@
         },
         onError: (type) => {
           if (this.left) return;
-          if (!this.everOpen) { this.o.onError(type); return; }
+          if (!this.everOpen) { this.left = true; this.o.onError(type); return; }
+          if (this.o.online && type === 'notfound') { this.left = true; this.o.onError('ended'); return; }
           this.retry();
         },
       });
@@ -513,7 +605,7 @@
 
     onData(m) {
       if (!m || typeof m !== 'object') return;
-      if (m.t === 'sync') this.o.onSync(m);
+      if (m.t === 'sync') { this.code = m.lobby.code; this.o.onSync(m); } // a new online room learns its code here
       else if (m.t === 'pong') this.lastPong = Date.now();
       else if (m.t === 'react') { if (this.o.onReact) this.o.onReact(m.p, m.e); }
       else if (m.t === 'err') this.o.onErrMsg(m.msg);
@@ -521,7 +613,7 @@
     }
 
     act(a) { if (this.conn) this.conn.send({ t: 'act', a }); return { ok: true }; }
-    cmd() { /* guests cannot run host commands */ }
+    cmd(c) { if (this.o.online && this.conn) this.conn.send({ t: 'cmd', c }); } // the server checks who is host
     myReact(e) { if (this.conn) this.conn.send({ t: 'react', e }); }
 
     leave() {
@@ -532,5 +624,5 @@
     }
   }
 
-  root.EkkaRoom = { HostRoom, GuestClient, MAX_PLAYERS, AVATARS, REACTIONS, MODES };
+  root.EkkaRoom = { HostRoom, GuestClient, makeCode, isOnlineCode, MAX_PLAYERS, AVATARS, REACTIONS, MODES };
 })(self);
