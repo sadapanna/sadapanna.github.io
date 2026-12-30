@@ -58,6 +58,7 @@
   /* ---------- small helpers ---------- */
   const sleep = (ms) => new Promise((r) => setTimeout(r, document.hidden ? 0 : ms));
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const num = (v) => Number(v) || 0; // numbers from the host that end up in innerHTML
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   function buzz(p) { if (navigator.vibrate) { try { navigator.vibrate(p); } catch (e) { /* noop */ } } }
   function show(name) {
@@ -128,6 +129,7 @@
     return `<g transform="translate(15 17) scale(.4)">${symbol(card.v, '#fff')}</g>` + pip;
   }
   function faceArt(card) {
+    if (!VALUE_ORDER.includes(card.v)) card = { c: 'w', v: 'wild' }; // never draw text we did not write
     const col = COLOR_HEX[card.c] || INK;
     const corner = cornerArt(card);
     let mid;
@@ -321,7 +323,7 @@
     });
     const me = V.players[V.you];
     $('mePts').hidden = !scoring;
-    $('mePts').innerHTML = '<b>' + me.score + '</b> pts';
+    $('mePts').innerHTML = '<b>' + num(me.score) + '</b> pts';
     $('meAv').textContent = me.av || '🙂';
     $('meCount').textContent = V.hand.length;
     $('meChip').classList.toggle('turn', V.phase === 'play' && V.turn === V.you);
@@ -597,7 +599,7 @@
       li.innerHTML =
         '<div class="avatar">' + esc(p.av || '🙂') + '</div>' +
         '<div class="who"><span class="nm">' + (win ? '👑 ' : '') + esc(p.name) + (i === V.you ? ' <em>(you)</em>' : '') + '</span><div class="left"></div></div>' +
-        '<div class="tot">' + p.score + '<small>' + (win ? '+' + V.points + ' points' : r.out ? 'knocked out' : r.pts + ' left in hand') + '</small></div>';
+        '<div class="tot">' + num(p.score) + '<small>' + (win ? '+' + num(V.points) + ' points' : r.out ? 'knocked out' : num(r.pts) + ' left in hand') + '</small></div>';
       const left = li.querySelector('.left');
       const cards = r.cards.slice().sort((a, b) => sortKey(a) - sortKey(b));
       if (!cards.length) {
@@ -895,7 +897,7 @@
   }
   const MODE_NOTE = {
     classic: () => 'Play round after round. The scoreboard keeps a running total, and you stop when you like.',
-    timed: (o) => `<b>${o.minutes} minute match.</b> Win a round to collect the points in everyone's leftover cards. When the clock runs out, the lightest hand takes the last pot and the highest total wins.`,
+    timed: (o) => `<b>${num(o.minutes)} minute match.</b> Win a round to collect the points in everyone's leftover cards. When the clock runs out, the lightest hand takes the last pot and the highest total wins.`,
     ruthless: () => 'Draw cards always stack. Nothing to play? Keep drawing until something fits. <b>Wild +6</b> and <b>Hop all</b> join the deck, and holding <b>15 cards</b> knocks you out of the round.',
   };
   function renderLobby() {
@@ -922,11 +924,11 @@
     }
     let note = MODE_NOTE[o.mode](o);
     if (!L.isHost) {
-      const bits = [o.turn ? `${o.turn}s per turn` : 'no turn timer'];
+      const bits = [o.turn ? `${num(o.turn)}s per turn` : 'no turn timer'];
       if (o.mode !== 'ruthless') bits.push(o.stack ? 'stacking on' : 'stacking off');
       note += ' <b>' + bits.join(' · ') + '.</b>';
     }
-    $('modeNote').innerHTML = L.online ? (L.isHost ? '' : `<b>${o.turn}s per turn · stacking ${o.stack ? 'on' : 'off'}.</b>`) : note;
+    $('modeNote').innerHTML = L.online ? (L.isHost ? '' : `<b>${num(o.turn)}s per turn · stacking ${o.stack ? 'on' : 'off'}.</b>`) : note;
     $('hostControls').hidden = !L.isHost;
     $('rowMinutes').hidden = o.mode !== 'timed' || !!L.online;
     for (const b of document.querySelectorAll('[data-opt="turn"] button')) b.hidden = !!L.online && !['15', '30'].includes(b.dataset.v);
@@ -942,7 +944,7 @@
       if (p.host && !L.solo) tags.push('<span class="ptag">Host</span>');
       if (p.bot) tags.push('<span class="ptag">Computer</span>');
       if (p.waiting) tags.push('<span class="ptag">Next round</span>');
-      const kick = L.isHost && !p.host ? `<button class="kick" data-kick="${p.id}" aria-label="Remove ${esc(p.name)}">✕</button>` : '';
+      const kick = L.isHost && !p.host ? `<button class="kick" data-kick="${esc(p.id)}" aria-label="Remove ${esc(p.name)}">✕</button>` : '';
       return `<li class="${p.connected ? '' : 'off'}"><div class="avatar">${esc(p.av || '🙂')}</div><span class="pname">${esc(p.name)}</span>${tags.join('')}${kick}</li>`;
     }).join('');
     $('btnAddBot').hidden = !L.isHost;

@@ -55,7 +55,7 @@
       this.isHost = true;
       this.solo = !!o.solo;
       this.online = !!o.online;
-      this.nextTimer = null; this.nextAt = 0;
+      this.nextTimer = null; this.nextAt = 0; this.savedAt = 0;
       this.busyAt = Date.now();   // last time a round was on, or somebody joined
       this.peopleAt = Date.now(); // last time anybody was connected
       this.state = null;
@@ -161,9 +161,10 @@
 
     attach(conn, m) {
       const pid = String(m.pid || '').slice(0, 40);
+      if (this.online && !pid) { conn.send({ t: 'bye', why: 'closed' }); return null; }
       let member = this.members.find((x) => x.pid === pid && !x.bot);
       if (member) {
-        if (member.conn && member.conn !== conn) { const old = member.conn; member.conn = null; old.send({ t: 'bye', why: 'moved' }); old.close(); }
+        if (member.conn && member.conn !== conn) { const old = member.conn; member.conn = null; old.send({ t: 'bye', why: 'moved' }); setTimeout(() => old.close(), 150); }
         if (!member.host || this.online) { member.name = cleanName(m.name); member.av = cleanAv(m.av, pid); }
       } else {
         if (this.members.length >= MAX_PLAYERS) {
@@ -205,6 +206,7 @@
     tidy(now) {
       if (this.members.some((m) => !m.bot && m.connected)) this.peopleAt = now;
       if (this.state && this.state.phase === 'play') this.busyAt = now;
+      if (now - this.savedAt > 30000) this.save(); // the server may put an empty room to sleep: keep its snapshot fresh
       if (now - this.peopleAt > (this.state ? EMPTY_GAME_MS : EMPTY_LOBBY_MS) || now - this.busyAt > IDLE_MS) { this.end('idle'); return true; }
       const host = this.members.find((m) => m.host);
       if (!host || (!host.connected && now - host.seen > 9000)) this.passHost();
@@ -238,7 +240,7 @@
 
     remove(member, why) {
       if (!member || (member.host && !this.online)) return;
-      if (member.pid === this.owner) this.owner = ''; // left on purpose: the role stays with the next host
+      if (member.pid === this.owner) this.owner = false; // left on purpose: the role stays with the next host
       this.members = this.members.filter((x) => x !== member);
       if (member.conn) {
         const c = member.conn; member.conn = null;
@@ -276,7 +278,9 @@
         this.sync([], true);
       }
       else if (c.type === 'start' || c.type === 'next') { if (!this.online || !this.state || this.state.phase === 'over') this.start(); }
-      else if (c.type === 'lobby') { this.state = null; this.clockLeft = 0; this.clearTimers(); this.sync([], true); }
+      else if (c.type === 'lobby') {
+        this.members = this.members.filter((m) => m.bot || m.host || m.connected);
+        this.state = null; this.clockLeft = 0; this.clearTimers(); this.sync([], true); }
       this.save();
     }
 
@@ -315,10 +319,10 @@
     start() {
       // drop humans who are gone; everyone present plays. Online, somebody who lost signal
       // mid-match stays in (the computer plays for them), so they keep their points.
-      const midMatch = this.online && !!this.state && !this.state.final;
-      this.members = this.members.filter((m) => m.bot || m.host || m.connected || midMatch);
+      const playing = this.online && this.state && !this.state.final ? this.state.players.map((p) => p.pid) : [];
+      this.members = this.members.filter((m) => m.bot || m.host || m.connected || playing.includes(m.pid));
       if (this.members.length < 2) {
-        if (this.online && this.state) { this.clearTimers(); this.state = null; this.clockLeft = 0; this.sync([], true); }
+        if (this.online) { this.clearTimers(); this.state = null; this.clockLeft = 0; this.sync([], true); }
         return;
       }
       clearTimeout(this.nextTimer); this.nextAt = 0;
@@ -512,7 +516,7 @@
         code: this.code, opts: this.opts, state: this.state, t: Date.now(), clockLeft: this.clockNow(), owner: this.owner,
         members: this.members.map((m) => ({ id: m.id, pid: m.pid, name: m.name, av: m.av, bot: m.bot, host: m.host })),
       };
-      if (this.online) { this.o.onSave && this.o.onSave(snap); return; }
+      if (this.online) { this.savedAt = snap.t; this.o.onSave && this.o.onSave(snap); return; }
       try {
         sessionStorage.setItem(SNAP_KEY, JSON.stringify(snap));
       } catch (e) { /* storage full or blocked — hosting still works */ }
