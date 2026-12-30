@@ -38,25 +38,26 @@ lifts each card in turn so a crowded hand can be read; that never plays a card. 
 too wide for the screen splits into two rows. Players pick an emoji avatar and can send
 quick emoji reactions, which the host relays to every seat.
 
-## No build step, no backend
+## Two ways to connect
 
-Vanilla JS, plain `<script>` tags. The site is static (GitHub Pages), so there is no game
-server:
+Vanilla JS, plain `<script>` tags, no build step. The same room code runs in two places:
 
-- The **host's browser is the server**. It owns the deck and every hand and sends each
-  player only what they are allowed to see.
-- Devices connect with WebRTC data channels through PeerJS (`vendor/peerjs.min.js`).
-  The public PeerJS broker is used only to introduce devices by room code
-  (`sadapanna-ekka-<CODE>`); game messages travel device to device. On one wifi that is
-  a direct local connection. Across different networks it usually works too, but there
-  is no TURN relay, so strict NATs / some mobile carriers can fail to connect.
-- If the host closes the tab the room ends. A host *refresh* reopens the same room from
-  a `sessionStorage` snapshot, and guests reconnect on their own.
+- **Online** (friends anywhere, always a 5-minute points match): the room runs on a Cloudflare
+  Durable Object, `backend/ekka` (outside this repo). It imports `js/engine.js` and `js/room.js`
+  from here, so **changing either file means redeploying the server too**. Its address is
+  `LIVE_SERVER` in `js/net.js`; while that is empty the Play online button stays hidden.
+  On localhost the page uses `ws://localhost:8787` (`npm run dev` in `backend/ekka`).
+- **Same Wi-Fi** (every mode): the **host's browser is the server**. Devices connect with WebRTC
+  through PeerJS (`vendor/peerjs.min.js`); the public broker only introduces them by room code
+  (`sadapanna-ekka-<CODE>`). There is no working TURN relay, so different networks can fail.
+  If the host closes the tab the room ends; a refresh reopens it from `sessionStorage`.
+
+The join box takes either kind of code: it asks the game server first, then PeerJS.
 
 | File | Responsibility |
 | --- | --- |
 | `js/engine.js` | Pure rules: deck, legal moves, effects, scoring, per-player views, bot. Runs in Node too. |
-| `js/net.js` | Transport. PeerJS, or BroadcastChannel when the URL has `?local=1` (tabs of one browser, for testing). |
+| `js/net.js` | Transport. The game server (WebSocket), PeerJS, or BroadcastChannel when the URL has `?local=1` (tabs of one browser, for testing). |
 | `js/room.js` | `HostRoom` (roster, rounds, bot timers, reconnects, snapshot) and `GuestClient`. |
 | `js/ui.js` | Screens, table rendering, card-flight animations, input. |
 | `js/sfx.js` | Synthesised sound effects (WebAudio, no audio files). |

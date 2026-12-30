@@ -18,17 +18,11 @@
   const statusEl = $('status');
 
   const COLOR_VAR = { r: 'var(--red)', y: 'var(--amber)', g: 'var(--green)', b: 'var(--blue)' };
-  const COLOR_HEX = { r: '#f23d4f', y: '#ffc21a', g: '#1fba5e', b: '#2f80ff' };
+  const COLOR_HEX = { r: '#e8202f', y: '#ffc60a', g: '#1ea53c', b: '#1270e0' };
   const COLOR_NAME = { r: 'Red', y: 'Yellow', g: 'Green', b: 'Blue' };
   const COLOR_ORDER = 'rygbw';
   const VALUE_ORDER = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'skip', 'rev', 'all', 'd2', 'wild', 'd4', 'd6'];
   const MODE_NAME = { classic: 'Classic', timed: 'Timed', ruthless: 'Ruthless' };
-
-  const SVG_OPEN = '<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">';
-  const twoTone = (paths) => SVG_OPEN + '<g class="bk" stroke-width="6.4">' + paths + '</g><g stroke="#fff" stroke-width="3.1">' + paths + '</g></svg>';
-  const SVG_HOP = twoTone('<path d="M3.500 15c1.500-8 12-9.500 16-1.500"/><path d="M20.500 6.500v7h-7"/><path d="M7 19.500h.01"/>');
-  const SVG_FLIP = twoTone('<path d="M4 8.500h14.500l-4-4"/><path d="M20 15.500H5.500l4 4"/>');
-  const SVG_ALL = twoTone('<path d="M2.500 13.500c.8-5.500 6.200-6.500 8.500-1.500"/><path d="M11.500 7.500v5H7"/><path d="M12.500 13.500c.8-5.500 6.200-6.500 8.500-1.500"/><path d="M21.500 7.500v5H17"/><path d="M5 19h.01M12 19h.01M19 19h.01"/>');
 
   let session = null;
   let lobby = null;
@@ -92,36 +86,71 @@
   }
   const fmtClock = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 
-  /* ---------- cards ---------- */
-  function glyph(card, corner) {
-    switch (card.v) {
-      case 'skip': return SVG_HOP;
-      case 'rev': return SVG_FLIP;
-      case 'all': return SVG_ALL;
-      case 'd2': return '+2';
-      case 'wild': return '<span class="wheel"></span>';
-      case 'd4': return corner ? '+4' : '<span class="wheel">+4</span>';
-      case 'd6': return corner ? '+6' : '<span class="wheel">+6</span>';
-      default: return card.v;
+  /* ---------- cards ----------
+     Each face is one SVG drawn on an 89 x 134 board (the card inside its white border):
+     flat colour, a tilted white leaf, a heavy slanted number or symbol, small corners. */
+  const INK = '#17142a';
+  const LEAF = 'M80 21C84 72 60 117 9 113C5 62 29 17 80 21Z';
+  // four coloured quarters of the leaf; the clip lives once in the page
+  document.body.insertAdjacentHTML('beforeend',
+    '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="ekLeaf"><path d="' + LEAF + '"/></clipPath></defs></svg>');
+  const QUARTERS = '<g clip-path="url(#ekLeaf)"><g transform="rotate(14 44.5 67)">' +
+    ['r-40 -20', 'b44.5 -20', 'y-40 67', 'g44.5 67'].map((q) => {
+      const [x, y] = q.slice(1).split(' ');
+      return `<rect x="${x}" y="${y}" width="85" height="88" fill="${COLOR_HEX[q[0]]}"/>`;
+    }).join('') + '</g></g>';
+  const leaf = (fill) => `<path d="${LEAF}" fill="${fill}" stroke="${fill}" stroke-width="5" stroke-linejoin="round"/>`;
+  /* line symbols are drawn twice: a thick ink pass, then the colour on top */
+  const inked = (d, col, w, o) => `<g fill="none" stroke-linecap="round"><g stroke="${INK}" stroke-width="${w + o}">${d}</g><g stroke="${col}" stroke-width="${w}">${d}</g></g>`;
+  const RING = '<circle r="20"/><path d="M-13.5 13.5L13.5 -13.5"/>';
+  const ARROW = 'M-6.5 21V-3H-16L0 -23L16 -3H6.5V21Z';
+  const mini = (x, y, r, col) => `<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-13" y="-19" width="26" height="38" rx="5" fill="${INK}"/><rect x="-11.5" y="-17.5" width="23" height="35" rx="4" fill="#fff"/><rect x="-8.5" y="-14.5" width="17" height="29" rx="2.5" fill="${col}"/></g>`;
+  function symbol(v, col) { // centred on 0,0, about 50 across
+    switch (v) {
+      case 'skip': return inked(RING, col, 9, 5);
+      case 'rev': return `<g transform="rotate(32)" fill="${col}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"><path transform="translate(-13 -5)" d="${ARROW}"/><path transform="translate(13 5) rotate(180)" d="${ARROW}"/></g>`;
+      case 'all': return `<g transform="translate(-9 9) scale(.78)">${inked(RING, col, 9, 5)}</g><g transform="translate(10 -10) scale(.78)">${inked(RING, col, 9, 5)}</g>`;
+      case 'd2': return `<g transform="scale(1.3)">${mini(8, -8, 14, col)}${mini(-8, 8, 14, col)}</g>`;
+      case 'd4': return mini(12, -17, 14, COLOR_HEX.b) + mini(-9, -9, 14, COLOR_HEX.g) + mini(11, 9, 14, COLOR_HEX.y) + mini(-11, 17, 14, COLOR_HEX.r);
+      case 'd6': return mini(14, -24, 14, COLOR_HEX.b) + mini(-6, -18, 14, COLOR_HEX.g) + mini(13, -4, 14, COLOR_HEX.r) + mini(-11, 3, 14, COLOR_HEX.y) + mini(8, 17, 14, COLOR_HEX.b) + mini(-14, 23, 14, COLOR_HEX.r);
+      default: return '';
     }
+  }
+  const CORNER_TEXT = { d2: '+2', d4: '+4', d6: '+6' };
+  const PIP = { // a small shape per colour, so colours are never the only clue
+    r: '<circle r="3.6"/>', y: '<path d="M0 -4.2L4.4 3.5H-4.4Z"/>', g: '<rect x="-3.4" y="-3.4" width="6.8" height="6.8" rx="1"/>', b: '<path d="M0 -4.6L4.6 0L0 4.6L-4.6 0Z"/>',
+  };
+  function cornerArt(card) {
+    const t = CORNER_TEXT[card.v] || (card.v.length === 1 ? card.v : '');
+    const pip = PIP[card.c] ? `<g transform="translate(14 36)" fill="#fff">${PIP[card.c]}</g>` : '';
+    if (t) return `<text class="ct" x="${t.length > 1 ? 18 : 14}" y="26" ${t.length > 1 ? 'font-size="22"' : 'font-size="27"'}>${t}</text>` + pip;
+    if (card.v === 'wild') return `<g transform="translate(5 3) scale(.22)">${leaf('#fff')}${QUARTERS}</g>`;
+    return `<g transform="translate(15 17) scale(.4)">${symbol(card.v, '#fff')}</g>` + pip;
+  }
+  function faceArt(card) {
+    const col = COLOR_HEX[card.c] || INK;
+    const corner = cornerArt(card);
+    let mid;
+    if (card.v === 'wild') mid = leaf('#fff') + QUARTERS;
+    else if (card.v.length === 1) {
+      const line = card.v === '6' || card.v === '9' ? `<path d="M28 101H54" stroke="${INK}" stroke-width="9" stroke-linecap="round"/><path d="M28 101H54" stroke="${col}" stroke-width="5" stroke-linecap="round"/>` : '';
+      mid = leaf('#fff') + `<text class="bt sh" x="46" y="${line ? 92 : 97}">${card.v}</text><text class="bt" x="43" y="${line ? 89 : 94}" fill="${col}">${card.v}</text>` + line;
+    } else mid = leaf('#fff') + `<g transform="translate(44.5 67)">${symbol(card.v, col)}</g>`;
+    return '<svg class="art" viewBox="0 0 89 134" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + mid + corner +
+      '<g transform="rotate(180 44.5 67)">' + corner + '</g></svg>';
   }
   function makeCard(card) {
     const el = document.createElement('div');
     el.className = 'card c-' + card.c;
     el.dataset.id = card.id;
-    const ul = card.v === '6' || card.v === '9' ? ' ul' : '';
-    const txt = card.v === 'd2' ? ' txt' : '';
-    const g = glyph(card, true);
-    el.innerHTML =
-      '<span class="cn tl' + ul + '">' + g + '<i class="shape"></i></span>' +
-      '<div class="page"><span class="big' + txt + '">' + glyph(card, false) + '</span></div>' +
-      '<span class="cn br' + ul + '">' + g + '<i class="shape"></i></span>';
+    el.innerHTML = faceArt(card);
     return el;
   }
   function makeBack() {
     const el = document.createElement('div');
     el.className = 'card back';
-    el.innerHTML = '<div class="page"><span class="big">E!</span></div>';
+    el.innerHTML = '<svg class="art" viewBox="0 0 89 134" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + leaf('#ffc60a') +
+      '<g transform="rotate(-24 44.5 67)"><text class="lt sh" x="46" y="78">Ekka!</text><text class="lt" x="44" y="76">Ekka!</text></g></svg>';
     return el;
   }
   const sortKey = (c) => COLOR_ORDER.indexOf(c.c) * 100 + VALUE_ORDER.indexOf(c.v);
@@ -273,12 +302,13 @@
         el.className = 'seat';
         el.innerHTML =
           '<div class="av-wrap"><svg class="tring" viewBox="0 0 60 60"><circle cx="30" cy="30" r="27"/></svg><div class="avatar">' + esc(p.av || '🙂') + '</div></div>' +
-          '<span class="sname">' + esc(p.name) + '</span>' +
+          '<span class="sname">' + esc(p.name) + '<b class="pts"></b></span>' +
           '<div class="fan"><b class="count">0</b></div>';
         seatsEl.append(el);
         seatEls[pi] = el;
       });
     }
+    const scoring = V.mode === 'timed' || V.players.some((p) => p.score > 0);
     seatOrder = order;
     placeSeats();
     order.forEach((pi) => {
@@ -287,8 +317,11 @@
       el.classList.toggle('away', !!(V.away && V.away[pi]));
       el.classList.toggle('out', !!V.players[pi].out);
       setCount(pi, V.players[pi].count);
+      el.querySelector('.pts').textContent = scoring ? V.players[pi].score : '';
     });
     const me = V.players[V.you];
+    $('mePts').hidden = !scoring;
+    $('mePts').innerHTML = '<b>' + me.score + '</b> pts';
     $('meAv').textContent = me.av || '🙂';
     $('meCount').textContent = V.hand.length;
     $('meChip').classList.toggle('turn', V.phase === 'play' && V.turn === V.you);
@@ -532,7 +565,7 @@
     el.textContent = '⏱ ' + fmtClock(left);
     el.classList.toggle('low', V.phase === 'play' && left < Math.min(30000, c.total * 0.15));
   }
-  setInterval(paintClock, 250);
+  setInterval(() => { paintClock(); paintNext(); }, 250);
 
   /* ---------- round over ---------- */
   function renderOver() {
@@ -564,7 +597,7 @@
       li.innerHTML =
         '<div class="avatar">' + esc(p.av || '🙂') + '</div>' +
         '<div class="who"><span class="nm">' + (win ? '👑 ' : '') + esc(p.name) + (i === V.you ? ' <em>(you)</em>' : '') + '</span><div class="left"></div></div>' +
-        '<div class="tot">' + p.score + '<small>' + (win ? '+' + V.points : r.out ? 'knocked out' : r.pts + ' in hand') + '</small></div>';
+        '<div class="tot">' + p.score + '<small>' + (win ? '+' + V.points + ' points' : r.out ? 'knocked out' : r.pts + ' left in hand') + '</small></div>';
       const left = li.querySelector('.left');
       const cards = r.cards.slice().sort((a, b) => sortKey(a) - sortKey(b));
       if (!cards.length) {
@@ -584,12 +617,21 @@
     $('btnToLobby').hidden = !host;
     $('btnToLobby').textContent = lobby && lobby.solo ? 'Change mode' : 'Back to the room';
     $('overWait').hidden = !!host;
+    paintNext();
     box.hidden = false;
   }
 
+  /* online rounds deal themselves: count down to the next one */
+  function paintNext() {
+    if (!V || V.phase !== 'over') return;
+    const left = V.nextIn == null ? null : Math.max(0, Math.ceil((V.nextIn - (Date.now() - V._at)) / 1000));
+    if (!V.final) $('btnNext').textContent = left == null ? 'Next round' : 'Next round · ' + left;
+    $('overWait').textContent = left == null ? 'Waiting for the host…' : 'Next round in ' + left + '…';
+  }
+
   function renderAll() {
-    const mode = MODE_NAME[V.mode] || 'Ekka';
-    $('tableCode').innerHTML = esc(mode) + (lobby && !lobby.solo ? '<small>Room ' + esc(lobby.code) + '</small>' : '');
+    const mode = lobby && lobby.online ? 'Online' : MODE_NAME[V.mode] || 'Ekka';
+    $('tableCode').innerHTML = esc(mode) + (lobby && !lobby.solo ? '<small>' + (lobby.online ? '' : 'Room ') + esc(lobby.code) + '</small>' : '');
     renderSeats();
     renderPile(false);
     renderHand();
@@ -809,6 +851,7 @@
     if (!session) return;
     const prev = lobby;
     lobby = msg.lobby;
+    if (lobby.online && (!prev || prev.code !== lobby.code)) setUrl(lobby.code); // a refresh comes back to the same seat
     if (!msg.view) {
       V = null;
       wasMyTurn = false;
@@ -858,7 +901,9 @@
   function renderLobby() {
     const L = lobby;
     const o = L.opts;
-    $('lobbyTitle').textContent = L.solo ? 'Practice table' : 'Room';
+    $('lobbyTitle').textContent = L.solo ? 'Practice table' : L.online ? 'Online room' : 'Same Wi-Fi room';
+    $('modeH').hidden = $('modes').hidden = !!L.online;
+    $('onlineCard').hidden = !L.online;
     $('codeCard').hidden = L.solo;
     $('lobbyHint').hidden = L.solo;
     $('lobbyCode').textContent = L.code;
@@ -881,9 +926,10 @@
       if (o.mode !== 'ruthless') bits.push(o.stack ? 'stacking on' : 'stacking off');
       note += ' <b>' + bits.join(' · ') + '.</b>';
     }
-    $('modeNote').innerHTML = note;
+    $('modeNote').innerHTML = L.online ? (L.isHost ? '' : `<b>${o.turn}s per turn · stacking ${o.stack ? 'on' : 'off'}.</b>`) : note;
     $('hostControls').hidden = !L.isHost;
-    $('rowMinutes').hidden = o.mode !== 'timed';
+    $('rowMinutes').hidden = o.mode !== 'timed' || !!L.online;
+    for (const b of document.querySelectorAll('[data-opt="turn"] button')) b.hidden = !!L.online && !['15', '30'].includes(b.dataset.v);
     $('rowStack').hidden = o.mode === 'ruthless';
     for (const group of document.querySelectorAll('.chips')) {
       for (const b of group.children) b.setAttribute('aria-pressed', String(Number(b.dataset.v) === o[group.dataset.opt]));
@@ -904,7 +950,7 @@
     const start = $('btnStart');
     start.hidden = !L.isHost;
     start.disabled = L.players.length < 2;
-    start.textContent = L.players.length < 2 ? 'Waiting for players…' : `Start ${MODE_NAME[o.mode]} · ${L.players.length} players`;
+    start.textContent = L.players.length < 2 ? 'Waiting for players…' : L.online ? `Start 5-minute match · ${L.players.length} players` : `Start ${MODE_NAME[o.mode]} · ${L.players.length} players`;
     const wait = $('lobbyWait');
     wait.hidden = L.isHost;
     wait.textContent = L.running ? "A round is on. You're in the next one!" : 'Waiting for the host to start…';
@@ -919,7 +965,11 @@
     full: 'That room is full (8 players).',
     kicked: 'The host removed you from the room.',
     closed: 'The host closed the room.',
-    lost: 'Lost the connection to the host.',
+    lost: 'Lost the connection to the room.',
+    offline: "Online play isn't available right now. You can still open a same Wi-Fi room.",
+    busy: 'Too many new rooms at once. Wait a minute and try again.',
+    idle: 'The room closed because nobody was playing.',
+    ended: 'That room has ended.',
   };
   function setUrl(code) {
     const u = new URL(location.href);
@@ -927,7 +977,7 @@
     history.replaceState(null, '', u);
   }
   function busy(on) {
-    for (const id of ['btnCreate', 'btnJoin', 'btnSolo']) $(id).disabled = on;
+    for (const id of ['btnOnline', 'btnCreate', 'btnJoin', 'btnSolo']) $(id).disabled = on;
   }
   function goHome(message) {
     if (session) { const s = session; session = null; s.leave(); }
@@ -964,13 +1014,24 @@
     Sfx.unlock();
     busy(true);
     $('homeMsg').textContent = 'Joining ' + code + '…';
+    // the same code box serves both kinds of room: ask the game server first, then look on the wifi
+    if (Net.online && !Net.local) connectAs(code, true, (type) => { if (type === 'notfound' || type === 'offline') connectAs(code, false, fatal); else fatal(type); });
+    else connectAs(code, false, fatal);
+  }
+  function playOnline() {
+    Sfx.unlock();
+    busy(true);
+    $('homeMsg').textContent = 'Opening an online room…';
+    connectAs(null, true, fatal);
+  }
+  function connectAs(code, online, onError) {
     session = new GuestClient({
-      code, name: myName(), av: myAv, pid, onSync, onReact: showReact, onError: fatal,
+      code, online, name: myName(), av: myAv, pid, onSync, onReact: showReact, onError,
       onStatus: (text) => { const el = $('netStatus'); el.hidden = !text; el.textContent = text || ''; },
       onErrMsg: (m) => { toast(m); Sfx.play('nope'); },
     });
     const s = session;
-    s.open(() => { if (session === s) { setUrl(code); $('homeMsg').textContent = ''; } });
+    s.open(() => { if (session === s) { if (code) setUrl(code); $('homeMsg').textContent = ''; } });
   }
   function playSolo() {
     Sfx.unlock();
@@ -1144,10 +1205,12 @@
     $('home').classList.toggle('joining', !!code);
     $('btnJoin').className = code ? 'btn btn-yellow' : 'btn btn-light';
     $('btnJoin').textContent = code ? 'Join room ' + code : 'Join room';
-    $('btnCreate').className = code ? 'btn btn-ghost' : 'btn btn-yellow';
-    $('btnCreate').textContent = code ? 'Create a new room instead' : 'Create a room';
+    $('btnOnline').className = code ? 'btn btn-ghost btn-two' : 'btn btn-yellow btn-two';
   }
   $('nameInput').addEventListener('keydown', (e) => { if (e.key === 'Enter' && $('home').classList.contains('joining')) joinRoom($('codeInput').value); });
+  $('btnOnline').hidden = !Net.online || Net.local;
+  if ($('btnOnline').hidden) $('btnCreate').className = 'btn btn-yellow btn-two';
+  $('btnOnline').addEventListener('click', playOnline);
   $('btnCreate').addEventListener('click', () => createRoom(null));
   $('btnJoin').addEventListener('click', () => joinRoom($('codeInput').value));
   $('btnSolo').addEventListener('click', playSolo);
@@ -1204,6 +1267,7 @@
   $('btnLeave').addEventListener('click', () => {
     const solo = lobby && lobby.solo;
     $('confirmText').textContent = solo ? 'This game will end.'
+      : lobby && lobby.online ? 'The computer will finish your hand. The others can keep playing.'
       : lobby && lobby.isHost ? 'You are the host, so leaving closes the room for everyone.'
         : 'The computer will finish your hand.';
     $('confirmLeave').hidden = false;
@@ -1241,6 +1305,7 @@
       el.style.setProperty('--dx', ((i * 31) % 120) - 60 + 'px');
       drift.append(el);
     });
+    for (const [id, v, c] of [['legNum', '7', 'r'], ['legAct', 'skip', 'g'], ['legWild', 'wild', 'w']]) $(id).append(makeCard({ id: 980, c, v }));
     $('deck').querySelector('.deck-stack').append(makeBack(), makeBack(), makeBack());
 
     $('nameInput').value = store.get('ekka.name') || '';

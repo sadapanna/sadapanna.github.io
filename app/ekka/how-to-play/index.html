@@ -50,9 +50,9 @@
   "totalTime": "PT2M",
   "step": [
     { "@type": "HowToStep", "position": 1, "name": "Enter your name", "text": "Open sadapanna.com/app/ekka, type your name and tap an avatar.", "url": "https://sadapanna.com/app/ekka/how-to-play/#start" },
-    { "@type": "HowToStep", "position": 2, "name": "Create a room", "text": "The host taps Create a room and gets a four-letter code, a QR code, Share invite and Copy link.", "url": "https://sadapanna.com/app/ekka/how-to-play/#start" },
+    { "@type": "HowToStep", "position": 2, "name": "Open a room", "text": "The host taps Play online (friends anywhere) or Same Wi-Fi room (everyone in one place) and gets a four-letter code, a QR code, Share invite and Copy link.", "url": "https://sadapanna.com/app/ekka/how-to-play/#start" },
     { "@type": "HowToStep", "position": 3, "name": "Join the room", "text": "Everyone else types the code and taps Join room, scans the QR code, or opens the invite link.", "url": "https://sadapanna.com/app/ekka/how-to-play/#start" },
-    { "@type": "HowToStep", "position": 4, "name": "Choose the mode", "text": "The host picks Classic, Timed or Ruthless, sets the options and can add computer players. A room holds up to eight.", "url": "https://sadapanna.com/app/ekka/how-to-play/#start" },
+    { "@type": "HowToStep", "position": 4, "name": "Choose the mode", "text": "An online game is always a 5-minute points match. In a same Wi-Fi room the host picks Classic, Timed or Ruthless. The host sets the options and can add computer players. A room holds up to eight.", "url": "https://sadapanna.com/app/ekka/how-to-play/#start" },
     { "@type": "HowToStep", "position": 5, "name": "Start the game", "text": "With at least two players in the room, the host taps Start game and the cards are dealt.", "url": "https://sadapanna.com/app/ekka/how-to-play/#start" }
   ]
 }
@@ -91,7 +91,7 @@
       "name": "Do we all need the same wifi?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No, but it's the most reliable setup. Some mobile networks block direct connections."
+        "text": "No. Play online works from anywhere, as a 5-minute points match. Same Wi-Fi rooms are for people in one place and have every mode."
       }
     },
     {
@@ -196,10 +196,10 @@
         <h2 id="start">Start a game</h2>
         <ol class="guide-steps">
           <li>Open <a href="/app/ekka/">sadapanna.com/app/ekka</a>, type your name and tap an avatar.</li>
-          <li>The host taps <strong>Create a room</strong> and gets a four-letter code, a QR code, <strong>Share
+          <li>The host taps <strong>Play online</strong> (friends anywhere) or <strong>Same Wi-Fi room</strong> (everyone in one place) and gets a four-letter code, a QR code, <strong>Share
             invite</strong> and <strong>Copy link</strong>.</li>
           <li>Everyone else types the code and taps <strong>Join room</strong>, or scans the QR.</li>
-          <li>The host picks a mode and options, and can tap <strong>+ Add a computer player</strong>. A room holds
+          <li>Online games are always a 5-minute points match. In a same Wi-Fi room the host picks the mode. The host can tap <strong>+ Add a computer player</strong>. A room holds
             eight, computers included.</li>
           <li>With at least two players, the host taps <strong>Start game</strong>.</li>
         </ol>
@@ -280,21 +280,21 @@
         <ul>
           <li><strong>“Can't find that room.”</strong> Check the code. Codes are letters only and never use I or O. The
             host must still have Ekka open.</li>
-          <li><strong>“Couldn't reach the room.”</strong> Joining gives up after 12 seconds. With no relay server,
-            some mobile networks block the direct link; put everyone on one wifi.</li>
+          <li><strong>“Couldn't reach the room.”</strong> Same Wi-Fi rooms link the devices directly, and
+            some networks block that. Put everyone on one wifi, or use <strong>Play online</strong>.</li>
           <li><strong>A phone locks or drops off wifi.</strong> It reconnects by itself; meanwhile the computer plays
             its turns.</li>
           <li><strong>The host refreshes.</strong> Within 15 minutes, the room reopens with the same code and game. If the host closes
-            the tab, the room ends for everyone.</li>
+            the tab, a same Wi-Fi room ends for everyone. An online room carries on with a new host.</li>
           <li><strong>You join mid-round.</strong> You're dealt in next round.</li>
         </ul>
 
         <h2>What stays on your phone</h2>
         <div class="callout">
           <span class="callout-icon">🔒</span>
-          <p><strong>There's no Ekka game server.</strong> The host's browser runs the game and sends each phone only
-            its own hand. Devices talk directly over WebRTC; a public service called PeerJS only introduces them by
-            room code.</p>
+          <p><strong>Online rooms run on our game server.</strong> It holds the names, avatars and cards while you play,
+            sends each phone only its own hand, and deletes the room when it closes. In a same Wi-Fi room the host's
+            browser runs the game and devices talk directly; a public service called PeerJS only introduces them.</p>
         </div>
         <p>No accounts. Your name, avatar, sound setting and a random player id stay in your own browser.</p>
 
@@ -307,7 +307,7 @@
           <h3>Can I play on my own?</h3>
           <p>Yes. Play the computer deals you in against three computer players.</p>
           <h3>Do we all need the same wifi?</h3>
-          <p>No, but it's the most reliable setup. Some mobile networks block direct connections.</p>
+          <p>No. <strong>Play online</strong> works from anywhere, as a 5-minute points match. Same Wi-Fi rooms are for people in one place and have every mode.</p>
           <h3>What happens if someone leaves mid-game?</h3>
           <p>A computer player finishes their hand. If the host leaves, the room closes.</p>
           <h3>Can I play Ruthless with stacking off?</h3>
