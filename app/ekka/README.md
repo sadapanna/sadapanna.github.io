@@ -52,7 +52,8 @@ Vanilla JS, plain `<script>` tags, no build step. The same room code runs in two
   (`sadapanna-ekka-<CODE>`). There is no working TURN relay, so different networks can fail.
   If the host closes the tab the room ends; a refresh reopens it from `sessionStorage`.
 
-The join box takes either kind of code: it asks the game server first, then PeerJS.
+The join box takes either kind of code. The first letter tells them apart: A-M is a same Wi-Fi
+room, N-Z an online one.
 
 | File | Responsibility |
 | --- | --- |

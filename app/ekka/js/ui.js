@@ -1,7 +1,7 @@
 /* Ekka — screens, table rendering, input and animations. */
 (function () {
   'use strict';
-  const { HostRoom, GuestClient, AVATARS, REACTIONS } = self.EkkaRoom;
+  const { HostRoom, GuestClient, isOnlineCode, AVATARS, REACTIONS } = self.EkkaRoom;
   const Net = self.EkkaNet;
   const Sfx = self.EkkaSfx;
   const $ = (id) => document.getElementById(id);
@@ -302,7 +302,7 @@
         el.className = 'seat';
         el.innerHTML =
           '<div class="av-wrap"><svg class="tring" viewBox="0 0 60 60"><circle cx="30" cy="30" r="27"/></svg><div class="avatar">' + esc(p.av || '🙂') + '</div></div>' +
-          '<span class="sname">' + esc(p.name) + '<b class="pts"></b></span>' +
+          '<span class="sname"><span>' + esc(p.name) + '</span><b class="pts"></b></span>' +
           '<div class="fan"><b class="count">0</b></div>';
         seatsEl.append(el);
         seatEls[pi] = el;
@@ -942,7 +942,7 @@
       if (p.host && !L.solo) tags.push('<span class="ptag">Host</span>');
       if (p.bot) tags.push('<span class="ptag">Computer</span>');
       if (p.waiting) tags.push('<span class="ptag">Next round</span>');
-      const kick = L.isHost && !p.host ? `<button class="kick" data-kick="${i}" aria-label="Remove ${esc(p.name)}">✕</button>` : '';
+      const kick = L.isHost && !p.host ? `<button class="kick" data-kick="${p.id}" aria-label="Remove ${esc(p.name)}">✕</button>` : '';
       return `<li class="${p.connected ? '' : 'off'}"><div class="avatar">${esc(p.av || '🙂')}</div><span class="pname">${esc(p.name)}</span>${tags.join('')}${kick}</li>`;
     }).join('');
     $('btnAddBot').hidden = !L.isHost;
@@ -966,10 +966,11 @@
     kicked: 'The host removed you from the room.',
     closed: 'The host closed the room.',
     lost: 'Lost the connection to the room.',
-    offline: "Online play isn't available right now. You can still open a same Wi-Fi room.",
+    offline: "Couldn't reach online play. Check your internet, or open a same Wi-Fi room.",
     busy: 'Too many new rooms at once. Wait a minute and try again.',
     idle: 'The room closed because nobody was playing.',
     ended: 'That room has ended.',
+    moved: 'You opened this game in another tab or window. Carry on there.',
   };
   function setUrl(code) {
     const u = new URL(location.href);
@@ -1014,9 +1015,8 @@
     Sfx.unlock();
     busy(true);
     $('homeMsg').textContent = 'Joining ' + code + '…';
-    // the same code box serves both kinds of room: ask the game server first, then look on the wifi
-    if (Net.online && !Net.local) connectAs(code, true, (type) => { if (type === 'notfound' || type === 'offline') connectAs(code, false, fatal); else fatal(type); });
-    else connectAs(code, false, fatal);
+    // the same code box serves both kinds of room: the first letter tells them apart
+    connectAs(code, Net.online && !Net.local && isOnlineCode(code), fatal);
   }
   function playOnline() {
     Sfx.unlock();
@@ -1234,7 +1234,7 @@
   $('optStack').addEventListener('change', (e) => session && session.cmd({ type: 'opt', key: 'stack', value: e.target.checked }));
   $('lobbyPlayers').addEventListener('click', (e) => {
     const b = e.target.closest('[data-kick]');
-    if (b && session) session.cmd({ type: 'kick', index: Number(b.dataset.kick) });
+    if (b && session) session.cmd({ type: 'kick', id: b.dataset.kick });
   });
   $('btnStart').addEventListener('click', () => { Sfx.unlock(); if (session) session.cmd({ type: 'start' }); });
   $('btnNext').addEventListener('click', () => session && session.cmd({ type: 'next' }));
