@@ -1049,6 +1049,7 @@
   }
 
   /* ---------- input: the hand ---------- */
+  let pickerAt = 0;
   function closePicker() { $('colorPick').hidden = true; pendingWild = null; }
   const myTurnNow = () => !!V && !animating && V.phase === 'play' && V.turn === V.you;
   function nope(el) {
@@ -1060,7 +1061,7 @@
     if (!card) return false;
     if (animating) { tapAhead = { id, at: Date.now() }; return false; } // remembered until the table settles
     if (!el.classList.contains('ok')) { if (myTurnNow()) nope(el); return false; }
-    if (card.c === 'w') { pendingWild = id; $('colorPick').hidden = false; return false; }
+    if (card.c === 'w') { pendingWild = id; pickerAt = Date.now(); $('colorPick').hidden = false; return false; }
     send({ type: 'play', cardId: id });
     return true;
   }
@@ -1148,6 +1149,8 @@
   handInner.addEventListener('contextmenu', (e) => e.preventDefault());
 
   $('colorPick').addEventListener('click', (e) => {
+    // the tap that opened the picker also sends a click, which lands on whatever is now under the finger
+    if (Date.now() - pickerAt < 350) return;
     const b = e.target.closest('.pick');
     if (b && pendingWild != null) {
       const id = pendingWild;
